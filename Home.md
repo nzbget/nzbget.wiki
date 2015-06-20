@@ -1,1 +1,4 @@
-Welcome to the nzbget wiki!
+## Installation ##
+- [[Installation on Windows]]
+- [[Installation on Mac]]
+- [[Installation on Linux]]

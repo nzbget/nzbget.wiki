@@ -1,5 +1,8 @@
 ## Installation ##
-NZBGet is nicely packed as Mac OS X application. The installation is as simple as: download, unpack, start NZBGet.app.
+NZBGet is nicely packed as Mac OS X application. The installation is simple:
+- download NZBGet from [[Download Page|http://nzbget.net/download]];
+- unpack the downloaded app if it wasn't unpacked automatically by your browser;
+- start NZBGet.app.
 
 ## Configuration ##
 In the web-interface go to settings page and setup at least one news server in section *NEWS-SERVERS*, save settings, reload (soft-restart) NZBGet and then you can start your downloads.

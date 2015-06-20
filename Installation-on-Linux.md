@@ -6,7 +6,7 @@ NZBGet's [[Download Page|http://nzbget.net/download]] provides installer for Lin
 **NOTE**: If you prefer to compile yourself see [[Installation on POSIX]].
 
 ## Automatic installation ##
-- Download the installer package from [[Download page|http://nzbget.net/download]].
+- Download the installer package from [[Download Page|http://nzbget.net/download]].
 If your device has a decent version of **wget** you can also download the installer directly on your device with the following command (that's one long command):
 ```
 wget -O - http://nzbget.net/info/nzbget-version-linux.json | \

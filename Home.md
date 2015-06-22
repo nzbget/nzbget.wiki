@@ -23,7 +23,7 @@
 
 ## Extensions
  - [[Extension scripts]] - write your own post-processing, scan, queue or scheduler scripts (and share them)
- - [[API reference]] - how to communicate with NZBGet from other applications or scripts
+ - [[API]] - how to communicate with NZBGet from other applications or scripts
 
 ## More
  - [[History (ChangeLog)|https://github.com/nzbget/nzbget/releases]]

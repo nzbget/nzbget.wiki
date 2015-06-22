@@ -1,4 +1,4 @@
-**TODO**: this document must be splitted into pieces and reformatted for GitHub.
+'''TODO''': this document must be splitted into pieces and reformatted for GitHub.
 
 = Program control =
 == Method "version" ==

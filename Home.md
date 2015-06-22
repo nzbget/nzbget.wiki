@@ -1,3 +1,5 @@
+**Status:** the wiki-migration from SourceForge is in progress, not all documents are migrated yet. Please visit the [[old site|http://nzbget.net/Documentation]] for complete documentation.
+
 ## Installation manuals
  - [[Installation on Windows]]
  - [[Installation on Mac]]

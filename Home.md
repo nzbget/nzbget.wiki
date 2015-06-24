@@ -13,7 +13,7 @@
 
 ## Configuration
  - [[Performance tips]] - get the most from your device
- - [[Choosing a cipher]] - how to improve TLS/SSL speed
+ - [[Choosing cipher]] - how to improve TLS/SSL speed
  - [[NZBGet behind other web-server]] - if you already have a web-server
 
 ## Usage

@@ -6,7 +6,7 @@ Request for list of downloads (nzb-files).
 This method returns summary information for each group (nzb-file).
 
 ###Parameters
-* **NumberOfLogEntries** (int) - **~~`v15.0`~~** Number of post-processing log-entries (field ''Log''), which should be returned for the top (currently processing) item in post-processing state. Deprecated, must be 0.
+* **NumberOfLogEntries** (int) - **~~`v15.0`~~** Number of post-processing log-entries (field **Log**), which should be returned for the top (currently processing) item in post-processing state. Deprecated, must be 0.
 
 ###Return value
 This method returns array of structures with following fields:
@@ -35,14 +35,14 @@ This method returns array of structures with following fields:
 - **RemainingParCount** (int) - Remaining (current) number of par-files in group.
 - **MinPostTime** (int) - Date/time when the oldest file in the group was posted to newsgroup (Time is in C/Unix format).
 - **MaxPostTime** (int) - Date/time when the newest file in the group was posted to newsgroup (Time is in C/Unix format).
-- **MinPriority** (int) - **~~`v13.0`~~** Deprecated, use ''MaxPriority'' instead.
+- **MinPriority** (int) - **~~`v13.0`~~** Deprecated, use *MaxPriority* instead.
 - **MaxPriority** (int) - Priority of the group. "Max" in the field name has historical reasons.
 - **ActiveDownloads** (int) - Number of active downloads in the group. With this filed can be determined what group(s) is (are) being currently downloaded. In most cases only one group is downloaded at a time however more that one group can be downloaded simultaneously when the first group is almost completely downloaded.
 - **Status** (string)- Status of the group:
   - QUEUED - queued for download;
   - PAUSED - paused;
   - DOWNLOADING - item is being downloaded;
-  - FETCHING - nzb-file is being fetched from URL (''Kind=URL'');
+  - FETCHING - nzb-file is being fetched from URL (*Kind=URL*);
   - PP_QUEUED - queued for post-processing (completely downloaded);
   - LOADING_PARS - stage of par-check;
   - VERIFYING_SOURCES - stage of par-check;
@@ -65,16 +65,14 @@ This method returns array of structures with following fields:
 - **DupeKey** (string) - Duplicate key. See [[RSS]].
 - **DupeScore** (int) - Duplicate score. See [[RSS]].
 - **DupeMode** (string) - Duplicate mode. One of *SCORE*, *ALL*, *FORCE*. See [[RSS]].
-- **Parameters** (struct[]) - Post-processing parameters for group. See below.
-- **Deleted** (bool) - **~~`v12.0`~~** Deprecated, use ''DeleteStatus'' instead.
+- **Parameters** (struct[]) - Post-processing parameters for group. An array of structures with following fields:
+   - **Name** (string)- Name of post-processing parameter.
+   - **Value** (string) - Value of post-processing parameter.
+- **Deleted** (bool) - **~~`v12.0`~~** Deprecated, use *DeleteStatus* instead.
 - **ServerStats** (struct[]) - Per news-server download statistics. For description see method [[history|API-Method "history"]].
 - **ParStatus**, **UnpackStatus**, **MoveStatus**, **ScriptStatus**, **DeleteStatus**, **MarkStatus**, **ScriptStatuses**, **PostTotalTimeSec**, **ParTimeSec**, **RepairTimeSec**, **UnpackTimeSec** - These fields have meaning only for a group which is being currently post-processed. For description see method [[history|API-Method "history"]].
 - **PostInfoText** (string) - Text with short description of current action in post processor. For example: "Verifying file myfile.rar". Only for a group which is being currently post-processed. 
-- **PostStageProgress** (int) - Completing of current stage. A number in the range 0..1000. Divide it to 10 to get percent-value. Only for a group which is being currently post-processed.
+- **PostStageProgress** (int) - Completing of current stage, in permille. 1000 means 100.0%. Only for a group which is being currently post-processed.
 - **PostTotalTimeSec** (int) - Number of seconds this post-job is being processed (after it first changed the state from PP-QUEUED). Only for a group which is being currently post-processed.
 - **PostStageTimeSec** (int) - Number of seconds the current stage is being processed. Only for a group which is being currently post-processed.
-- **Log** (struct[]) - **~~`v15.0`~~** Array of structs with log-messages. For description of struct see method [[log|API-Method "log"]]. Only for a group which is being currently post-processed. The number of returned entries is limited by parameter ''NumberOfLogEntries''. Deprecated, use method [[loadlog|API-Method "loadlog"]] instead.
-
-Field **Parameters** is an array of structures with following fields:
-- **Name** (string)- Name of post-processing parameter.
-- **Value** (string) - Value of post-processing parameter.
+- **Log** (struct[]) - **~~`v15.0`~~** Array of structs with log-messages. For description of struct see method [[log|API-Method "log"]]. Only for a group which is being currently post-processed. The number of returned entries is limited by parameter *NumberOfLogEntries*. Deprecated, use method [[loadlog|API-Method "loadlog"]] instead.

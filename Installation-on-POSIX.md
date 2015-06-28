@@ -33,30 +33,37 @@ sudo apt-get install build-essential libncurses5-dev libssl-dev libxml2-dev -y
 ## Compiling ##
 * download NZBGet source code from [[Download Page|http://nzbget.net/download]]
 * untar the nzbget-source via
-```shell
+
+ ```shell
 tar -zxf nzbget-VERSION-src.tar.gz 
-```
+ ```
 * change into nzbget-directory via
-```shell
+
+ ```shell
 cd nzbget-VERSION 
-```
+ ```
 * configure it via
-```shell
+
+ ```shell
 ./configure 
-```
+ ```
 maybe you have to tell configure, where to find some libraries, see Configure-options below.
 * compile it via
-```shell
+
+ ```shell
 make 
-```
+ ```
 * become root via
-```shell
+
+ ```shell
 su 
-```
+ ```
 * install it via
-```shell
+
+ ```shell
 make install 
 ```
+
 **NOTE**: if you want to spare some space on the drive you can install the stripped version (which is much smaller) of the binary instead:
 ```shell
 make install-strip

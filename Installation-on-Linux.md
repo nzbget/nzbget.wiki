@@ -8,27 +8,27 @@ NZBGet's [[Download Page|http://nzbget.net/download]] provides installer for Lin
 ## Automatic installation ##
 - Download the installer package from [[Download Page|http://nzbget.net/download]].
 If your device has a decent version of **wget** you can also download the installer directly on your device with the following command (that's one long command):
-```
+ ```
 wget -O - http://nzbget.net/info/nzbget-version-linux.json | \
     sed -n "s/^.*stable-download.*: \"\(.*\)\".*/\1/p" | \
     wget --no-check-certificate -i - -O nzbget-latest-bin-linux.run || \
     echo "*** Download failed ***"
-```
+ ```
 
 - If the above command fails use your web-browser to download the installer package, then put it on your device.
 
 - Start the installer from terminal (change the name of installer package file if necessary):
 
-<pre>sh nzbget-latest-bin-linux.run</pre>
+ <pre>sh nzbget-latest-bin-linux.run</pre>
 
 ## Customized installation ##
 - By default NZBGet is installed into directory **nzbget** in the current directory. You can specify another directory using parameter **--destdir**:
 
-<pre>sh nzbget-latest-bin-linux.run --destdir /path/to/install/nzbget</pre>
+ <pre>sh nzbget-latest-bin-linux.run --destdir /path/to/install/nzbget</pre>
 
 - CPU architecture is detected automatically by installer. If that doesn't work or if you want to prepare the installation for usage on another computer the target CPU architecture can be specified with parameter **--arch <CPU-ARCH>**:
 
-<pre>sh nzbget-latest-bin-linux.run --arch armhf</pre>
+ <pre>sh nzbget-latest-bin-linux.run --arch armhf</pre>
 
 Use parameter **-h** to get the list of supported CPU architectures.
 - If you want to extract all files included within installer use parameter **--unpack**. All files including binaries for all CPU architectures will be unpacked and no post-install configuration will be performed.

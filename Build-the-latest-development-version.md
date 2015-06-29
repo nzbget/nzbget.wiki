@@ -11,6 +11,17 @@ Change to new directory:
 ```shell
 cd nzbget-git
 ```
+
+You have to do command "git clone" only once. To fetch the newest sources later you can update your local files with:
+```shell
+git pull
+```
+
+After cloning of the repository by default the branch **develop** is selected. If you need to build another branch, you have to select it first with command "checkout", for example to select branch "18-feed-script":
+```shell
+git checkout 18-feed-script
+```
+
 Update timestamps of three important files to prevent the unnecessary executing of autoconf and automake:
 ```shell
 touch configure

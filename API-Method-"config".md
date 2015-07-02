@@ -6,7 +6,7 @@ struct[] config()
 Returns current configuration loaded into program. Please note that the configuration file on disk may differ from the loaded configuration. This may occur if the configuration file on disk was changed after the program was launched or the program may become some options passed via command line.
 
 ### Return value
-This method returns an array of structures with following fields:
+This method returns array of structures with following fields:
 - **Name** (string) - Option name.
 - **Value** (string) - Option value.
 

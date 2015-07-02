@@ -1,4 +1,4 @@
-**Status:** the wiki-migration from SourceForge is in progress, not all documents are migrated yet. Please visit the [[old site|http://nzbget.net/Documentation]] for complete documentation.
+**Status:** the wiki-migration from SourceForge is in progress, not all documents are migrated yet. Missing documents can be found on the [[old site|http://nzbget.net/Documentation]].
 
 ## Installation manuals
  - [[Installation on Windows]]

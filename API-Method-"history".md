@@ -1,0 +1,124 @@
+### Signature
+```C#
+struct[] history(bool Hidden) 
+```
+
+Request for list of items in history-list.
+
+### Parameters
+- **Hidden** (bool) - Also return hidden history records. Use this only if you need to see the old (hidden) history records (Kind=DUP). Normal (unhidden) records are always returned.
+
+### Return value
+This method returns an array of structures with following fields:
+- **NZBID** (int) - ID of NZB-file.
+- **ID** (int) - **~~`v13.0`~~** Deprecated, use *NZBID* instead.
+- **Kind** (string) - Kind of history item. One of the predefined text constants:
+   - NZB for nzb-files;
+   - URL for failed URL downloads. **NOTE:** successful URL-downloads result in adding files to download queue, a success-history-item is not created in this case;
+   - DUP for hidden history items.
+- **NZBFilename** (string) - Name of nzb-file, this file was added to queue from. The filename could include fullpath (if client sent it by adding the file to queue).
+- **Name** (string) - The name of nzb-file or info-name of URL, without path and extension. Ready for user-friendly output.
+- **NZBNicename** (string) - **~~`v12.0`~~** Deprecated, use *Name* instead.
+- **URL** (string) - URL.
+- **HistoryTime** (int) - Date/time when the file was added to history (Time is in C/Unix format).
+- **DestDir** (string) - Destination directory for output files.
+- **FinalDir** (string) - Final destination if set by one of post-processing scripts. Can be set only for items in post-processing state. 
+- **Category** (string) - Category for group or empty string if none category is assigned.
+- **FileSizeLo** (int) - Initial size of all files in group in bytes, Low 32-bits of 64-bit value.
+- **FileSizeHi** (int) - Initial size of all files in group in bytes, High 32-bits of 64-bit value.
+- **FileSizeMB** (int) - Initial size of all files in group in megabytes.
+- **FileCount** (int) - Initial number of files in group.
+- **RemainingFileCount** (int) - Number of parked files in group. If this number is greater than "0", the history item can be returned to download queue using command "HistoryReturn" of method "editqueue".
+- **MinPostTime** (int) - Date/time when the oldest file in the item was posted to newsgroup (Time is in C/Unix format).
+- **MaxPostTime** (int) - Date/time when the newest file in the item was posted to newsgroup (Time is in C/Unix format).
+- **TotalArticles** (int) - Total number of articles in all files of the group.
+- **SuccessArticles** (int) - Number of successfully downloaded articles.
+- **FailedArticles** (int) - Number of failed article downloads.
+- **Health** (int) - Final health of the group, in permille. 1000 means 100.0%. Higher values are better. See forum topic [http://nzbget.sourceforge.net/forum/viewtopic.php?f=3&t=886 Download health monitoring].
+- **DownloadedSizeLo** (int) - **`v14.0`** Amount of downloaded data for group in bytes, Low 32-bits of 64-bit value.
+- **DownloadedSizeHi** (int) - **`v14.0`** Amount of downloaded data for group in bytes, High 32-bits of 64-bit value.
+- **DownloadedSizeMB** (int) - **`v14.0`** Amount of downloaded data for group in megabytes.
+- **PostTotalTimeSec** (int) - **`v14.0`** Total post-processing time in seconds.
+- **ParTimeSec** (int) - **`v14.0`** Par-check time in seconds (incl. verification and repair).
+- **RepairTimeSec** (int) - **`v14.0`** Par-repair time in seconds.
+- **UnpackTimeSec** (int) - **`v14.0`** Unpack time in seconds.
+- **MessageCount** (int) - **`v15.0`** Number of messages stored in the item log. Messages can be retrieved with method [[#Method_"loadlog"|loadlog]].
+- **DupeKey** (string) - Duplicate key. See [[RSS#Duplicates]].
+- **DupeScore** (int) - Duplicate score. See [[RSS#Duplicates]].
+- **DupeMode** (string) - Duplicate mode. One of *SCORE*, *ALL*, *FORCE*. See [[RSS#Duplicates]].
+- **Status** (string) - Total status of the download. One of the predefined text constants such as *SUCCESS/ALL* or *FAILURE/UNPACK*, etc. For the complete list see below.
+- **ParStatus** (string) - Result of par-check/repair:
+  - NONE - par-check wasn't performed;
+  - FAILURE - par-check has failed;
+  - REPAIR_POSSIBLE - download is damaged, additional par-files were downloaded but the download was not repaired. Either the option *ParRepair* is disabled or the par-repair was cancelled by option *ParTimeLimit*;
+  - SUCCESS - par-check was successful;
+  - MANUAL - download is damaged but was not checked/repaired because option *ParCheck* is set to *Manual*.
+- **UnpackStatus** (string) - Result of unpack:
+  - NONE - unpack wasn't performed, either no archive files were found or the unpack is disabled for that download or globally;
+  - FAILURE - unpack has failed;
+  - SPACE - unpack has failed due to not enough disk space;
+  - PASSWORD - unpack has failed because the password was not provided or was wrong. Only for rar5-archives;
+  - SUCCESS - unpack was successful.
+- **UrlStatus** (string) - Result of URL-download:
+  - NONE - that nzb-file were not fetched from an URL;
+  - SUCCESS - that nzb-file was fetched from an URL;
+  - FAILURE - the fetching of the URL has failed.
+  - SCAN_SKIPPED - The URL was fetched successfully but downloaded file was not nzb-file and was skipped by the scanner;
+  - SCAN_FAILURE - The URL was fetched successfully but an error occurred during scanning of the downloaded file. The downloaded file isn't a proper nzb-file. This status usually means the web-server has returned an error page (HTML page) instead of the nzb-file.
+- **ScriptStatus** (string) - Accumulated result of all post-processing scripts. One of the predefined text constants: *NONE*, *FAILURE*, *SUCCESS*. Also see field *ScriptStatuses*.
+- **ScriptStatuses** (struct[]) - Status info of each post-processing script. See below.
+- **MoveStatus** (string) - Result of moving files from intermediate directory into final directory:
+  - NONE - the moving wasn't made because either the option **InterDir** is not in use or the par-check or unpack have failed;
+  - SUCCESS - files were moved successfully;
+  - FAILURE - the moving has failed.
+- **DeleteStatus** (string) - Indicates if the download was deleted:
+  - NONE - not deleted;
+  - MANUAL - the download was manually deleted by user;
+  - HEALTH- the download was deleted by health check;
+  - DUPE - the download was deleted by duplicate check.
+  - BAD - **`v14.0`** the download was marked as *BAD* by a queue-script during download.
+- **MarkStatus** (string) - Indicates if the download was marked by user:
+  - NONE - not marked;
+  - GOOD - the download was marked as good by user using command *Mark as good* in history dialog;
+  - BAD - the download was marked as bad by user using command *Mark as bad* in history dialog;
+- **Parameters** (struct[]) - Post-processing parameters for group. For description of struct see method [[listgroups|API-Method "listgroups"]].
+- **ServerStats** (struct[]) - Per-server article completion statistics.
+- **Log** (struct[]) - **~~`v13.0`~~** Deprecated, was never really used.
+
+#### Field Status
+Field **Status** can be set to one of the following values:
+##### For history items with *Kind=NZB*
+  - **FAILURE/BAD** - The download was marked as bad by user using command *Mark as bad* in history dialog.
+  - **SUCCESS/GOOD** - The download was marked as good by user using command *Mark as good* in history dialog.
+  - **SUCCESS/MARK** - {{V 15.0}} The download was marked as success by user using command *Mark as success* in history dialog.
+  - **DELETED/MANUAL** - The download was manually deleted by user.
+  - **DELETED/DUPE** - The download was deleted by duplicate check.
+  - **FAILURE/PAR** - The par-check has failed.
+  - **FAILURE/UNPACK** - The unpack has failed and there are no par-files.
+  - **FAILURE/MOVE** - An error has occurred when moving files from intermediate directory into the final destination directory.
+  - **WARNING/DAMAGED** - Par-check is required but is disabled in settings (option *ParCheck=Manual*).
+  - **WARNING/REPAIRABLE** - Par-check has detected a damage and has downloaded additional par-files but the repair is disabled in settings (option *ParRepair=no*).
+  - **FAILURE/HEALTH** - Download health is below critical health. No par-check was made (there are no par-files or the download was aborted by health check). No unpack was made (there are no archive files or unpack was disabled for that download or globally or the download was aborted by health check).
+  - **WARNING/HEALTH** - Download health is below 100.0%. No par-check was made (there are no par-files). No unpack was made (there are no archive files or unpack was disabled for that download or globally).
+  - **SUCCESS/HEALTH** - Download was successful, download health is 100.0%. No par-check was made (there are no par-files). No unpack was made (there are no archive files or unpack was disabled for that download or globally).
+  - **WARNING/SPACE** - Unpack has failed due to not enough space on the drive.
+  - **WARNING/PASSWORD** - Unpack has failed because the password was not provided or was wrong.
+  - **SUCCESS/ALL** - Downloaded and par-checked or unpacked successfully. All post-processing scripts were successful. The download is completely OK.
+  - **SUCCESS/UNPACK** - Similar to *SUCCESS/ALL* but no post-processing scripts were executed. Downloaded and unpacked successfully. Par-check was successful or was not necessary.
+  - **SUCCESS/PAR** - Similar to *SUCCESS/ALL* but no post-processing scripts were executed. Downloaded and par-checked successfully. No unpack was made (there are no archive files or unpack was disabled for that download or globally).
+  - **WARNING/SCRIPT** - Downloaded successfully. Par-check and unpack were either successful or were not performed. At least one of the post-processing scripts has failed.
+
+##### For history items with *Kind=URL*
+  - **DELETED/MANUAL** - The download was manually deleted by user.
+  - **DELETED/DUPE** - The download was deleted by duplicate check.
+  - **FAILURE/FETCH** - Fetching of the URL has failed.
+  - **WARNING/SKIPPED** - The URL was fetched successfully but downloaded file was not nzb-file and was skipped by the scanner.
+  - **FAILURE/SCAN** - The URL was fetched successfully but an error occurred during scanning of the downloaded file. The downloaded file isn't a proper nzb-file. This status usually means the web-server has returned an error page (HTML page) instead of the nzb-file.
+
+##### For history items with *Kind=DUP*
+  - **SUCCESS/HIDDEN** - The hidden history item has status *SUCCESS*.
+  - **FAILURE/HIDDEN** - The hidden history item has status *FAILURE*.
+  - **DELETED/MANUAL** - The download was manually deleted by user.
+  - **DELETED/DUPE** - The download was deleted by duplicate check.
+  - **FAILURE/BAD** - The download was marked as bad by user using command *Mark as bad* in history dialog.
+  - **SUCCESS/GOOD** - The download was marked as good by user using command *Mark as good* in history dialog.

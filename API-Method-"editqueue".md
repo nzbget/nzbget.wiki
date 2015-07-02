@@ -6,7 +6,7 @@ bool editqueue(string Command, int Offset, string EditText, int[] IDs)
 Edit items in download queue or in history.
 
 ### Parameters
-- **Command** - one of the following commands:
+- **Command** (string) - one of the following commands:
 	- **FileMoveOffset** - Move files to *Offset* relative to the current position in queue.
 	- **FileMoveTop** - Move files to top of queue.
 	- **FileMoveBottom** - Move files to bottom of queue.
@@ -57,9 +57,9 @@ Edit items in download queue or in history.
 	- **HistoryMarkBad** - Mark history item as bad (and download other duplicate). See [[RSS]].
 	- **HistoryMarkBad** - Mark history item as good. See [[RSS]].
 	- **HistoryMarkSuccess** - **`v15.0`** Mark history item as success. See [[RSS]].
-- **Offset** - offset for commands *FileMoveOffset* and *GroupMoveOffset*. For all other commands must be "0".
-- **EditText** - additional parameter if mentioned in the command description, otherwise an empty string.
-- **IDs** - array of IDs (as integers).
+- **Offset** (int) - offset for commands *FileMoveOffset* and *GroupMoveOffset*. For all other commands must be "0".
+- **EditText** (string) - additional parameter if mentioned in the command description, otherwise an empty string.
+- **IDs** (struct[]) - array of IDs (as integers).
   - File-commands (FileXXX) need ID of file.
   - All other commands need NZBID.
 

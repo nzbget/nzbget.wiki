@@ -1,5 +1,3 @@
-**Status:** wiki-migration from SourceForge is in progress, not all documents are migrated yet. Missing documents can be found on the [[old site|http://nzbget.net/Documentation]].
-
 ## Installation manuals
  - [[Installation on Windows]]
  - [[Installation on Mac]]
@@ -24,7 +22,12 @@
  - [[Command line reference]] - detailed documentation for terminal or shell scripts
 
 ## Extensions
- - [[Extension scripts]] - write your own post-processing, scan, queue or scheduler scripts (and share them)
+ - [[Extension scripts]] - basic information about writing your own scripts.
+    - [[Post-processing scripts]]
+    - [[Scan scripts]]
+    - [[Queue scripts]]
+    - [[Scheduler scripts]]
+    - [[Feed scripts]]
  - [[API]] - how to communicate with NZBGet from other applications or scripts
 
 ## More

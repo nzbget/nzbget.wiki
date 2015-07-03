@@ -9,7 +9,7 @@ Queue scripts are a kind of [[Extension scripts]]. Please read the general infor
 ## Configuration options ##
 Like other extension scripts the scan scripts become [NZBGet configuration options](https://github.com/nzbget/nzbget/wiki/Extension-scripts#nzbget-configuration-options) (env. vars with prefix **NZBOP_**) and [Script configuration options](https://github.com/nzbget/nzbget/wiki/Extension-scripts#script-configuration-options) (env. vars with prefix **NZBPO_**) passed. In addition the information about the file currently processed is passed as well:
 
-### Queue event information ###
+## Queue event information ##
 - **NZBNA_DIRECTORY** - Destination directory for downloaded files.
 - **NZBNA_FILENAME** - Filename of the nzb-file. If the file was added from nzb-directory this is the fullname with path. If the file was added via web-interface it contains only filename without path.
 - **NZBNA_NZBNAME** - Nzb-name as displayed in web-interface.
@@ -19,7 +19,7 @@ Like other extension scripts the scan scripts become [NZBGet configuration optio
 - **NZBNA_NZBID** - IF of queue entry, can be used in RPC-calls.
 - **NZBNA_EVENT** - Describes why the script was called. See below.
 
-### Queue event type ###
+## Queue event type ##
 In v14 there are three reason why the queue scripts are called. The event type is passed with env. var **NZBNA_EVENT** and can have following values:
 - **NZB_ADDED** - after adding of nzb-file to queue;
 - **FILE_DOWNLOADED** - after a file included in nzb is downloaded;
@@ -41,5 +41,5 @@ In addition to checking the parameter **NZBNA_EVENT** the script can tell NZBGet
 
 That has an advantage that the script isn't called on events it can't process anyway.
 
-### Control commands ###
+## Control commands ##
 *TODO*

@@ -1,1 +1,1 @@
-Forum link: http://nzbget.net/forum.
+Forum link: http://forum.nzbget.net.

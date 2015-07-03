@@ -127,3 +127,42 @@ echo "[NZB] FINALDIR=/path/to/new/location";
 ```
 
 Command *FINALDIR* sets a separate property *FinalDir* of the download. If it is set, that path is shown in the history dialog in web-interface. That path is also passed to post-processing scripts in a separate parameter (env. var. *NZBPP_FINALDIR*), which most scripts ignore. Command *DIRECTORY* changes the destination path of the download and affects the code accessing that info, for example the command *Post-process again* will work on new path.
+
+## Testing ##
+To test a pp-script save it to a text file, make it executable and put into **ScriptDir**. Then refresh the page in web-browser (a reload of NZBGet is not needed), click on any download in the download list, then click on button **Postprocess**. Here select your script. When the download is finished the script is executed.
+
+**TIP**: to test a script after you made changes to it, use command **Post-process again** from the history page in web-interface.
+
+Example of a very simple post-processing script:
+```shell
+#!/bin/sh 
+
+##############################################################################
+### NZBGET POST-PROCESSING SCRIPT                                          ###
+
+# Print test message.
+#
+# This is a test script. It prints one message to log. Here in the
+# long description we could write instructions for user.
+#
+# The long description can have multiple paragraphs when needed. Like
+# this one.
+
+### NZBGET POST-PROCESSING SCRIPT                                          ###
+##############################################################################
+
+echo "post-processing script test"
+```
+
+Our simple test script prints a message to standard output stream:
+```shell
+echo "post-processing script test"
+```
+
+NZBGet receives the message and adds it to Messages-log. You can set message kind by using prefixes:
+```shell
+echo "[DETAIL] This is detail-message"
+echo "[INFO] This is info-message"
+echo "[WARNING] This is warning-message"
+echo "[ERROR] This is error-message"
+```

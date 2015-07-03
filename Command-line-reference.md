@@ -448,7 +448,7 @@ Following actions are available for editing of individual files in download queu
 - **U** - unpause (resume) file;
 - **D** - delete file from download queue;
 
-The IDs of files are listed in square braces by the command `nzbget -L F` (see command [[#Command_--list | --list]]).
+The IDs of files are listed in square braces by the command `nzbget -L F` (see  [command --list](#command---list)).
 
 Example: move two files with IDs #5 and #10 two positions up in queue:
 ```
@@ -499,7 +499,7 @@ Following actions are available for editing of groups in download queue:
 
 After executing of move-commands (T, B, +\<offset>, -\<offset>) the individual files belonging to affected group is aligned, if they were not before. That can happen only if the individual files were moved manually in queue.
 
-Command edit for groups requires IDs of files to be passed. For this purpose the ID of any file belonging to the group can be used. The command `nzbget -L G` prints the first and the last ID of the group (see [[#Groups_in_download_queue | Groups in download queue]]). It's better to use the last ID to avoid the situation when the ID of the first file in download queue was passed and the file was completely downloaded and removed from download queue before the edit command was received.
+Command edit for groups requires IDs of files to be passed. For this purpose the ID of any file belonging to the group can be used. The command `nzbget -L G` prints the first and the last ID of the group (see [Groups in download queue](#groups-in-download-queue)). It's better to use the last ID to avoid the situation when the ID of the first file in download queue was passed and the file was completely downloaded and removed from download queue before the edit command was received.
 
 Example: pause the group containing files with IDs #200-259:
 ```

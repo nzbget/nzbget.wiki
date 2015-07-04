@@ -10,7 +10,7 @@ or
 game of thrones
 ```
 
-If multiple words are provided they all must be present. A search is performed on word basis - the title is separated into words first and then the words from filter are checked if they present in feed item title. This means that search for **gam** will not match word **game** in the title. But you can use wildcard symbols ? and *. ? matches any (one) character, * matches a sequence of characters. For example:
+If multiple words are provided they all must be present. A search is performed on word basis - the title is separated into words first and then the words from filter are checked if they present in feed item title. This means that search for **gam** will not match word **game** in the title. But you can use wildcard symbols `?` and `*`. `?` matches any (one) character, `*` matches a sequence of characters. For example:
 ```
 gam*
 ```
@@ -38,7 +38,9 @@ game of thrones S03E??
 this matches only season 3 of "game of thrones".
 
 **Title** is not the only field of feed item. The item has also other fields such as **category**, **age**, **size**, etc. To search in additional fields put the field name with colon-character before search word:
- category:*hd*
+```
+category:*hd*
+```
 matches feed items having sub-string "hd" in category name. All searchable fields are listed later in this document.
 
 One search word with its associated field is referred as **search term** in this document.
@@ -47,20 +49,20 @@ Example of search terms:
 
 Term|Description
 ----|-----------
-game|Title must contain word "game".
-title:game|The same as above: title must contain word "game".
-category:*hd*|Category contains substring "hd".
-age:>2h|Post age at least 2 hours.
-size:<5GB|Post size less than 5GB.
+`game`|Title must contain word "game".
+`title:game`|The same as above: title must contain word "game".
+`category:*hd*`|Category contains substring "hd".
+`age:>2h`|Post age at least 2 hours.
+`size:<5GB`|Post size less than 5GB.
 
 Combining multiple terms into a search string we can construct more complex criteria:
 
 Filter|Description
 ----|-----------
-game of thrones|Title must contain words "game", "of" and "thrones".
-game of thrones category:*hd*|Title must contain words "game", "of" and "thrones" and the category must contain substring "hd".
-game of thrones category:*hd* age:>2h|As above and age at least 2 hours.
-game of thrones category:*hd* age:>2h size:>1GB size:<5GBAs above and post size between 1GB and 5GB.
+`game of thrones`|Title must contain words "game", "of" and "thrones".
+`game of thrones category:*hd*`|Title must contain words "game", "of" and "thrones" and the category must contain substring "hd".
+`game of thrones category:*hd* age:>2h`|As above and age at least 2 hours.
+`game of thrones category:*hd* age:>2h size:>1GB size:<5GB`|As above and post size between 1GB and 5GB.
 
 ## Terms ##
 Formal definition of search terms:
@@ -79,22 +81,22 @@ param|Parameter for command.
 ### Commands ###
 Command|Description
 ----|-----------
--@|Search for word "param" This is default command, the "@" can be omitted.
-$|"param" defines a regular expression (using POSIX Extended Regular Expressions syntax).
-=|equal.
-<|less than.
-<=|equal or less than.
->|greater than.
->=|equal or greater than.
+`@`|Search for word "param" This is default command, the "@" can be omitted.
+`$`|"param" defines a regular expression (using POSIX Extended Regular Expressions syntax).
+`=`|equal.
+`<`|less than.
+`<=`|equal or less than.
+`>`|greater than.
+`>=`|equal or greater than.
 
-- Commands @ and $ are for use with text fields (title, filename, category, link, genre, dupekey).
-- Commands =, <, <=, > and >= are for use with numeric fields (size, age, rating, imdbid, rageid, season, episode, priority, dupescore).
+- Commands `@` and `$` are for use with text fields (title, filename, category, link, genre, dupekey).
+- Commands `=`, `<`, `<=`, `>` and `>=` are for use with numeric fields (size, age, rating, imdbid, rageid, season, episode, priority, dupescore).
 
-####More about text search (command @)####
-- Text search supports wildcard characters * (matches any number of any characters), ? (matches any one character) and # (matches one digit);
+#### More about text search (command @) ####
+- Text search supports wildcard characters `*` (matches any number of any characters), `?` (matches any one character) and `#` (matches one digit);
 - Text search is by default performed against words (word-search mode): the field content is separated into words and then each word is checked against pattern.
-- If the search pattern starts and ends with * (star) the search is performed against the whole field content (substring-search mode).
-- If the search pattern contains word separator characters (except * and ?) the search is performed on the whole field (the word-search would be obviously never successful in this case). 
+- If the search pattern starts and ends with `*` (star) the search is performed against the whole field content (substring-search mode).
+- If the search pattern contains word separator characters (except `*` and `?`) the search is performed on the whole field (the word-search would be obviously never successful in this case). 
 - Following characters assumed to be word separators: !\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~.
 
 ### Param ###
@@ -102,13 +104,17 @@ $|"param" defines a regular expression (using POSIX Extended Regular Expressions
 - For field **age** the parameter can have suffixes "m" (minutes), "h" (hours), "d" (days). If not specified the days are assumed.
 - Field "rating" can be used with integer or floating point parameter. Integer parameter is interpreted as value of rating between 0 and 100. A floating point value is used as rating between 0.0 and 10.0.
 
-**NOTE**:  Only fields **title**, **filename** and **age** are always present. The availability of other fields depend on rss feed provider. Fields not present in the feed should not be searched.
+**NOTE**: Only fields **title**, **filename** and **age** are always present. The availability of other fields depend on rss feed provider. Fields not present in the feed should not be searched.
 
 ## Grouping and OR-operator ##
 Multiple terms separated with spaces all must match for the whole search string to match. Sometimes you may need to match **any** of the terms instead of **all**. For this purposes there is an *OR*-operator. In the next example titles having either 720p or 1080p (or both) are matching:
- 720p | 1080p
+```
+720p | 1080p
+```
 If you need to mix OR-operator with AND-condition (default) you can (and should) use braces for grouping:
- dexter ( 720p | 1080p )
+```
+dexter ( 720p | 1080p )
+```
 In this example titles having word "dexter" and either 720p or 1080p (or both) are matching.
 
 **IMPORTANT:** braces and |-character must be surrounded with spaces.
@@ -137,33 +143,33 @@ Examples of search strings:
 
 Filter|Result|Remark
 ------|------|------
-game|MATCH|
-games|FAIL|
-gam|FAIL|
-gam*|MATCH|
-am*|FAIL|
-*am*|MATCH|
-game of thrones|MATCH|
-game of throne|FAIL|
-game of throne*|MATCH|
-game.of?thrones|MATCH|substring-search because of point-character, which is a word-separator
-game*of*thrones|FAIL|word-search
-game*of*thrones*|FAIL|word-search
-*game*of*thrones*|MATCH|substring-search because of stars at the beginning and the end
-game of throne*|MATCH|
-game of thrones WEB-DL|MATCH|
-game of thrones -WEB-DL|FAIL|
-+title:@game|MATCH|
--game|FAIL|
--kings|MATCH|
-title:game.of.thrones size:<4GB|MATCH|
-title:game.of?thrones|MATCH|
-@game|MATCH|
-size:<1.4GB|FAIL|
-HDTV category:*hd* -evolve s02e* size:>600MB size:<2000MB|MATCH|
-size:<2000MB|MATCH|
-age:<10|MATCH|less than 10 days
-$game.*\.s02e[0-9]*\..*|MATCH|regular expression
+`game`|MATCH|
+`games`|FAIL|
+`gam`|FAIL|
+`gam*`|MATCH|
+`am*`|FAIL|
+`*am*`|MATCH|
+`game of thrones`|MATCH|
+`game of throne`|FAIL|
+`game of throne*`|MATCH|
+`game.of?thrones`|MATCH|substring-search because of point-character, which is a word-separator
+`game*of*thrones`|FAIL|word-search
+`game*of*thrones*`|FAIL|word-search
+`*game*of*thrones*`|MATCH|substring-search because of stars at the beginning and the end
+`game of throne*`|MATCH|
+`game of thrones WEB-DL`|MATCH|
+`game of thrones -WEB-DL`|FAIL|
+`+title:@game`|MATCH|
+`-game`|FAIL|
+`-kings`|MATCH|
+`title:game.of.thrones size:<4GB`|MATCH|
+`title:game.of?thrones`|MATCH|
+`@game`|MATCH|
+`size:<1.4GB`|FAIL|
+`HDTV category:*hd* -evolve s02e* size:>600MB size:<2000MB`|MATCH|
+`size:<2000MB`|MATCH|
+`age:<10`|MATCH|less than 10 days
+`$game.*\.s02e[0-9]*\..*`|MATCH|regular expression
 
 ## Multiline filters ##
 If you have an RSS feed delivering much more items than you need you may require complex filters. RSS filter in NZBGet can have multiple lines. Each line is a rule and is processed separately. There are five kinds of rules:
@@ -248,6 +254,7 @@ name:value
 Options can be defined using long option names or short names:
 
 Option|Description
+------|-----------
 category (cat, c)|set category name, value is a string.
 pause (p)|add nzb in paused or unpaused state, possible values are: yes (y), no (n).
 priority (pr, r)|set priority, value is a signed integer number.

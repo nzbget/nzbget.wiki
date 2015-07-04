@@ -191,13 +191,13 @@ Accept: dexter S08E##
 ```
 
 Each feed item (nzb-file) is checked against these rules starting from the first rule in the list.
-- The first rule `Reject: age:>10` says that items older than 10 days must be rejected. Reject rules are final: if the item matches search string (age:>10) the item is rejected (not added to queue) and no other rules are checked for that item. If the rule doesn't match the item is considered good and other rules are checked then.
+- The first rule `Reject: age:>10` says that items older than 10 days must be rejected. Reject rules are final: if the item matches search string (`age:>10`) the item is rejected (not added to queue) and no other rules are checked for that item. If the rule doesn't match the item is considered good and other rules are checked then.
 - The second rule `Require: 720p` checks if item title has word "720p". If the rule matches the item is considered good and other rules are checked then. If the rule doesn't match the item is rejected (this is final) and no other rules checked for the item. Require-rules can be usually rewritten as Reject-rules by negating the search term:
   ```
 Reject: -720p
   ```
 If the search string consist of more than one term the negating can be difficult. Besides the require-rules often look more natural and are easier to read.
-- The third rule `*#` this is comment* is just skipped. You can use comments to describe complex parts of filters or to temporary comment out a rule for debugging.
+- The third rule `*# this is comment*` is just skipped. You can use comments to describe complex parts of filters or to temporary comment out a rule for debugging.
 - The fourth rule `Accept: game of thrones S03E##` causes items having words "game of thrones" and a word matching to pattern "S03E##" to be accepted. Accepted items are added to queue. No other rules are checked for such items. If search string doesn't match the rule is skipped and further rules are checked for the item.
 - The fifth rule `Accept: dexter S08E##` is similar to fourth but checks for other title.
 
@@ -380,12 +380,12 @@ Take a near look at the accept-rule we were using:
 ```
 Accept(dupekey:dexter-${1}-${2}): dexter S##E##
 ```
-The search string (dexter S##E##) consists of two search terms: "dexter" (just a word search) and "S##E##" (a pattern match). Special character # matches any digit. A sequence of pattern characters build a match-group. In our search string (dexter S##E##) we have two match-groups: one after "S" and another one after "E".
-After matching the actual values of match groups (for "S08E10" it's "08" and "10") can be used in option "dupekey" as variables ${1} and ${2}:
+The search string `dexter S##E##` consists of two search terms: `dexter` (just a word search) and `S##E##` (a pattern match). Special character `#` matches any digit. A sequence of pattern characters build a match-group. In our search string `dexter S##E##` we have two match-groups: one after "S" and another one after "E".
+After matching the actual values of match groups (for "S08E10" it's "08" and "10") can be used in option "dupekey" as variables `${1}` and `${2}`:
 ```
 dupekey:dexter-${1}-${2}
 ```
-Every pattern group is counted. If our search string would have "*dexter*" instead of "dexter" we would need to use variables 3 and 4:
+Every pattern group is counted. If our search string would have `*dexter*` instead of `dexter` we would need to use variables 3 and 4:
 ```
 Accept(dupekey:dexter-${3}-${4}): *dexter*S##E##*
 ```
@@ -397,32 +397,32 @@ There is another (better) way to add season and episode numbers into duplicate k
 ```
 Accept(dupekey:dexter-${season}-${episode}): dexter
 ```
-This has almost the same effect as using pattern matching "S##E##" and match-groups ${1} and ${2}. The advantage of using ${season} and ${episode} is that NZBGet automatically finds season and episode numbers in the title. In addition to common syntax "S##E##" a less usual syntax "#x##" (like "1x09") is also supported. When variables "season" and "episode" are used to build dupekey they are formatted in the same way (S## and E##) regardless of syntax which was used in the title.
+This has almost the same effect as using pattern matching `S##E##` and match-groups `${1}` and `${2}`. The advantage of using `${season}` and `${episode}` is that NZBGet automatically finds season and episode numbers in the title. In addition to common syntax `S##E##` a less usual syntax `#x##` (like "1x09") is also supported. When variables "season" and "episode" are used to build dupekey they are formatted in the same way (S## and E##) regardless of syntax which was used in the title.
 
-Variables ${season} and ${episode} can be used in other options too, not only "dupekey". This is true for match-groups ${1}, ${2}, etc. as well:
+Variables `${season}` and `${episode}` can be used in other options too, not only "dupekey". This is true for match-groups `${1}`, `${2}`, etc. as well:
 ```
 Accept(category:dexter-${season}): dexter
 ```
 
-### Option "season" ###
-Specially for seasoned TV shows there is a shorter syntax for "${season}-${episode}" in the dupekey:
+### Option "series" ###
+Specially for seasoned TV shows there is a shorter syntax for `${season}-${episode}` in the dupekey:
 ```
 Accept(series:dexter): dexter
 ```
-In this example items become duplicate key like "series=dexter-S08-E12". This is just a shorter form for "dupekey:series=dexter-${season}-${episode}". There is one small but important distinction though: if feed item doesn't have season or episode numbers then no duplicate is generated.
+In this example items become duplicate key like "series=dexter-S08-E12". This is just a shorter form for `dupekey:series=dexter-${season}-${episode}`. There is one small but important distinction though: if feed item doesn't have season or episode numbers then no duplicate is generated.
 
 The following examples show differences between three possible ways to add season and episode numbers to duplicate key: 
 
-NZB-Name|Duplicate key created by "dupekey:series=dexter-S${1}-E${2}" with "S##E##"|Duplicate key created by "dupekey:series=dexter-${season}-${episode}"|Duplicate key created by "series:dexter"
+NZB-Name|Duplicate key created by `dupekey:series=dexter-S${1}-E${2}` with "S##E##"|Duplicate key created by `dupekey:series=dexter-${season}-${episode}`|Duplicate key created by "series:dexter"
 --------|----------------------|--------|--------
 Dexter.S08E10.1080p|series=dexter-S08-E10|series=dexter-S08-E10|series=dexter-S08-E10
 Dexter.S08.Whole.Season.720p|series=dexter-${1}-${2}|series=dexter-S08-E00|\<empty>
 Dexter.8x10.1080p|series=dexter-${1}-${2}|series=dexter-S00-E00|\<empty>
 
 
-**TIP:** for seasoned TV shows use option "series:show-name", it gives best results and leaves duplicate key empty in situations where duplicate key cannot be confidently generated.
+**TIP:** for seasoned TV shows use option `series:show-name`, it gives best results and leaves duplicate key empty in situations where duplicate key cannot be confidently generated.
 
-Why two other syntaxes then? The syntax with match-groups has wider usage than just seasoned TV shows. It can be successfully used to identify dated tv-shows and for other nzb-files not related to video. Variables ${season} and ${episode} were implemented before the third syntax was invented. They were kept, may be someone find them useful for anything. And they also help to explain how option "series:name" works too.
+Why two other syntaxes then? The syntax with match-groups has wider usage than just seasoned TV shows. It can be successfully used to identify dated tv-shows and for other nzb-files not related to video. Variables `${season}` and `${episode}` were implemented before the third syntax was invented. They were kept, may be someone find them useful for anything. And they also help to explain how option `series:name` works too.
 
 **TIP:** in a case you forgot - you need to manually assign duplicate keys only for non-newznab feeds. Newznab feeds (with option extended=1) become duplicate keys automatically (for movies and seasoned TV shows). You still can manually assign dupekeys for newznab feeds too, if you want.
 

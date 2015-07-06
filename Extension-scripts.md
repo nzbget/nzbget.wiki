@@ -27,8 +27,8 @@ Example of a very simple post-processing script:
 ```shell
 #!/bin/sh 
 
-##############################################################################
-### NZBGET POST-PROCESSING SCRIPT                                          ###
+###########################################
+### NZBGET POST-PROCESSING SCRIPT       ###
 
 # Print test message.
 #
@@ -38,8 +38,8 @@ Example of a very simple post-processing script:
 # The long description can have multiple paragraphs when needed. Like
 # this one.
 
-### NZBGET POST-PROCESSING SCRIPT                                          ###
-##############################################################################
+### NZBGET POST-PROCESSING SCRIPT       ###
+###########################################
 
 echo "post-processing script test"
 ```
@@ -53,7 +53,7 @@ This line is a short description of what our pp-script does. The *short descript
 The long description is separated with an empty line.
 
 ### What is considered a script ###
-NZBGet scans all files in script-directory (option **ScriptDir**) and all files in first-level sub-directories looking for script definition signature `### NZBGET <PURPOSES> SCRIPT*`. If a signature is found, the file is considered to be a script.
+NZBGet scans all files in script-directory (option **ScriptDir**) and all files in first-level sub-directories looking for script definition signature `### NZBGET <PURPOSES> SCRIPT`. If a signature is found, the file is considered to be a script.
 
 **NOTE:** for performance reasons NZBGet scans only first 10KB of the script. Put the script definition at the beginning of the script. The script definition can be longer than 10KB but it must start within first 10KB of the script.
 
@@ -63,8 +63,8 @@ Let's say we are writing a script to send E-Mail notification. The user needs to
 Every option belongs to a configuration section. In the next example we define a new section with two options:
 
 ```shell
-##############################################################################
-### OPTIONS                                                                ###
+################################
+### OPTIONS                  ###
 
 # SMTP server host.
 #Server=smtp.gmail.com
@@ -253,15 +253,15 @@ Batch files do not treat #-character as comment. But NZBGet requires post-proces
 ```bat
 @echo off
 goto start:
-##############################################################################
-### NZBGET POST-PROCESSING SCRIPT                                          ###
+########################################
+### NZBGET POST-PROCESSING SCRIPT    ###
 
 # Brief description goes here.
 #
 # Lengthier description and instructions go here. Blah, blah blah
 # and so on and so forth....
 
-##############################################################################
+########################################
 ### OPTIONS																   ###
 
 # An option goes here, do you want that? (yes, no).
@@ -269,8 +269,8 @@ goto start:
 # The explanation of the option goes here...
 #DoYouWantThisOption=no
 
-### NZBGET POST-PROCESSING SCRIPT                                          ###
-##############################################################################
+### NZBGET POST-PROCESSING SCRIPT     ###
+#########################################
 
 :start
 echo Hello, world!

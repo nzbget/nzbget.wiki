@@ -120,8 +120,9 @@ fi
 
 ### Script configuration options ###
 Script configuration options (script-options) are passed using env-vars with prefix **NZBPO_**. There are two env-vars for each option:
-*one env-var with the name exactly as defined by pp-option;
-*another env-var with the name written in UPPER CASE and with special characters replaced with underscores.
+- one env-var with the name exactly as defined by pp-option;
+- another env-var with the name written in UPPER CASE and with special characters replaced with underscores.
+
 For example, for pp-option **Server.Name** two env-vars are passed: **NZBPO_Server.Name** and **NZBPO_SERVER_NAME**.
 
 **NOTE**: In a case the user has installed the script but have not saved the configuration, the options are not saved to configuration file yet. The script will not get the options passed. This is a situation your script must handle. You can either use a default settings or terminate the script with a proper message asking the user to check and save configuration in web-interface. Example (python):
@@ -145,8 +146,8 @@ Further reading:
 ## Tips ##
 ### Testing NZBGet version ###
 NZBGet version is passed in env-var **NZBOP_VERSION**. Example values:
-*for stable version: nzbget-11.0;
-*for testing version: nzbget-11.0-testing-r620
+- for stable version: nzbget-11.0;
+- for testing version: nzbget-11.0-testing-r620
 
 Example (python):
 ```python
@@ -160,9 +161,10 @@ if NZBGetVersion[0:5] < '11.1':
 NZBGet can be controlled via command line using remote commands. For documentation on available commands see [[Command line reference]].
 
 When calling NZBGet you need to know two things:
-*the location of NZBGet binary;
-*the location of NZBGet configuration file.
-These both information are available in env-vars **NZBOP_APPBIN** and **NZBOP_CONFIGFILE**.
+- the location of NZBGet binary;
+- the location of NZBGet configuration file.
+
+These both informations are available in env-vars **NZBOP_APPBIN** and **NZBOP_CONFIGFILE**.
 
 Example: soft-pause download queue:
 ```shell
@@ -187,7 +189,7 @@ POSTPROCESS_ERROR=94
 # and call method "postqueue", which returns the list of post-processing job.
 # The first item in the list is current job. This item has a field 'Log',
 # containing an array of log-entries.
-# For more info visit http://nzbget.sourceforge.net/RPC_API_reference
+# For more info visit http://nzbget.net/RPC_API_reference
 
 # First we need to know connection info: host, port, username and password of NZBGet server.
 # NZBGet passes all configuration options to post-processing script as

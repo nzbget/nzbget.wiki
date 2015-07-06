@@ -4,25 +4,24 @@
  - [[Installation on Mac]]
  - [[Installation on Linux]]
  - [[Installation on POSIX]]
-- Compiling and distributing (advanced)
+- Compiling and distributing
  - [[Build the latest development version]]
  - [[Cross compiling]]
  - [[Packaging]]
 - Configuration
  - [[Performance tips]]
  - [[Choosing cipher]]
- - [[Behind other web-server]]
+ - [[Behind other web-server|NZBGet behind other web-server]]
 - Usage
- - [[Catalog of post-processing scripts]]
+ - [[Catalog of scripts|Catalog of post-processing scripts]]
  - [[RSS and duplicate check|RSS]]
  - [[Console mode]]
  - [[Command line reference]]
-- Extensions
- - [[Extension scripts]]
+- [[Extension scripts]]
     - [[Post-processing scripts]]
     - [[Scan scripts]]
     - [[Queue scripts]]
     - [[Scheduler scripts]]
     - [[Feed scripts]]
- - [[API]]
+- [[API]]
 - [[Forum|http://nzbget.net/forum]]

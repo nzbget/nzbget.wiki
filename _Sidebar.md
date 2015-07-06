@@ -5,7 +5,7 @@
  - [[Installation on Linux]]
  - [[Installation on POSIX]]
 - Compiling and distributing
- - [[Building development version|Build the latest development version]]
+ - [[Building latest version|Build the latest development version]]
  - [[Cross compiling]]
  - [[Packaging]]
 - Configuration

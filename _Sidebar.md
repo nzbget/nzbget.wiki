@@ -1,5 +1,5 @@
 - [[Home]]
-- Installation
+- Getting started
  - [[Installation on Windows]]
  - [[Installation on Mac]]
  - [[Installation on Linux]]

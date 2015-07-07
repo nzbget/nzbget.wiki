@@ -58,9 +58,6 @@ Add this line to the init scripts of your system. Also add a shutdown line to th
 
     <nzbget-directory>/nzbget -Q
 
-## Usage ##
-Please see **Usage** in [[Installation on POSIX]].
-
 ## Updates ##
 When installed via universal installer NZBGet supports automatic updates via web-interface: *Settings -> SYSTEM -> Check for updates*.
 

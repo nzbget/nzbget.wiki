@@ -10,6 +10,7 @@
  - [[Packaging]] - please read if you create a distributable NZBGet package for other users
 
 ## Configuration
+ - [[Backup and restore settings]]
  - [[Performance tips]] - get the most from your device
  - [[Choosing cipher]] - how to improve TLS/SSL speed
  - [[NZBGet behind other web-server]] - if you already have a web-server

@@ -21,4 +21,5 @@ When performing restore on another machine it's usually wise to not restore sett
 - write down current values of options "UnrarCmd" and "SevenZipCmd" in section "UNPACK";
 - click "Restore Settings", check all sections except "PATHS" and do restore;
 - revert options "UnrarCmd" and "SevenZipCmd" in section "UNPACK";
+- review destination paths in section "CATEGORIES";
 - save configuration.

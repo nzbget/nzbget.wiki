@@ -9,7 +9,7 @@
  - [[Cross compiling]]
  - [[Packaging]]
 - Configuration
- - [[Backup/restore settings]]
+ - [[Backup/restore settings|Backup and restore settings]]
  - [[Performance tips]]
  - [[Choosing cipher]]
  - [[Behind other web-server|NZBGet behind other web-server]]

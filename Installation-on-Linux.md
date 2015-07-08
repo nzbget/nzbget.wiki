@@ -49,7 +49,7 @@ or set the TERM variable:
 Now start a web-browser and open URL **<nowiki>http://ip-address-of-linux-machine:6789</nowiki>**. You should see NZBGet web-interface. Default login credentials are username: **nzbget**, password: **tegbzn6789**. Go to settings and check options in the *PATHS*-section.
 
 ## Restoring configuration ##
-If you want to reuse a configuration file from another NZBGet installation use function "Restore" in  web-interface via *Settings -> SYSTEM -> Restore*. Choose your old configuration file (nzbget.conf) or a backup of old configuration. Then select all sections except "PATHS" and "UNPACK". These two sections contain options referencing local paths which should not be blindly restored or the things may break otherwise.
+If you want to reuse a configuration file from another NZBGet installation see [[Backup and restore settings]].
 
 ## Starting on boot##
 NZBGet can run in background as daemon (service). When starting NZBGet use command **-D** instead of **-s**:

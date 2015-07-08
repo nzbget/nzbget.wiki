@@ -1,4 +1,4 @@
-### Signature
+### Syntax
 ```C#
 bool editqueue(string Command, int Offset, string EditText, int[] IDs) 
 ```

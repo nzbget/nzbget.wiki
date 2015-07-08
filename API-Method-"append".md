@@ -1,4 +1,4 @@
-### Signature
+### Syntax
 ```C#
 int append(string NZBFilename, string NZBContent, string Category, int Priority,
     bool AddToTop, bool AddPaused, string DupeKey, int DupeScore, string DupeMode)

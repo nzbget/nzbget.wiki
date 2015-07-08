@@ -1,4 +1,4 @@
-### Signature
+### Syntax
 ```C#
 bool writelog(string Kind, string Text) 
 ```

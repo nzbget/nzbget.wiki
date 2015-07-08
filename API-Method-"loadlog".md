@@ -1,5 +1,5 @@
 **`v15.0`**
-### Signature
+### Syntax
 ```C#
 struct[] log(in NZBID, int IDFrom, int NumberOfEntries) 
 ```

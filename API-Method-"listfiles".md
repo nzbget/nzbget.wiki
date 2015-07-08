@@ -1,4 +1,4 @@
-### Signature
+### Syntax
 ```C#
 struct[] listfiles(int IDFrom, int IDTo, int NZBID) 
 ```

@@ -1,4 +1,4 @@
-### Signature
+### Syntax
 ```C#
 struct[] listgroups(int NumberOfLogEntries) 
 ```

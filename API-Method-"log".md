@@ -1,4 +1,4 @@
-### Signature
+### Syntax
 ```C#
 struct[] log(int IDFrom, int NumberOfEntries) 
 ```

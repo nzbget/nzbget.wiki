@@ -1,4 +1,4 @@
-### Signature
+### Syntax
 ```C#
 struct[] history(bool Hidden) 
 ```

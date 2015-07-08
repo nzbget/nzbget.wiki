@@ -32,6 +32,9 @@ Put scripts into ppscripts-folder (option *ScriptDir*). The scripts should then 
 
 Check [[Catalog of post-processing scripts]] and [[Forum]].
 
+## Restoring configuration ##
+If you want to reuse a configuration file from another NZBGet installation see [[Backup and restore settings]].
+
 ## Updates ##
 Version 15 supports automatic updates via web-interface: Settings -> SYSTEM -> Check for updates.
 

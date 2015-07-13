@@ -4,13 +4,23 @@ The document describes methods available in NZBGet **version 13.0 and later**. T
 ### Protocols ###
 NZBGet supports XML-RPC, JSON-RPC and JSON-P-RPC. RPC-protocols allow to control the program from other applications. Many programming languages have libraries, which make the usage of XML-RPC, JSON-RPC and JSON-P-RPC very simple. The implementations of all three protocols in NZBGet are equal: all methods are identical. You may choose the protocol, which is better supported by your programming language. 
 
-The RPC server uses HTTP basic authentication with username and password from server's configuration file. The URL would be something like:
- - for XML-RPC: `http://yourusername:yourpassword@localhost:6789/xmlrpc`
- - for JSON-RPC: `http://yourusername:yourpassword@localhost:6789/jsonrpc`
- - for JSON-P-RPC: `http://yourusername:yourpassword@localhost:6789/jsonprpc`
+### Authentication ###
+NZBGet has three pairs of username/password:
+- options **ControlUsername** and **ControlPassword** - Full access, usually used when connecting to web-interface;
+- options **RestrictedUsername** and **RestrictedPassword** - **`v15.0`** Restricted user can control the program with few restrictions. He has access to web-interface and can see most program settings. He can not change program settings and can not view security related options or options provided by extension scripts. In terms of RPC-API the user:
+  - cannot use method "saveconfig";
+  - methods "config" and "saveconfig" return string "***" for options those content is protected from the user.
+- options **AddUsername** and **AddPassword** - **`v15.0`** This user has only two permissions:
+  - add new downloads using RPC-method "append";
+  - check program version using RPC-method "version".
+
+The RPC server uses HTTP basic authentication. The URL would be something like:
+ - for XML-RPC: `http://username:password@localhost:6789/xmlrpc`
+ - for JSON-RPC: `http://username:password@localhost:6789/jsonrpc`
+ - for JSON-P-RPC: `http://username:password@localhost:6789/jsonprpc`
 
 If HTTP basic authentication is somewhat problematic the username/password can also be passed in the URL as the first part of the path:
- - `http://localhost:6789/yourusername:yourpassword/xmlrpc`
+ - `http://localhost:6789/username:password/xmlrpc`
 
 **Security warning:** HTTP authentication is not secure. Although the password is encoded using Base64 it is not encrypted. For secure communication use HTTPS (needs to be explicitly enabled in NZBGet settings by user).
 

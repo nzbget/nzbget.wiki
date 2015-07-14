@@ -99,9 +99,9 @@ If you are not able to use curses or ncurses or do not want them you can make th
 ```
 
 ### Optional package: TLS ###
-To enable encrypted server connections (TLS/SSL) you need to build the program with TLS/SSL support. NZBGet can use two libraries: GnuTLS or OpenSSL. Configure-script checks which library is installed and use it. If both are available it gives the precedence to GnuTLS. You may override that with the option **--with-tlslib=(GnuTLS, OpenSSL)**. For example to build whith OpenSSL: 
+To enable encrypted server connections (TLS/SSL) you need to build the program with TLS/SSL support. NZBGet can use two libraries: GnuTLS or OpenSSL. Configure-script checks which library is installed and use it. If both are available it gives the precedence to OpenSSL. You may override that with the option **--with-tlslib=(GnuTLS, OpenSSL)**. For example to build whith GnuTLS: 
 ```shell
-./configure --with-tlslib=OpenSSL 
+./configure --with-tlslib=GnuTLS
 ```
 
 Following configure-parameters may be useful: 
@@ -118,11 +118,11 @@ If none of these libraries is available you can make the program without TLS/SSL
 ```
 
 ## Configuring ##
-NZBGet needs a configuration file. After '''make install''' an example configuration file '''nzbget.conf''' is installed into '''/usr/shared/nzbget/nzbget.conf'''. Use command:
+NZBGet needs a configuration file. After **make install** an example configuration file **nzbget.conf** is installed into **/usr/shared/nzbget/nzbget.conf**. Use command:
 
- make install-conf
+    make install-conf
 
-This command copies the configuration file into '''/etc/nzbget.conf''' and makes few changes in the file to adjust to your system paths. If you don't want the file to be system wide available you can instead of "make install-conf" copy the file into your home directory, open the file in a text editor and make sure the option '''ConfigTemplate''' is set properly. All other options can be edited later via web-interface.
+This command copies the configuration file into **/etc/nzbget.conf** and makes few changes in the file to adjust to your system paths. If you don't want the file to be system wide available you can instead of "make install-conf" copy the file into your home directory, open the file in a text editor and make sure the option **ConfigTemplate** is set properly. All other options can be edited later via web-interface.
 
 The program looks for configuration file in following standard locations (in this order): 
 
@@ -136,7 +136,7 @@ On POSIX systems:
 
 You can use any other path and name but then you need to pass the full filename of the configuration file when starting NZBGet:
 
- nzbget -c /path/to/nzbget.conf -D
+    nzbget -c /path/to/nzbget.conf -D
 
 If you put the configuration file in other place, you can use command- line switch "-c <filename>" to point the program to correct location. 
 

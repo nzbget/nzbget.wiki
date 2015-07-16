@@ -16,7 +16,7 @@ That's why **efficiency** is important. How does NZBGet care about this?
 - First of all NZBGet is written in **C++** language. The program code is compiled into native CPU instructions during build process. That provides the best possible usage of CPU power.
 - Do care about efficiency - that's a general motto when developing NZBGet: use efficient algorithms, avoid unnecessary calculations whenever possible, don't load everything into memory.
 
-All this allows NZBGet to run on systems with as little RAM as 32 MB or less (for the whole system) and with CPUs running on 200 MHz or less.
+All this allows NZBGet to run on systems with as little RAM as 32 MB or less and with CPUs running on 200 MHz or less.
 
 There is another aspect of efficiency however. If the system is powerful enough and has a lot of resources - can they be used to improve download and post-processing speed? Sure, they can. NZBGet offers a bunch of options to configure the program for systems of different leagues, for example:
 - use memory cache to decrease amount of disk operations;
@@ -60,17 +60,17 @@ Once again the recovery process is usually done using the already mentioned exte
 The repair process consists of two steps:
 
 1. **verification** - the tool reads all files from disk, calculates their checksums to determine which files are damaged and need to be repaired;
-2. **repairing** - the tool perform repair.
+2. **repairing** - the tool performs repair.
 
 Both of these steps are time consuming. Typically the first step takes minutes or tens of minutes and the second step may take a few minutes or many hours depending on the damage (and CPU speed of course).
 
-For a large download with little damage the first step (verification) may take longer that the actual repair. For example on a slow device the verification may take an hour with repair taking 5 minutes.
+For a large download with little damage the first step (verification) may take longer than the actual repair. For example on a slow device the verification may take an hour with repair taking 5 minutes.
 
-NZBGet doesn't use external tool par2cmdline. Instead the source code of that tool (which is also written in C++ like NZBGet) is integrated into NZBGet. NZBGet use that fact into its advantage:
+NZBGet doesn't use external tool par2cmdline. Instead the source code of that tool (which is also written in C++ like NZBGet) is integrated into NZBGet. NZBGet uses that fact to its advantage:
 
-**Since NZBGet knows exactly which files were downloaded with error it passes that knowledge to the repair module.**
+**Since NZBGet knows exactly which files were downloaded with errors it passes that knowledge to the repair module.**
 
-As a result the time consuming verification step is skipped altogether and the repair module starts repair process directly.
+As a result the time consuming verification step is skipped and the repair module starts the repair process directly.
 
 # Multicore par-repair
 As mentioned above the repair is usually performed using external tool **par2cmdline**. That tool was originally written many years ago (and hasn't been updated since) when mutlicore CPUs did not exist yet. Therefore the tool doesn't support multiple cores and the very time consuming repair process can use only one CPU core.
@@ -80,6 +80,8 @@ Thanks to independent developers a multicore version of the tool was developed -
 Many Linux devices are equipped with ARM CPUs with multiple cores: 4 cores are usual nowadays and will be more in the future. Such devices cannot use par2cmdline_tbb and must use the old par2cmdline tool which supports only one core.
 
 **NZBGet has its own implementation of multithreading (multicore) support in the par2-module which works on all platforms and all CPUs.**
+
+For example, on a 4-core ARM CPU NZBGet repairs 2-3 times faster than par2cmdline. Not just ARM, all other achitectures profit two: MIPS, PowerPC and, of course, x86.
 
 ---------------------
 *to be continued...*

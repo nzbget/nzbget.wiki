@@ -32,5 +32,6 @@
  - [[API]] - how to communicate with NZBGet from other applications or scripts
 
 ## More
+ - [[Feature Highlights]]
  - [[Releases (ChangeLog)|https://github.com/nzbget/nzbget/releases]]
  - [[Forum|http://nzbget.net/forum]]

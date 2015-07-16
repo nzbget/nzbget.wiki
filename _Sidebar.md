@@ -1,4 +1,5 @@
 - [[Home]]
+- [[Feature Highlights]]
 - Getting started
  - [[Installation on Windows]]
  - [[Installation on Mac]]

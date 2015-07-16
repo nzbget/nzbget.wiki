@@ -4,8 +4,8 @@ They say:
 >The speed is only limited by the connection, the program only has to write the received data into disk.
 
 Although that might be true when downloading from web- or ftp-servers the binary downloads from Usenet work quite differently. The Usenet was designed to transfer text messages only. In order to transfer binary files (such as photos or videos) a special technique was invented to embed the binary data into text messages. This technique involves:
-- splitting of binary files into small pieces - because the message length limited. One message is usually less than 1 MB;
-- converting the binary data into text form - because the messages can safely transport only basic characters used in texts;
+- splitting of binary files into small pieces - because the message length is limited. One message is usually less than 1 MB;
+- converting binary data into text form - because the messages can safely transport only basic characters used in texts;
 - adding extra recovery data to repair downloaded files in a case some messages get lost - because Usenet doesn't guarantee message delivery.
 
 From a downloader stand of point this means that the download process isn't that straightforward as moving file from location one to location two. 

@@ -13,7 +13,7 @@
   - [Example duplicate filters](#example-duplicate-filters)
   - [History and duplicate check](#history-and-duplicate-check)
 
-## Filter ##
+# Filter
 RSS feeds in NZBGet have option *Filter* describing filter rules. If the filter is empty every rss item is downloaded. Otherwise the filter is applied.
 
 ## Simple filters ##
@@ -291,7 +291,7 @@ Options(dupescore:200): 720p web-dl
 O(s:200): 720p web-dl
 ```
 
-## Duplicates ##
+# Duplicates
 Same titles are usually posted to Usenet by more than one posters. You can use RSS filter to reject some kinds of duplicates such as the ones not having HD keywords:
 ```
 Require: ( hdtv | 720p | 1080p | bluray )

@@ -1,3 +1,19 @@
+# Contents
+- [Filter](#filter)
+  - [Simple filters](#simple-filters)
+  - [Terms](#terms)
+  - [Grouping and OR-operator](#grouping-and-or-operator)
+  - [Example search strings](#example-search-strings)
+  - [Multiline filters](#multiline-filters)
+  - [Rules](https://github.com/nzbget/nzbget/wiki/RSS#rules)
+- [Duplicate check](#duplicates)
+  - [Duplicate keys](#duplicate-keys)
+  - [Duplicate scores](#duplicate-scores)
+  - [Duplicate modes](#duplicate-modes)
+  - [Example duplicate filters](#example-duplicate-filters)
+  - [History and duplicate check](#history-and-duplicate-check)
+
+## Filter ##
 RSS feeds in NZBGet have option *Filter* describing filter rules. If the filter is empty every rss item is downloaded. Otherwise the filter is applied.
 
 ## Simple filters ##

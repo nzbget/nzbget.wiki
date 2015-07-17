@@ -2,6 +2,45 @@ Command line in NZBGet consist of one command and any number of options. The com
 
 In the description on this page the character `$` at the beginning of the line represents command line prompt. You shouldn't type it. The purpose of it is to help you differentiate the typed commands from the received output.
 
+### Contents
+
+* [Common options](#common-options)
+	* [Option --configfile](#option---configfile)
+	* [Option --option](#option---option)
+	* [Option --noconfigfile](#option---noconfigfile)
+* [Local commands](#local-commands)
+	* [Command --help](#command---help)
+	* [Command --version](#command---version)
+	* [Command --printconfig](#command---printconfig)
+	* [Command --server](#command---server)
+	* [Command --daemon](#command---daemon)
+	* [Command --quit](#command---quit)
+	* [Command --append](#command---append)
+	* [Command --connect](#command---connect)
+	* [Command --list](#command---list)
+		* [Files in download queue](#files-in-download-queue)
+		* [Groups in download queue](#groups-in-download-queue)
+		* [Jobs in post-processor queue](#jobs-in-post-processor-queue)
+		* [Items in history](#items-in-history)
+		* [Server status](#server-status)
+	* [Command --pause](#command---pause)
+		* [Pause download](#pause-download)
+		* [Pause post-processor](#pause-post-processor)
+		* [Pause scan](#pause-scan)
+	* [Command --unpause](#command---unpause)
+		* [Unpause download](#unpause-download)
+		* [Unpause postprocessor](#unpause-postprocessor)
+		* [Unpause scan](#unpause-scan)
+	* [Command --rate](#command---rate)
+	* [Command --log](#command---log)
+	* [Command --scan](#command---scan)
+	* [Command --edit](#command---edit)
+		* [Individual files](#individual-files)
+		* [Groups](#groups)
+		* [Post-processor queue](#post-processor-queue)
+		* [History list](#history-list)
+	* [Command --write](#command---write)
+
 # Common options #
 Common options are used in addition to local or remote commands. There are some options that can be used only as additional options for special remote commands. These options are described with commands they belong to.
 

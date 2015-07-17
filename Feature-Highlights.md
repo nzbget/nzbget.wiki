@@ -1,4 +1,4 @@
-# Contents
+### Contents
 - [High performance](#high-performance)
 - [Fast deobfuscation](#fast-deobfuscation)
 - [Quick par-verification](#quick-par-verification)

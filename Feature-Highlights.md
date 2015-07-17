@@ -1,10 +1,12 @@
 ### Contents
-- [High performance](#high-performance)
-- [Fast deobfuscation](#fast-deobfuscation)
-- [Quick par-verification](#quick-par-verification)
-- [Multicore par-repair](#multicore-par-repair)
+* [High performance](#high-performance)
+* [Fast deobfuscation](#fast-deobfuscation)
+* [Quick par-verification](#quick-par-verification)
+* [Multicore par-repair](#multicore-par-repair)
+* [Full-featured API](#full-featured-api)
+* [RSS with duplicate check](#rss-with-duplicate-check)
 
-# High performance
+## High performance
 Sometimes new users wonder why care about performance in a downloader? 
 They say:
 >The speed is only limited by the connection, the program only has to write the received data into disk.
@@ -29,7 +31,7 @@ There is another aspect of efficiency however. If the system is powerful enough 
 - use more threads for downloading (connections) or for par-repair;
 - etc., etc. - see [[Performance tips]] for details.
 
-# Fast deobfuscation
+## Fast deobfuscation
 Many files posted to Usenet nowadays have obfuscated file names, for example:
 
     cf8ae6185547f6ca0ad263439f2279fa.01
@@ -56,7 +58,7 @@ INFO	Thu Jul 16 2015 01:38:44	Successfully renamed 75 file(s) for Debian.7.i686
 ```
 That's a 4GB download renamed in two seconds on a slow Linux machine.
 
-# Quick par-verification
+## Quick par-verification
 If one or more Usenet messages were missing during download the resulting files are damaged and cannot be unpacked (or used in other way). Luckily, following Usenet standards most downloads include recovery data in form of extra files with par2-extensions. These files can be used to repair the damaged files using par2 recovery algorithm.
 
 Once again the recovery process is usually done using the already mentioned external tool **par2cmdline**:
@@ -78,7 +80,7 @@ NZBGet doesn't use external tool par2cmdline. Instead the source code of that to
 
 As a result the time consuming verification step is skipped and the repair module starts the repair process directly.
 
-# Multicore par-repair
+## Multicore par-repair
 As mentioned above the repair is usually performed using external tool **par2cmdline**. That tool was originally written many years ago (and hasn't been updated since) when mutlicore CPUs did not exist yet. Therefore the tool doesn't support multiple cores and the very time consuming repair process can use only one CPU core.
 
 Thanks to independent developers a multicore version of the tool was developed - **par2cmdline_tbb**. That's a great tool but it has one weak point - for multicore functionality it uses a program library built by Intel. That library works only on CPUs with Intel architecture.
@@ -89,5 +91,23 @@ Many Linux devices are equipped with ARM CPUs with multiple cores: 4 cores are u
 
 For example, on a 4-core ARM CPU NZBGet repairs 2-3 times faster than par2cmdline. Not just ARM, all other achitectures profit two: MIPS, PowerPC and, of course, x86.
 
----------------------
-*to be continued...*
+## Full-featured API
+**The whole NZBGet functionality is accessible via [[API]].** It's not just for third-party developers. NZBGet itself uses that API very extensively. The built-in web-interface relies fully on the API. That means that **every feature or function you see in web-interface is also available for third-party developers**.
+
+Other programs often have a built-in special web-server for web-interface, which generates web-pages and process requests from web-interface. In addition they have API-server. The functions of web-interface and API-servers are often not the same.
+
+In NZBGet there is no such difference. The web-interface consists of a static html-page with (a lot of) javascript-code. NZBGet's built-in web-servers only serves the static web-application content. After the web-page is loaded into browser the javascript-application activates and communicates with NZBGet via API to receive the list of downloads, messages, etc. and to perform edit actions.
+
+## RSS with duplicate check
+For whose of you who can't or don't want to use additional programs to automate downloads **NZBGet offers very powerful [[RSS]] support**. Example RSS filter:
+```
+Reject: age:>10
+Require: 720p
+# this is comment
+Accept: game of thrones S03E##
+Accept: dexter S08E##
+```
+
+One big issue you may have when using RSS in other programs is a large amount of duplicate downloads. it's because same titles are usually posted to Usenet by more than one posters. **NZBGet has a powerful [duplicate handling](RSS#duplicates) to avoid multiple downloads of the same title**.
+
+Not only it does that but it also handles failed downloads and automatically falls back to other releases of the same title if necessary.

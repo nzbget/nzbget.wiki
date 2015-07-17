@@ -1,3 +1,9 @@
+# Contents
+- [High performance](#high-performance)
+- [Fast deobfuscation](#fast-deobfuscation)
+- [Quick par-verification](#quick-par-verification)
+- [Multicore par-repair](#multicore-par-repair)
+
 # High performance
 Sometimes new users wonder why care about performance in a downloader? 
 They say:

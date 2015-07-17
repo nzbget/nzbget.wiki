@@ -5,6 +5,40 @@ Most scripts are written in python and work on many platforms including Linux, M
 
 For information on writing post-processing scripts see [[Extension scripts]].
 
+### Contents
+
+* [Sorting/Cleanup](#sortingcleanup)
+	* [VideoSort - better video sorting](#videosort---better-video-sorting)
+	* [PoisonProcess - convert and organize videos](#poisonprocess---convert-and-organize-videos)
+	* [FakeDetector - early detection of fake videos](#fakedetector---early-detection-of-fake-videos)
+	* [PasswordDetector - stop download of protected .rar](#passworddetector---stop-download-of-protected-rar)
+	* [Subliminal - download subtitles](#subliminal---download-subtitles)
+	* [DeleteSamples - delete ".sample" files](#deletesamples---delete-sample-files)
+	* [Flatten - remove subdirectories](#flatten---remove-subdirectories)
+	* [SafeRename - rename.sh/.bat](#saferename---renameshbat)
+	* [Reverse_name -  reverse the filenname](#reversename----reverse-the-filenname)
+	* [ResetDateTime - reset modified and accessed timestamps](#resetdatetime---reset-modified-and-accessed-timestamps)
+	* [CharTranslator - fix filename encoding issues](#chartranslator---fix-filename-encoding-issues)
+	* [Permissions - change file permission](#permissions---change-file-permission)
+* [Notifications](#notifications)
+	* [EMail - send E-Mail notification](#email---send-e-mail-notification)
+	* [Pushbullet - notifications (Android, iOS, Chrome)](#pushbullet---notifications-android-ios-chrome)
+	* [Pushover (iOS and Android)](#pushover-ios-and-android)
+	* [NotifyMyAndroid](#notifymyandroid)
+	* [Notify - notifications (All In One)](#notify---notifications-all-in-one)
+	* [NotifyOSX - OSX via Notification Center](#notifyosx---osx-via-notification-center)
+	* [Growl - Growl notification](#growl---growl-notification)
+	* [Prowl - iOS push notification service](#prowl---ios-push-notification-service)
+	* [AutoRemote - plugin for Tasker](#autoremote---plugin-for-tasker)
+	* [FailureEmail](#failureemail)
+	* [Logger - save post-processing log](#logger---save-post-processing-log)
+	* [SendFiles - send downloaded files via email](#sendfiles---send-downloaded-files-via-email)
+* [Integration with other tools](#integration-with-other-tools)
+	* [nzbToMedia - automation tools integration](#nzbtomedia---automation-tools-integration)
+	* [NotifyXBMC - quick-update for XBMC](#notifyxbmc---quick-update-for-xbmc)
+	* [NotifyPlex - library update and GUI notification](#notifyplex---library-update-and-gui-notification)
+* [Other](#other)
+
 # Sorting/Cleanup #
 ## VideoSort - better video sorting ##
 This is a script for downloaded TV shows and movies. It uses scene-standard naming conventions to match TV shows and movies and rename/move/sort/organize them as you like.

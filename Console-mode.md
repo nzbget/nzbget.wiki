@@ -1,4 +1,3 @@
-## Console mode ##
 NZBGet can be controlled from console (terminal).
 
 **Windows**: you can use batch file *nzbget-command-shell.bat* to start NZBGet console. After starting the batch file you can use all nzbget commands (nzbget -s, nzbget -L, etc) without typing the full path to nzbget executable.

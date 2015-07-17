@@ -1,3 +1,8 @@
+### Contents
+- [Apache](#apache)
+- [Nginx](#nginx)
+- [Lighttpd](#lighttpd)
+
 ## External web-server ##
 NZBGet has a built-in web-server for web-interface purposes. To access it you type the address of computer running NZBGet and the port configured in the options:
 
@@ -8,11 +13,6 @@ If you already have a web-server you may want to integrate NZBGet into it:
     http://my-dns-address.com/nzbget/
 
 You need a web-server with proxy capabilities to achieve this.
-
-### Contents
-- [Apache](#apache)
-- [Nginx](#nginx)
-- [Lighttpd](#lighttpd)
 
 ## Apache ##
 Example configuration:

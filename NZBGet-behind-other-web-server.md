@@ -1,3 +1,9 @@
+### Contents
+- [External web-server](#external-web-server)
+- [Apache](#apache)
+- [Nginx](#nginx)
+- [Lighttpd](#lighttpd)
+
 ## External web-server ##
 NZBGet has a built-in web-server for web-interface purposes. To access it you type the address of computer running NZBGet and the port configured in the options:
 

@@ -8,7 +8,11 @@ Please note that these settings define "defaults" for nzb-file. It's possible to
 If you use more than one script for one nzb-file it can be important to set the correct order of execution. The order is controlled by the option **ScriptOrder**. That is a global setting affecting all categories and also defining the order scripts are listed in the *download details dialog*.
 
 ## Writing post-processing scripts ##
-Post-processing scripts are a kind of [[Extension scripts]]. Please read the general information about extension scripts first. This document describes the unique features of post-processing scripts.
+Post-processing scripts are a kind of *Extension scripts*.
+
+**Please read [[Extension scripts]] for general information about extension scripts first!**
+
+This document describes the unique features of post-processing scripts.
 
 ## Configuration options ##
 Like other extension scripts the scan scripts become [NZBGet configuration options](https://github.com/nzbget/nzbget/wiki/Extension-scripts#nzbget-configuration-options) (env. vars with prefix **NZBOP_**) and [Script configuration options](https://github.com/nzbget/nzbget/wiki/Extension-scripts#script-configuration-options) (env. vars with prefix **NZBPO_**) passed. In addition the information about the file currently processed is passed as well:

@@ -4,7 +4,11 @@ Scan scripts are called when a new file is found in the incoming nzb directory (
 To activate a scan script or multiple scripts put them into **ScriptDir**, then choose them in the option **ScanScript**.
 
 ## Writing scan scripts ##
-Scan scripts are a kind of [[Extension scripts]]. Please read the general information about extension scripts first. This document describes the unique features of scan scripts.
+Scan scripts are a kind of *Extension scripts*.
+
+**Please read [[Extension scripts]] for general information about extension scripts first!**
+
+This document describes the unique features of scan scripts.
 
 ## Configuration options ##
 Like other extension scripts the scan scripts become [NZBGet configuration options](https://github.com/nzbget/nzbget/wiki/Extension-scripts#nzbget-configuration-options) (env. vars with prefix **NZBOP_**) and [Script configuration options](https://github.com/nzbget/nzbget/wiki/Extension-scripts#script-configuration-options) (env. vars with prefix **NZBPO_**) passed. In addition the information about the file currently being scanned is passed as well:

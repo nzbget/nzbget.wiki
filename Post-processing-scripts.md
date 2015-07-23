@@ -141,8 +141,8 @@ Example of a very simple post-processing script:
 ```shell
 #!/bin/sh 
 
-##############################################################################
-### NZBGET POST-PROCESSING SCRIPT                                          ###
+#######################################
+### NZBGET POST-PROCESSING SCRIPT   ###
 
 # Print test message.
 #
@@ -152,8 +152,8 @@ Example of a very simple post-processing script:
 # The long description can have multiple paragraphs when needed. Like
 # this one.
 
-### NZBGET POST-PROCESSING SCRIPT                                          ###
-##############################################################################
+### NZBGET POST-PROCESSING SCRIPT   ###
+#######################################
 
 echo "post-processing script test"
 ```

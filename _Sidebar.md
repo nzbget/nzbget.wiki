@@ -5,6 +5,7 @@
  - [[Installation on Mac]]
  - [[Installation on Linux]]
  - [[Installation on POSIX]]
+ - [[Installation on Android]]
 - Compiling and distributing
  - [[Building latest version|Build the latest development version]]
  - [[Cross compiling]]

@@ -13,9 +13,9 @@ All steps to perform on your Android device:
 
 ## Usage
 - to start downloader process launch NZBGet app and choose **Start daemon**. You become a confirmation about successful start;
-- choose **Show web-interface**. That opens a web-browser. Alternatively open a web-browser manually and navigate to **http://localhost:6789**;
+- in NZBGet app choose **Show web-interface**; that opens a web-browser. Alternatively open a web-browser manually and navigate to **http://localhost:6789**. Alternatively open a web-browser on your PC or any other device on the same network and navigate to **http://ip-of-android-device:6789**;
 - at this point you can close NZBGet app, the daemon process remains running in background;
 - use web-interface to control NZBGet daemon.
 
 ## Installation on Android Emulator
-See [[Installation on Android Emulator]].
+The steps documented above will not work in Android Emulator. Installation there requires more manual work. Please see [[Installation on Android Emulator]] for details.

@@ -1,7 +1,7 @@
 ## Universal installer for Linux ##
-NZBGet's [[Download Page|http://nzbget.net/download]] provides installer for Linux which includes precompiled binaries for many CPU types. These binaries require Linux kernel 2.6 or later and do not have any other dependencies. The installer works on all kind of devices including desktop PCs, NAS, media players, WLAN routers, etc.
+NZBGet's [[Download Page|http://nzbget.net/download]] provides installer for Linux which includes precompiled binaries for many CPU types. These binaries require only Linux kernel 2.6 or later and do not have any other library dependencies. In practice that means the installer works on most Linux devices including desktop PCs, NAS, media players, WLAN routers, etc.
 
-**NOTE**: There are very many variations of each supported CPU family. If it happens that the installer doesn't work on your system please report on forum.
+Please report on forum if the installer doesn't work for you.
 
 **NOTE**: If you prefer to compile yourself see [[Installation on POSIX]].
 

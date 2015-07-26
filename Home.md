@@ -3,6 +3,7 @@
  - [[Installation on Mac]]
  - [[Installation on Linux]]
  - [[Installation on POSIX (BSD, Linux general, etc.)|Installation on POSIX]]
+ - [[Installation on Android]]
 
 ## Compiling and distributing (advanced)
  - [[Build the latest development version]]

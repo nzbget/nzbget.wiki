@@ -2,13 +2,11 @@
 All steps to perform on your Android device:
 - using web-browser download NZBGet installer app from [Releases Page]
 (https://github.com/nzbget/android/releases);
-- install downloaded **NZBGet.apk**. You may need to enable a setting allowing installation of apps outside of Play store;
+- install downloaded **apk-file**. You may need to enable a setting allowing installation of apps outside of Play store;
 - launch NZBGet app;
 - click **Install Daemon**;
-- in future version you will be able to start installation of latest stable or testing releases directly via app. This functionality doesn't work in the first testing version yet. Therefore another manual step is required;
-- using web-browser download the NZBGet Linux installer from [Download Page] (http://nzbget.net/download). Use at least v16.0-testing (15.0 stable will not work) and make sure to download it into standard folder **/sdcard/Download**;
-- in NZBGet app choose **Custom**;
-- the installer app will find downloaded Linux installer package on sdcard and starts it to performs installation;
+- click **Latest Testing** or **Latest Testing Debug**. Don't try installing latest stable until version 16.0 is released;
+- the installer app downloads the Linux installer package and performs the installation;
 - the success of installation is confirmed with message "NZBGet daemon has been successfully installed".
 
 ## Usage

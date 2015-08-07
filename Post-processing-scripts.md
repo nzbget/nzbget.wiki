@@ -20,6 +20,7 @@ Like other extension scripts the scan scripts become [NZBGet configuration optio
 ## Nzb-file information ##
 The information about nzb-file which is currently processed:
 - **NZBPP_DIRECTORY** - Path to destination dir for downloaded files.
+- **NZBPP_FINALDIR** - Final directory, if set by one of previous scripts (see below).
 - **NZBPP_NZBNAME** - User-friendly name of processed nzb-file as it is displayed by the program. The file path and extension are removed. If download was renamed, this parameter reflects the new name.
 - **NZBPP_NZBFILENAME** - Name of processed nzb-file. If the file was added from incoming nzb-directory, this is a full file name, including path and extension. If the file was added from web-interface, it's only the file name with extension. If the file was added via RPC-API (method **append**), this can be any string but the use of actual file name is recommended for developers.
 - **NZBPP_CATEGORY** - Category assigned to nzb-file (can be empty string).
@@ -60,8 +61,9 @@ The information about nzb-file which is currently processed:
 
 #### Example: test if download failed ####
 ```shell
-if [ "$NZBPP_PARSTATUS" -eq 1 -o "$NZBPP_UNPACKSTATUS" -eq 1 ]; then
-	echo "[ERROR] This nzb-file has failure status (par-check or unpack failed)"
+if [ "$NZBPP_TOTALSTATUS" != "SUCCESS" ]; then
+	echo "[ERROR] This nzb-file was not processed correctly, terminating the script"
+	exit 95
 fi
 ```
 

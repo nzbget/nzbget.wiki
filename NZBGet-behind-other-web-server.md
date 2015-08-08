@@ -72,4 +72,16 @@ $HTTP["url" ] =~ "nzbget" {
 }
 ```
 
-Lighttpd has limited proxy capabilities and cannot rewrite the URL. Because of this you can't change the path "nzbget" to anything else. For example "$HTTP["url" ] =~ "apps/nzbget" " wouldn't work. If you need more flexible setup you have to use a better web-server (apache or nginx).
+Lighttpd has limited proxy capabilities and cannot rewrite the URL. Because of this you can't change the path "nzbget" to anything else. For example "$HTTP["url" ] =~ "apps/nzbget" " wouldn't work.
+
+## Hiawatha
+
+Example configuration ([man page](https://www.hiawatha-webserver.org/manpages/hiawatha)):
+
+```
+VirtualHost {
+    ...
+    ReverseProxy ^/nzbget/ 1 127.0.0.1:6789
+    ...
+}
+```

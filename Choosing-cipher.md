@@ -93,7 +93,9 @@ The next step is to test the speed of **Enc** ciphers AES(256), 3DES(168), AES(1
 
 ### Testing ciphers speed ###
 In the terminal execute the command
- openssl speed
+```
+openssl speed
+```
 
 **NOTE:** to get correct results make sure the computer is not used for any other tasks during testing.
 
@@ -157,12 +159,14 @@ From all Enc-algorithms (AES(256), 3DES(168), AES(128), RC2(128), RC4(128)) we s
 From two Mac-algorithms (SHA1, MD5) **MD5** is the fastest.
 
 Now take a look at the cipher list (first table) and find the rows where **Enc=RC4** and **Mac=MD5** (I ignored Enc-ciphers with less than 128 bits keys):
- RC4-MD5                 SSLv3 Kx=RSA      Au=RSA  Enc=RC4(128)  Mac=MD5
- RC4-MD5                 SSLv2 Kx=RSA      Au=RSA  Enc=RC4(128)  Mac=MD5
+```
+RC4-MD5                 SSLv3 Kx=RSA      Au=RSA  Enc=RC4(128)  Mac=MD5
+RC4-MD5                 SSLv2 Kx=RSA      Au=RSA  Enc=RC4(128)  Mac=MD5
+```
 
 The first column is the cipher suite name - it's **RC4-MD5**. This is the cipher with best performance. Just test it in NZBGet. Set option **ServerX.Cipher**:
 ```
- Server1.Cipher=RC4-MD5
+Server1.Cipher=RC4-MD5
 ```
 
 Now test the download speed in NZBGet. On my SAT Receiver Vu+ choosing cipher "RC4-MD5" has increased the speed from 2500KB/s to 3800KB/s. Not bad, isn't it?
@@ -172,7 +176,7 @@ I have not made any performance tests using GnuTLS.
 
 It has similar commands "gnutls-cli --list", "gnutls-cli --benchmark-ciphers" and "gnutls-cli --benchmark-tls-ciphers". Please note that the benchmark commands require at least version 3.0.13 of GnuTLS. Use "gnutls-cli --help" to print the list of supported options.
 
-GnuTLS has a very different syntax to specify the ciphers to use. For example to select **RC4** as **Enc**-algorithm and **MD5** as **Mac**-algorithm you should set the option **ServerX.Cipher** as:
+GnuTLS has a very different syntax to specify the ciphers to use. For example to select **RC4** as **Enc**-algorithm and **MD5** as **Mac**-algorithm you should set the option **ServerX.Cipher**as:
 ```
 Server1.Cipher=NONE:+VERS-TLS-ALL:+ARCFOUR-128:+RSA:+MD5:+COMP-ALL
 ```

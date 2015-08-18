@@ -1,5 +1,19 @@
 **NOTE:** This feature (in the extended form documented here) requires at least version **16-0-testing-r1411**.
 
+### Contents
+- [Intro](#intro)
+- [Simple filter](#simple-filter)
+- [Specifying column](#specifying-column)
+- [AND operator](#and-operator)
+- [OR operator](#or-operator)
+- [NOT operator](#not-operator)
+- [Grouping](#grouping)
+- [Combining operators](#combining-operators)
+- [Comparison operators](#comparison-operators)
+- [Special fields](#special-fields)
+- [API fields](#api-fields)
+- [Search in settings](#search-in-settings)
+
 ## Intro
 In web-interface the lists can be filtered using **Quick Filter**. This applies to main lists such as *Downloads*, *History* and *Messages* but also to file lists (in *download details dialog*) and log messages (in *download details dialog* and in *history details dialog*). Moreover the filter can be also used on settings page.
 

@@ -91,13 +91,13 @@ Examples for history:
 **NOTE:** Field "Status" exists in both table and API. The table displays a more user friendly text whereas the API contains more technical version. To search for API field type field name with exact letter case as documented in the API - "Status". To search for table field use lower letter case "status"; any other letter case form will search in the table too.
 
 ## Search in settings
-When searching in settings the option names, descriptions and values are searched by default. To narrow down the search scope use the following field names
+When searching in settings the option names, descriptions and values are searched by default. To narrow down the search scope use the following field names:
 - **name** - for option name;
 - **description** - for option description text;
 - **value** - for current option value.
 
 Examples:
-- `name:par` - shows option whose names contain word "par";
+- `name:par` - shows options whose names contain word "par";
 - `name:feed name:pause value:yes` - shows options with words "feed" and "pause" in their names and value set to "yes".
 
 **TIP:** After searching on settings page click on option name to navigate to the page where the option is located.

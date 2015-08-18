@@ -17,6 +17,7 @@
  - [[NZBGet behind other web-server]] - if you already have a web-server
 
 ## Usage
+ - [[Quick Filter]]
  - [[Catalog of post-processing scripts]], also check sub-forum [[Extension scripts|http://nzbget.net/forum/viewforum.php?f=8]]
  - [[RSS and duplicate check|RSS]] - how to automate your downloads with RSS feeds
  - [[VideoSort|https://github.com/nzbget/VideoSort]] - sorting for downloaded video files

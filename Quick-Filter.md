@@ -26,7 +26,7 @@ With quick filter the content can be restricted to entries with certain conditio
 The simplest filter is a word. The table is searched for the word and only the entries containing the word are shown. For example filter `iso` shows entries containing word "iso". The search is made for sub-strings, "iso" matches also for texts like "isolate".
 
 ## Specifying column
-To search only in certain column add the name of column to the search string using colon as a separator between column name and search text: `name: debian` will search only in column "Name".
+To search only in certain column add the name of column to the search string using colon as a separator between column name and search text: `name:debian` will search only in column "Name".
 
 ## AND operator
 To search for entries having more than one search word separate the words with space, no special AND-operator is required: `debian iso` will show entries containing both "debian" and "iso".

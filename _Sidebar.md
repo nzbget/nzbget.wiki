@@ -16,6 +16,7 @@
  - [[Choosing cipher]]
  - [[Behind other web-server|NZBGet behind other web-server]]
 - Usage
+ - [[Quick Filter]]
  - [[Catalog of scripts|Catalog of post-processing scripts]]
  - [[RSS and duplicate check|RSS]]
  - [[Console mode]]

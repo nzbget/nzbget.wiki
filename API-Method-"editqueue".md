@@ -55,7 +55,7 @@ Edit items in download queue or in history.
 	- **HistorySetDupeMode** - Set duplicate mode. *EditText* contains one of *SCORE*, *ALL*, *FORCE*. See [[RSS]].
 	- **HistorySetDupeBackup** - Set *use as duplicate backup*-flag for history items. *EditText* contains *0* or *1*. See [[RSS]].
 	- **HistoryMarkBad** - Mark history item as bad (and download other duplicate). See [[RSS]].
-	- **HistoryMarkBad** - Mark history item as good. See [[RSS]].
+	- **HistoryMarkGood** - Mark history item as good. See [[RSS]].
 	- **HistoryMarkSuccess** - **`v15.0`** Mark history item as success. See [[RSS]].
 - **Offset** (int) - offset for commands *FileMoveOffset* and *GroupMoveOffset*. For all other commands must be "0".
 - **EditText** (string) - additional parameter if mentioned in the command description, otherwise an empty string.

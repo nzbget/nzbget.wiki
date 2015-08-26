@@ -3,7 +3,7 @@ After the download of nzb-file is completed NZBGet can call post-processing scri
 
 When a new nzb-file is added to queue it doesn't have any pp-scripts assigned to it by default. You can define what scripts should be called for the nzb-file using option **PostScript** in section **EXTENSION SCRIPTS**. You can also define a different set of pp-scripts for each category.
 
-Please note that these settings define "defaults" for nzb-file. It's possible to alter the assigned pp-scripts for each nzb-file individually. To do so click on the nzb-file in the list of downloads, then click on **Postprocess**.
+Please note that these settings define "defaults" for nzb-file. When you change option **PostScript** this has no effect on already enqueued downloads. However it's possible to alter the assigned pp-scripts for each nzb-file individually. To do so click on the nzb-file in the list of downloads, then click on **Postprocess**.
 
 If you use more than one script for one nzb-file it can be important to set the correct order of execution. The order is controlled by the option **ScriptOrder**. That is a global setting affecting all categories and also defining the order scripts are listed in the *download details dialog*.
 

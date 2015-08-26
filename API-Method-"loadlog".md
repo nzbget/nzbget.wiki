@@ -1,7 +1,7 @@
 **`v15.0`**
 ### Syntax
 ```C#
-struct[] log(in NZBID, int IDFrom, int NumberOfEntries) 
+struct[] log(int NZBID, int IDFrom, int NumberOfEntries) 
 ```
 
 Loads from disk and returns nzb-log for a specific nzb-file.

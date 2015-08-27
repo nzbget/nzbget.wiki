@@ -22,7 +22,7 @@ This method returns an array of structures with following fields:
 - **URL** (string) - URL.
 - **HistoryTime** (int) - Date/time when the file was added to history (Time is in C/Unix format).
 - **DestDir** (string) - Destination directory for output files.
-- **FinalDir** (string) - Final destination if set by one of post-processing scripts. Can be set only for items in post-processing state. 
+- **FinalDir** (string) - Final destination if set by one of post-processing scripts.
 - **Category** (string) - Category for group or empty string if none category is assigned.
 - **FileSizeLo** (int) - Initial size of all files in group in bytes, Low 32-bits of 64-bit value.
 - **FileSizeHi** (int) - Initial size of all files in group in bytes, High 32-bits of 64-bit value.

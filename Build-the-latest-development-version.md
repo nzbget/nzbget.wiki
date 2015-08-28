@@ -29,8 +29,10 @@ touch Makefile.in
 touch config.h.in
 ```
 Now you can configure and make as usual:
- ./configure
- make
+```shell
+./configure
+make
+```
 
 **Important**:
 Because of new features in newer versions of nzbget the file format for download queue may change. Newer nzbget versions can read older formats and update queue to new format. However older versions can not read newer formats. If you want to be able to downgrade to older versions and preserve queue, you should make a backup of queue-directory. 

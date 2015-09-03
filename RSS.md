@@ -277,8 +277,8 @@ priority (pr, r)|set priority, value is a signed integer number.
 priority+ (pr+, r+)|increase priority, value is a signed integer number.
 dupescore (ds, s)|set duplicate score, value is a signed integer number.
 dupescore+ (ds+, s+)|increase duplicate score, value is a signed integer number.
-dupekey (dk, k)|set duplicate key, value is a string
-dupekey+ (dk+, k+)|add to duplicate key, value is a string
+dupekey (dk, k)|set duplicate key, value is a string.
+dupekey+ (dk+, k+)|add to duplicate key, value is a string.
 dupemode (dm, m)|set duplicate check mode, possible values are: score (s), all (a), force (f).
 
 Rule-options override values set in feed-options.
@@ -506,6 +506,17 @@ Accept: homeland
 
 ### Stop watching ###
 If you have watched (in the sense "watching TV") the 720p-version before 1080p-version was downloaded and you don't care about 1080p-version anymore you can tell NZBGet to stop watching (in the sense "looking for") the title. Open the history item in web-interface and from actions menu choose "Mark as good". For more about this see [[#History and duplicate check]].
+
+### Duplicate status ###
+Although duplicates scores cover most use cases there is also another possibility to check for existence of the title in the history or queue, using field **dupestatus**. That is a computable field, when used in the filter rule the program searches in the history and download queue for the item with the same duplicate key or title. The field contains comma-separated list of following possible statuses (if duplicates were found): **QUEUED**, **DOWNLOADING**, **SUCCESS**, **WARNING**, **FAILURE** or an empty string if there were no matching items found:
+- **DOWNLOADING** is similar to **QUEUED** but means that the download is partially downloaded (not necessary actively downloading at the moment);
+- **SUCCESS**, **WARNING**, **FAILURE** as explained in RPC Method "history" but the status of pp-scripts is ignored. If any of pp-scripts has failed but the download was successfully completed the status is "SUCCESS", not "WARNING" as in the method "history".
+
+Example:
+```
+O(dupescore+:-10000): dupestatus:success | dupestatus:downloading
+```
+Search the forum for "dupestatus" for more examples and discussion.
 
 ## Duplicate modes ##
 Sometimes you may want to download all available releases for a certain title to later manually choose the best one. Nzb-files in queue have a special property to achieve this - duplicate mode, which can have one of three possible values:

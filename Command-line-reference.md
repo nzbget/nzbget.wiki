@@ -14,6 +14,7 @@ In the description on this page the character `$` at the beginning of the line r
 	* [Command --printconfig](#command---printconfig)
 	* [Command --server](#command---server)
 	* [Command --daemon](#command---daemon)
+* [Remote commands](#remote-commands)
 	* [Command --quit](#command---quit)
 	* [Command --append](#command---append)
 	* [Command --connect](#command---connect)
@@ -156,7 +157,7 @@ The daemon mode is similar to console server mode (command `--server`), but the 
 
 When working in daemon mode NZBGet server can be controlled using client-commands, described later in this document.
 
-= Remote commands =
+# Remote commands #
 Remote commands communicate with NZBGet server. The server can be running on the same machine or on another machine in the network. To use remote commands the configuration option **ControlIP** must point to the NZBGet server and configuration options **ControlPort** and **ControlPassword** must be the same as in configuration used on server.
 
 NOTE: if **ControlIP** on server is set to "localhost" or "127.0.0.1" you will be able to connect to the server only from the same machine. To connect from other computers you should set the option **ControlIP** on server to an IP-address accessible from network,  for example "192.168.1.1".

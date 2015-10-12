@@ -30,7 +30,7 @@ wget -O - http://nzbget.net/info/nzbget-version-linux.json | \
 
  <pre>sh nzbget-latest-bin-linux.run --arch armhf</pre>
 
-Use parameter **-h** to get the list of supported CPU architectures.
+ Use parameter **-h** to get the list of supported CPU architectures.
 - If you want to extract all files included within installer use parameter **--unpack**. All files including binaries for all CPU architectures will be unpacked and no post-install configuration will be performed.
 
 ## Test ##

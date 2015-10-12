@@ -1,5 +1,3 @@
-**NOTE:** This feature (in the extended form documented here) requires at least version **16.0-testing-r1411**.
-
 ### Contents
 - [Intro](#intro)
 - [Simple filter](#simple-filter)

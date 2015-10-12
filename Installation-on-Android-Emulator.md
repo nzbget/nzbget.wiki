@@ -23,10 +23,10 @@ adb shell
 ```
 
 ## Installing NZBGet
-- transfer NZBGet Linux installer package (at least version **16.0-testing**) into VM:
+- transfer NZBGet Linux installer package into VM:
 
  ```shell
-adb push -p /path/to/local/nzbget-bin-linux.run /sdcard/Download
+adb push -p /path/to/local/nzbget-16.0-bin-linux.run /sdcard/Download
 ```
 - connect to VM shell:
 
@@ -46,7 +46,7 @@ cd /data/data
 - install NZBGet:
 
  ```shell
-sh /sdcard/Download/nzbget-16.0-testing-r1349-bin-linux.run --nocheck
+sh /sdcard/Download/nzbget-16.0-bin-linux.run --nocheck
 ```
  Parameter "--nocheck" instructs the installer to skip verification step. The android shell is very limited and the check always fails.
 
@@ -56,7 +56,7 @@ sh /sdcard/Download/nzbget-16.0-testing-r1349-bin-linux.run --nocheck
  ```shell
 /data/data/nzbget/nzbget -v
 
-nzbget version: 16.0-testing-r1349
+nzbget version: 16.0
 ```
 - start NZBGet in server console mode:
 

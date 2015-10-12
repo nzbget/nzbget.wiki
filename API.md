@@ -9,7 +9,7 @@ NZBGet has three pairs of username/password:
 - options **ControlUsername** and **ControlPassword** - Full access, usually used when connecting to web-interface;
 - options **RestrictedUsername** and **RestrictedPassword** - **`v15.0`** Restricted user can control the program with few restrictions. He has access to web-interface and can see most program settings. He can not change program settings and can not view security related options or options provided by extension scripts. In terms of RPC-API the user:
   - cannot use method "saveconfig";
-  - methods "config" and "saveconfig" return string "***" for options those content is protected from the user.
+  - methods "config" and "loadconfig" return string "***" for options those content is protected from the user.
 - options **AddUsername** and **AddPassword** - **`v15.0`** This user has only two permissions:
   - add new downloads using RPC-method "append";
   - check program version using RPC-method "version".

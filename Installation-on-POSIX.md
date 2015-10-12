@@ -12,13 +12,13 @@ And the following libraries are optional:
 For curses-output-mode: 
 * libcurses (usually part of commercial systems)
 
-or (better) 
+ or (better)
 * [[libncurses|http://invisible-island.net/ncurses]]
 
 For encrypted connections (TLS/SSL): 
 * [[GnuTLS|http://www.gnu.org/software/gnutls]]
 
-or 
+ or 
 * [[OpenSSL|http://www.openssl.org]]
 
 All these libraries are included in modern Linux distributions and should be available as installable packages. Please note that you also need the developer packages for these libraries too, they package names have often suffix "dev" or "devel". On other systems you may need to download the libraries at the given URLs and compile them (see hints below).

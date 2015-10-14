@@ -53,6 +53,9 @@ This method returns an array of structures with following fields:
   - **REPAIR_POSSIBLE** - download is damaged, additional par-files were downloaded but the download was not repaired. Either the option **ParRepair** is disabled or the par-repair was cancelled by option **ParTimeLimit**;
   - **SUCCESS** - par-check was successful;
   - **MANUAL** - download is damaged but was not checked/repaired because option **ParCheck** is set to *Manual*.
+- **ExParStatus** (string) - **`v16.0`** Indicates if the download was repaired using duplicate par-scan mode (option **ParScan**=*dupe*):
+  - **RECIPIENT** - repaired using blocks from other duplicates;
+  - **DONOR** - has donated blocks to repair another duplicate;
 - **UnpackStatus** (string) - Result of unpack:
   - **NONE** - unpack wasn't performed, either no archive files were found or the unpack is disabled for that download or globally;
   - **FAILURE** - unpack has failed;
@@ -75,12 +78,17 @@ This method returns an array of structures with following fields:
   - **NONE** - not deleted;
   - **MANUAL** - the download was manually deleted by user;
   - **HEALTH** - the download was deleted by health check;
-  - **DUPE** - the download was deleted by duplicate check.
-  - **BAD** - **`v14.0`** the download was marked as *BAD* by a queue-script during download.
+  - **DUPE** - the download was deleted by duplicate check;
+  - **BAD** - **`v14.0`** the download was marked as *BAD* by a queue-script during download;
+  - **SCAN** - **`v16.0`** the download was deleted because the nzb-file could not be parsed (malformed nzb-file);
+  - **COPY** - **`v16.0`** the download was deleted by duplicate check because an nzb-file with exactly same content exists in download queue or in history.
 - **MarkStatus** (string) - Indicates if the download was marked by user:
   - **NONE** - not marked;
   - **GOOD** - the download was marked as good by user using command *Mark as good* in history dialog;
   - **BAD** - the download was marked as bad by user using command *Mark as bad* in history dialog;
+- **ExtraParBlocks** - **`v16.0`** amount of extra par-blocks received from other duplicates or donated to other duplicates, when duplicate par-scan mode was used (option **ParScan**=*dupe*):
+   - **> 0** - has received extra blocks;
+   - **< 0** - has donated extra blocks;
 - **Parameters** (struct[]) - Post-processing parameters for group. For description of struct see method [[listgroups|API-Method "listgroups"]].
 - **ServerStats** (struct[]) - Per-server article completion statistics.
 - **Log** (struct[]) - **~~`v13.0`~~** Deprecated, was never really used.
@@ -90,12 +98,15 @@ Field **Status** can be set to one of the following values:
 ##### For history items with *Kind=NZB*
   - **FAILURE/BAD** - The download was marked as bad by user using command *Mark as bad* in history dialog.
   - **SUCCESS/GOOD** - The download was marked as good by user using command *Mark as good* in history dialog.
-  - **SUCCESS/MARK** - {{V 15.0}} The download was marked as success by user using command *Mark as success* in history dialog.
+  - **SUCCESS/MARK** - **`v15.0`** The download was marked as success by user using command *Mark as success* in history dialog.
   - **DELETED/MANUAL** - The download was manually deleted by user.
   - **DELETED/DUPE** - The download was deleted by duplicate check.
+  - **DELETED/COPY** - **`v16.0`** The download was deleted by duplicate check because an nzb-file with exactly same content exists in download queue or in history.
+  - **DELETED/GOOD** - **`v16.0`** The download was deleted by duplicate check because there is a duplicate history item with status "GOOD" or a duplicate hidden history item with status "SUCCESS" which do not have any visible duplicates.
   - **FAILURE/PAR** - The par-check has failed.
   - **FAILURE/UNPACK** - The unpack has failed and there are no par-files.
   - **FAILURE/MOVE** - An error has occurred when moving files from intermediate directory into the final destination directory.
+  - **FAILURE/SCAN** - **`v16.0`** nzb-file could not be parsed (malformed nzb-file).
   - **WARNING/DAMAGED** - Par-check is required but is disabled in settings (option **ParCheck**=*Manual*).
   - **WARNING/REPAIRABLE** - Par-check has detected a damage and has downloaded additional par-files but the repair is disabled in settings (option **ParRepair**=*no*).
   - **FAILURE/HEALTH** - Download health is below critical health. No par-check was made (there are no par-files or the download was aborted by health check). No unpack was made (there are no archive files or unpack was disabled for that download or globally or the download was aborted by health check).

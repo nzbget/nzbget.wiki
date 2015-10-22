@@ -68,6 +68,9 @@ The files are posted to Usenet within articles. One rar-file may consist of hund
 ### File fragmentation ###
 When direct write is active multiple threads write into the same file on the disk. This may produce highly fragmented files and slow down post-processing (unpack). With **WriteBuffer** the fragmentation can be reduced. The option **ArticleCache** allows to minimize the fragmentation even more.
 
+### Drive cache flushing ###
+Since version **`16.0`** NZBGet has option **FlushQueue** (active by default), which flushes disk buffers each time the download queue or history is written to disk. This makes the queue more resistant to system crashes. On some systems the flushing may however lead to a noticeable performance degradation, which may also affect other programs since the drive cache is a common resource. If you have performance issues test if disabling of the option bring improvements; if it doesn't - it's better to keep the option active.
+
 ### Download progress ###
 After the download of an article the progress information is written into disk state file. This can be disabled via option **ContinuePartial** to slightly reduce the disk access.
 

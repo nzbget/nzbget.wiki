@@ -1,7 +1,8 @@
 ### Syntax
 ```C#
-int append(string NZBFilename, string NZBContent, string Category, int Priority,
-    bool AddToTop, bool AddPaused, string DupeKey, int DupeScore, string DupeMode)
+int append(string NZBFilename, string NZBContent, string Category,
+    int Priority, bool AddToTop, bool AddPaused, string DupeKey,
+    int DupeScore, string DupeMode, array PPParameters)
 ```
 
 Add nzb-file or URL to download queue.
@@ -16,6 +17,9 @@ Add nzb-file or URL to download queue.
 - **DupeKey** (string) - duplicate key for nzb-file. See [[RSS]].
 - **DupeScore** (int) - duplicate score for nzb-file. See [[RSS]].
 - **DupeMode** (string) - duplicate mode for nzb-file. See [[RSS]].
+- **PPParameters** (array) - **`v16.0`** post-processing parameters. The array consists of structures with following fields:
+  - **Name** (string) - name of post-processing parameter.
+  - **Value** (string) - value of post-processing parameter.
 
 ### Return value
 Positive number representing *NZBID* of the queue item. "0" and negative numbers represent error codes. Current version uses only error code "0", newer versions may use other error codes for detailed information about error.
@@ -34,7 +38,7 @@ Type "help", "copyright", "credits" or "license" for more information.
 >>> in_file.close()
 >>> from base64 import standard_b64encode
 >>> nzbcontent64=standard_b64encode(nzbcontent)
->>> server.append(filename, nzbcontent64, 'software', 0, False, False, '', 0, 'SCORE')
+>>> server.append(filename, nzbcontent64, 'software', 0, False, False, '', 0, 'SCORE',  [('*unpack:', 'yes'), ('EMail.py:', 'yes')])
 True
 >>>
 ```

@@ -30,6 +30,9 @@ You also need a working C++ compiler.
 sudo apt-get install build-essential libncurses5-dev libssl-dev libxml2-dev -y
 ```
 
+## C++11/C++14 ##
+Since v17 NZBGet uses modern C++ features and requires a C++ compiler supporting C++11 or (even better) C++14 ISO standard. The configure-script performs a basic check and fails if C++ compiler doesn't provide required support. The check can be disabled, see configure options below. 
+
 ## Compiling ##
 * download NZBGet source code from [[Download Page|http://nzbget.net/download]]
 * untar the nzbget-source via
@@ -64,8 +67,8 @@ su
 make install 
 ```
 
-**NOTE**: if you want to spare some space on the drive you can install the stripped version (which is much smaller) of the binary instead:
-```shell
+ **NOTE**: if you want to spare some space on the drive you can install the stripped version (which is much smaller) of the binary instead:
+ ```shell
 make install-strip
 ```
 The stripped version doesn't include any debugging symbols. You shouldn't do stripping if you compile the binary in debug mode (using *./configure --enable-debug*).
@@ -74,11 +77,12 @@ The stripped version doesn't include any debugging symbols. You shouldn't do str
 
 ### Configure-options ###
 You may run configure with additional arguments: 
-* **--disable-curses** - to make without curses-support. Use this option if you can not use curses/ncurses. 
-* **--disable-parcheck** - to make without parcheck-support.
-* **--with-tlslib=(GnuTLS, OpenSSL)** - to select which TLS/SSL library should be used for encrypted server connections. 
-* **--disable-tls** - to make without TLS/SSL support. Use this option if you can not neither GnuTLS nor OpenSSL. 
-* **--enable-debug** - to build in debug-mode, if you want to see and log debug-messages.
+- **--disable-curses** - to make without curses-support. Use this option if you can not use curses/ncurses. 
+- **--disable-parcheck** - to make without parcheck-support.
+- **--with-tlslib=(GnuTLS, OpenSSL)** - to select which TLS/SSL library should be used for encrypted server connections. 
+- **--disable-tls** - to make without TLS/SSL support. Use this option if you can not neither GnuTLS nor OpenSSL. 
+- **--enable-debug** - to build in debug-mode, if you want to see and log debug-messages;
+- **--disable-cpp-check** - disable check for C++11/C++14 compiler features. The build will most likely fail during compiling though.
 
 ### Optional package: par-check ###
 NZBGet can check and repair downloaded files for you. For this purpose it uses par2-module (based on par2cmdline) which is integrated into nzbget's source code tree.

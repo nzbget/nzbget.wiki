@@ -106,7 +106,7 @@ Command|Description
 `>=`|equal or greater than.
 
 - Commands `@` and `$` are for use with text fields (title, filename, category, link, genre, dupekey).
-- Commands `=`, `<`, `<=`, `>` and `>=` are for use with numeric fields (size, age, rating, imdbid, rageid, season, episode, priority, dupescore).
+- Commands `=`, `<`, `<=`, `>` and `>=` are for use with numeric fields (size, age, rating, imdbid, rageid, tvdbid, tvmazeid, season, episode, priority, dupescore).
 
 #### More about text search (command @) ####
 - Text search supports wildcard characters `*` (matches any number of any characters), `?` (matches any one character) and `#` (matches one digit);
@@ -323,7 +323,7 @@ The feature consists of two parts:
 - duplicate handling.
 
 Duplicate detection:
-- by adding items from newznab RSS feeds the fields **imdbid** or **rageid/season/episode** are used if available to automatically detect duplicates;
+- by adding items from newznab RSS feeds the fields **imdbid** or **rageid/season/episode** (alternatively **tvdbid** and **tvmazeid**) are used if available to automatically detect duplicates;
 - by adding items from RSS feeds not having these fields special filter commands can be used to help the program identify duplicates;
 - by adding nzb-files from other sources (upload via web-interface or put files into NzbDir) a simple title match is used;
 - by adding nzb-files from all sources a content check prevents adding of **exactly same** nzb-files;
@@ -359,15 +359,17 @@ NZBGet uses these information to find duplicates.
 ## Duplicate keys ##
 To identify duplicates NZBGet needs a unique key (a string) for each title. In a case of newznab feeds the duplicate key (short: dupekey) is built by NZBGet automatically:
 - for movies: *imdb=123456*, where *123456* is imdb-id of the title;
-- for series: *rageid=12345-Sxx-Eyy*, where *12345* is rageid of the series, *xx* is season number and *yy* is episode number.
+- for series: *rageid=12345-Sxx-Eyy*, where *12345* is rageid of the series, *xx* is season number and *yy* is episode number. If **rageid** isn't available fields **tvdbid** and **tvmazeid** can be used instead (requires NZBGet v17).
 
 Example duplicate keys:
 ```
 imdb=175849
 rageid=13434-S02-E10
+tvdbid=13434-S02-E10
+tvmazeid=13434-S02-E10
 ```
 
-For RSS feeds not having fields imdb, rageid/season/episode the duplicate keys must be assigned by user using options in RSS filter commands *Accept* and *Options*. In our example non-newznab feed we use RSS filter to accept "Dexter" and "Breaking Bad":
+For RSS feeds not having fields imdb, rageid(or tvdbid or tvmazeid)/season/episode the duplicate keys must be assigned by user using options in RSS filter commands *Accept* and *Options*. In our example non-newznab feed we use RSS filter to accept "Dexter" and "Breaking Bad":
 ```
 Accept: dexter
 Accept: breaking bad
@@ -442,19 +444,23 @@ Why two other syntaxes then? The syntax with match-groups has wider usage than j
 
 **TIP:** in a case you forgot - you need to manually assign duplicate keys only for non-newznab feeds. Newznab feeds (with option extended=1) become duplicate keys automatically (for movies and seasoned TV shows). You still can manually assign dupekeys for newznab feeds too, if you want.
 
-### Option "rageid" ###
+### Options "rageid", "tvdbid", "tvmazeid" ###
 As was previously shown for newznab feeds (with extended attributes) the duplicate keys are generated automatically for TV shows. Such dupekeys look like:
 ```
 rageid=13434-S02-E10
+tvdbid=13434-S02-E10
+tvmazeid=13434-S02-E10
 ```
-If you use multiple nzb-sites and the same TV show may appear in a newznab feed and in a non-newznab feed, then you should make sure that the same titles become the same dupekey. For non-newznab feed you can assign duplicate key using rageid of the show to match the key generated for newznab feed:
+If you use multiple nzb-sites and the same TV show may appear in a newznab feed and in a non-newznab feed, then you should make sure that the same titles become the same dupekey. For non-newznab feed you can assign duplicate key using rageid (or tvdbid or tvmazeid) of the show to match the key generated for newznab feed:
 ```
 A(dupekey:rageid=7926-${season}-${episode}): dexter
+A(dupekey:tvdbid=79349-${season}-${episode}): dexter
 ```
 
 To make life easier there is a shorter syntax for this:
 ```
 A(rageid:7926): dexter
+A(tvdbid: 79349): dexter
 ```
 
 **TIP:** [How to find the T.V. show ID at TVRage.com](http://www.youtube.com/watch?v=CTsTJI8kTVM).

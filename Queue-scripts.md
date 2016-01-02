@@ -22,12 +22,16 @@ Like other extension scripts the scan scripts become [NZBGet configuration optio
 - **NZBNP_PRIORITY** - Priority of nzb-file.
 - **NZBNA_NZBID** - IF of queue entry, can be used in RPC-calls.
 - **NZBNA_EVENT** - Describes why the script was called. See below.
+- **NZBNA_URLSTATUS** - Details for event type **URL_COMPLETED**. One of "FAILURE", "SCAN_SKIPPED", "SCAN_FAILURE".
+- **NZBNA_DELETESTATUS** - Details for event type **NZB_DELETED**. One of "MANUAL", "DUPE", "BAD", "GOOD", "COPY", "SCAN".
 
 ## Queue event type ##
-In v14 there are three reason why the queue scripts are called. The event type is passed with env. var **NZBNA_EVENT** and can have following values:
+The event type is passed with env. var **NZBNA_EVENT** and can have following values:
 - **NZB_ADDED** - after adding of nzb-file to queue;
 - **FILE_DOWNLOADED** - after a file included in nzb is downloaded;
-- **NZB_DOWNLOADED** - after all files in nzb are downloaded (before post-processing).
+- **NZB_DOWNLOADED** - after all files in nzb are downloaded (before post-processing);
+- **NZB_DELETED** - after nzb-file is deleted from queue, by duplicate check or manually by user;
+- **URL_COMPLETED** - after an nzb-file queued with URL is fetched but could no be added for download.
 
 In the future the list of supported events may be extended. To avoid conflicts with future NZBGet versions the script must exit if the parameter has a value unknown to the script:
 

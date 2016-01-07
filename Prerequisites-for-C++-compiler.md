@@ -22,4 +22,82 @@ If your Linux distribution has an older version of GCC there are two ways to get
 - compile GCC 4.9.
 
 ### Compiling GCC 4.9 for NZBGet
-*TODO*
+For simplicity and safety we will compile and install GCC 4.9 into user's home directory. This ensures no impact on the system or other programs is done.
+- assume the following directories:
+  - user's home: `/home/user`
+  - GCC 4.9 main directory: `/home/user/gcc-4.9`
+  - build directory: `/home/user/gcc-4.9/build`
+  - installation directory: `/home/user/gcc-4.9/host/usr`
+
+- download and unpack GCC 4.9:
+ ```shell
+$ mkdir -p /home/user/gcc-4.9/build && cd /home/user/gcc-4.9/build
+$ wget ftp://ftp.gnu.org/gnu/gcc/gcc-4.9.3/gcc-4.9.3.tar.bz2
+$ tar xfj gcc-4.9.3.tar.bz2
+$ cd gcc-4.9.3
+$ ./contrib/download_prerequisites
+$ rm isl cloog
+$ cd ..
+```
+
+- prepare directory for object files:
+ ```shell
+$ mkdir objdir && cd objdir
+```
+
+- configure GCC (we disabled the stuff not required for NZBGet to speed up the compiling of GCC):
+ ```shell
+$ ../gcc-4.9.3/configure --enable-languages=c,c++ --disable-bootstrap \
+        --disable-nls --disable-libssp --disable-libgomp --disable-libmudflap \
+        --disable-multilib --disable-decimal-float --disable-libffi \
+        --disable-libmudflap --disable-libquadmath --disable-multilib \
+        --disable-libsanitizer --prefix=/home/user/gcc-4.9/host/usr
+```
+ replace `--prefix=/home/user/gcc-4.9/host/usr` at the end of the command with the installation directory chosen on first step.
+
+- compile GCC (replace `2`with a number of cores your CPU has, for faster compilation):
+ ```shell
+$ make -j2
+```
+
+- install GCC into previously configured directory (/home/user/gcc-4.9/host/usr):
+ ```shell
+$ make install
+```
+
+### Using GCC 4.9 with NZBGet
+Now you can compile NZBGet as described in [[Installation on POSIX]]. However since we didn't install GCC into standard directory you have to tell `configure` and `make` where to find compiler binaries.
+
+#### Building NZBGet
+So instead of executing `./configure` and `make` you should do:
+ ```shell
+$ PATH=/home/user/gcc-4.9/host/usr/bin:$PATH ./configure
+$ PATH=/home/user/gcc-4.9/host/usr/bin:$PATH make
+```
+
+#### Using NZBGet
+When you try to run the compiled `nzbget` you'll get an error message like this:
+```
+$ ./nzbget -v
+./nzbget: /usr/lib/x86_64-linux-gnu/libstdc++.so.6: version `GLIBCXX_3.4.20' not found (required by ./nzbget)
+```
+
+That's because we didn't install (system wide) C++ standard library built by GCC. We need to tell the linker where to find it:
+```shell
+$ LD_LIBRARY_PATH=/home/user/gcc-4.9/host/usr/lib64 ./nzbget -v
+```
+
+If you don't like prepending each call of `nzbget` with *LD_LIBRARY_PATH* you can update your system libstdc++.so.6 with the new one (**not recommended**):
+```shell
+$ sudo cp /home/user/gcc-4.9/host/usr/lib64/libstdc++.so.6 \
+    /home/user/gcc-4.9/host/usr/lib64/libstdc++.so.6.0.20 \
+    /usr/lib/x86_64_linux-gnu/
+```
+
+**NOTE:** This will have impact on all installed C++ programs; do this on your own risk.
+
+A more safer approach is to set LD_LIBRARY_PATH in a terminal session once:
+```shell
+$ export LD_LIBRARY_PATH=/home/user/gcc-4.9/host/usr/lib64
+$ ./nzbget -v
+```

@@ -49,8 +49,7 @@ $ mkdir objdir && cd objdir
  ```shell
 $ ../gcc-4.9.3/configure --enable-languages=c,c++ --disable-bootstrap \
         --disable-nls --disable-libssp --disable-libgomp --disable-libmudflap \
-        --disable-multilib --disable-decimal-float --disable-libffi \
-        --disable-libmudflap --disable-libquadmath --disable-multilib \
+        --disable-libquadmath --disable-decimal-float --disable-libffi \
         --disable-libsanitizer --prefix=/home/user/gcc-4.9/host/usr
 ```
  replace `--prefix=/home/user/gcc-4.9/host/usr` at the end of the command with the installation directory chosen on first step.
@@ -73,6 +72,17 @@ So instead of executing `./configure` and `make` you should do:
  ```shell
 $ PATH=/home/user/gcc-4.9/host/usr/bin:$PATH ./configure
 $ PATH=/home/user/gcc-4.9/host/usr/bin:$PATH make
+```
+
+##### Special case: mixed 32 bit and 64 environment
+If configure fails with an warning like this:
+```shell
+/usr/bin/ld: warning: skipping incompatible //usr/lib/i386-linux-gnu/libxml2.so while searching for xml2
+/usr/bin/ld: error: cannot find -lxml2
+```
+Try specifying 32 bit mode when configuring NZBGet:
+ ```shell
+$ PATH=/home/user/gcc-4.9/host/usr/bin:$PATH CXXFLAGS=-m32 ./configure
 ```
 
 #### Using NZBGet

@@ -2,7 +2,8 @@
  - [[Installation on Windows]]
  - [[Installation on Mac]]
  - [[Installation on Linux]]
- - [[Installation on POSIX (BSD, Linux general, etc.)|Installation on POSIX]]
+ - [[Installation on FreeBSD]]
+ - [[Installation on POSIX (from sources)|Installation on POSIX]]
  - [[Installation on Android]]
 
 ## Compiling and distributing (advanced)

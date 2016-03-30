@@ -11,8 +11,7 @@ If your device has a decent version of **wget** you can also download the instal
  ```
 wget -O - http://nzbget.net/info/nzbget-version-linux.json | \
     sed -n "s/^.*stable-download.*: \"\(.*\)\".*/\1/p" | \
-    wget --no-check-certificate -i - -O nzbget-latest-bin-linux.run || \
-    echo "*** Download failed ***"
+    wget --no-check-certificate -i - -O nzbget-latest-bin-linux.run
  ```
 
 - If the above command fails use your web-browser to download the installer package, then put it on your device.

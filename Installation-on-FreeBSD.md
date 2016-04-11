@@ -13,8 +13,7 @@ You can download the installer via web-browser or directly on your device with t
  ```
 wget -O - http://nzbget.net/info/nzbget-version-freebsd.json | \
     sed -n "s/^.*testing-download.*: \"\(.*\)\".*/\1/p" | \
-    wget --no-check-certificate -i - -O nzbget-latest-bin-freebsd.run || \
-    echo "*** Download failed ***"
+    wget --no-check-certificate -i - -O nzbget-latest-bin-freebsd.run
  ```
 
 - If the above command fails use your web-browser to download the installer package, then put it on your device.

@@ -82,18 +82,18 @@ Resolution=default
 
 **NOTE:** Only post-processing scripts can have post-processing parameters. Scan, queue and scheduler scripts can not have them.
 
-Post-processing parameters are passed using env-vars with prefix **NZBPP_**. Like script-options there are two env-vars for each parameter:
+Post-processing parameters are passed using env-vars with prefix **NZBPR_**. Like script-options there are two env-vars for each parameter:
 
 * one env-var with the name exactly as defined by pp-parameter
 * another env-var with the name written in UPPER CASE and with special characters replaced with underscores
 
-For example, for pp-parameter **Resolution** two env-vars are passed: **NZBPP_Resolution** and **NZBPP_RESOLUTION**.
+For example, for pp-parameter **Resolution** two env-vars are passed: **NZBPR_Resolution** and **NZBPR_RESOLUTION**.
 
 **NOTE**: when nzb-file is added to download queue it doesn't have any pp-parameters. Only if the user opens *edit download dialog* and changes pp-parameters they are getting assigned to nzb-file and will be passed to pp-script. The script **MUST** work properly even if no pp-parameters were passed; it **MUST** use default values for pp-parameters.
 
 Example (bash):
 ```shell
-Resolution=$NZBPP_RESOLUTION
+Resolution=$NZBPR_RESOLUTION
 if [ "$Resolution" = "" ]; then
 	Resolution="480p"
 fi
@@ -102,8 +102,8 @@ fi
 Example (python):
 ```python
 Resolution="480p"
-if 'NZBPP_RESOLUTION' in os.environ:
-	Resolution=os.environ['NZBPP_RESOLUTION']
+if 'NZBPR_RESOLUTION' in os.environ:
+	Resolution=os.environ['NZBPR_RESOLUTION']
 ```
 
 ## Exit codes ##

@@ -101,7 +101,7 @@ Field **Status** can be set to one of the following values:
   - **SUCCESS/MARK** - **`v15.0`** The download was marked as success by user using command *Mark as success* in history dialog.
   - **DELETED/MANUAL** - The download was manually deleted by user.
   - **DELETED/DUPE** - The download was deleted by duplicate check.
-  - **DELETED/COPY** - **`v16.0`** The download was deleted by duplicate check because an nzb-file with exactly same content exists in download queue or in history.
+  - **DELETED/COPY** - **`v16.0`** The download was deleted by duplicate check because this nzb-file already exists in download queue or in history.
   - **DELETED/GOOD** - **`v16.0`** The download was deleted by duplicate check because there is a duplicate history item with status "GOOD" or a duplicate hidden history item with status "SUCCESS" which do not have any visible duplicates.
   - **FAILURE/PAR** - The par-check has failed.
   - **FAILURE/UNPACK** - The unpack has failed and there are no par-files.

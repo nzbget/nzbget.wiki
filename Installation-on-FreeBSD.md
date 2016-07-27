@@ -1,5 +1,3 @@
-**NOTE:** this info applies to version 17.0-testing. Current stable release 16.4 isn't available for FreeBSD.
-
 ## Installer for FreeBSD ##
 NZBGet's [[Download Page|http://nzbget.net/download]] provides installer for FreeBSD which includes precompiled binaries for CPU-architecture x86_64. These binaries require only FreeBSD 9.1 or later (but may work on older versions too) and do not have any other library dependencies.
 

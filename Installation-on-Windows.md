@@ -48,7 +48,7 @@ That's all, now you can start NZBGet. If you see messages like "Option xxx obsol
 ## Compiling ##
 If you want to compile NZBGet for Windows yourself this information is for you.
 
-NZBGet cam ne compiled using MS Visual C++ 2005 (incl. Express) or a newer version. The project file and solution are provided. If you use MS Visual C++ 2005 Express you need to download and install Platform SDK. 
+NZBGet can be compiled using MS Visual C++ 2015 (free Community edition is OK) or a newer version. The project file is provided. 
 
 To compile the program with TLS/SSL support you need one of the libraries:
 - [[OpenSSL|https://wiki.openssl.org/index.php/Binaries]]

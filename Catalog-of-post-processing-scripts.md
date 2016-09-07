@@ -82,8 +82,8 @@ Parse the download for any "rename.sh" or "rename.bat" scripts and then determin
 
 * Download and more info: [[Discussion thread|http://nzbget.net/forum/viewtopic.php?f=8&t=1634]].
 
-## Reverse_name -  reverse the filenname ##
-Some release groups simply reverse the Filenname of an Episode. The script reverses it back.
+## Reverse_name -  reverse the filename ##
+Some release groups simply reverse the Filename of an Episode. The script reverses it back.
 
 * Download and more info: [[Discussion thread|http://nzbget.net/forum/viewtopic.php?f=8&t=1197]].
 

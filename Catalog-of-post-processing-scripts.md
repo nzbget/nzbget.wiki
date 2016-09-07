@@ -16,7 +16,7 @@ For information on writing post-processing scripts see [[Extension scripts]].
 	* [DeleteSamples - delete ".sample" files](#deletesamples---delete-sample-files)
 	* [Flatten - remove subdirectories](#flatten---remove-subdirectories)
 	* [SafeRename - rename.sh/.bat](#saferename---renameshbat)
-	* [Reverse_name -  reverse the filenname](#reversename----reverse-the-filenname)
+	* [Reverse_name -  reverse the filenname](#reversename----reverse-the-filename)
 	* [ResetDateTime - reset modified and accessed timestamps](#resetdatetime---reset-modified-and-accessed-timestamps)
 	* [CharTranslator - fix filename encoding issues](#chartranslator---fix-filename-encoding-issues)
 	* [Permissions - change file permission](#permissions---change-file-permission)

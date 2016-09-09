@@ -11,7 +11,7 @@ That means you need a C++14 compliant compiler to build NZBGet v17 or newer from
 
 ## Prerequisites for C++ compiler
 If you still want or need to compile NZBGet one of the following compilers (or newer) is required:
-- GCC 4.9;
+- GCC 4.9 (for GCC 4.8 see note below);
 - Clang 3.4;
 - MS Visual Studio 2015;
 - any other C++ compiler claiming full support for C++14 ISO standard.
@@ -111,3 +111,12 @@ A more safer approach is to set LD_LIBRARY_PATH in a terminal session once:
 $ export LD_LIBRARY_PATH=/home/user/gcc-4.9/host/usr/lib64
 $ ./nzbget -v
 ```
+
+## Compiling with GCC 4.8
+At the time of writing this GCC 4.8 was still the default compiler on RHEL and CentOS. Although GCC 4.8 does not fully support C++14, extra efforts were made to make NZBGet compatible with GCC 4.8. Compiling with GCC 4.8 is supported in release mode. Use the following configure command:
+```shell
+CXXFLAGS="-std=c++11 -O2 -s" ./configure --disable-cpp-check
+```
+### Important notes:
+- compiling is possible only without debug info. When trying to compile with `-g` the compiler fails with internal error.
+- support for gcc 4.8 is considered temporary and may be dropped in future NZBGet versions.

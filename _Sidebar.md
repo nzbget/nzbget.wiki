@@ -4,12 +4,15 @@
  - [[Installation on Windows]]
  - [[Installation on Mac]]
  - [[Installation on Linux]]
+ - [[Installation on FreeBSD]]
  - [[Installation on POSIX]]
  - [[Installation on Android]]
 - Compiling and distributing
  - [[Building latest version|Build the latest development version]]
  - [[Cross compiling]]
  - [[Packaging]]
+ - [[Functional testing]]
+ - [[NServ NNTP Server]]
 - Configuration
  - [[Backup/restore settings|Backup and restore settings]]
  - [[Performance tips]]

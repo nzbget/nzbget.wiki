@@ -1,3 +1,6 @@
+## Introduction
+ - [[Feature Highlights]]
+
 ## Installation manuals
  - [[Installation on Windows]]
  - [[Installation on Mac]]
@@ -10,6 +13,8 @@
  - [[Build the latest development version]]
  - [[Cross compiling]] - tips about cross-compiling (usually for embedded platforms)
  - [[Packaging]] - please read if you create a distributable NZBGet package for other users
+ - [[Functional testing]]
+ - [[NServ NNTP Server]]
 
 ## Configuration
  - [[Backup and restore settings]]
@@ -35,6 +40,5 @@
  - [[API]] - how to communicate with NZBGet from other applications or scripts
 
 ## More
- - [[Feature Highlights]]
  - [[Releases (ChangeLog)|https://github.com/nzbget/nzbget/releases]]
  - [[Forum|http://nzbget.net/forum]]

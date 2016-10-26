@@ -1,10 +1,10 @@
 ## About NServ
 
-NServ is a simple NNTP server developed for [[Functional testing]] of NZBGet.
+NServ is a simple NNTP server developed for [[functional testing]] of NZBGet.
 
-Technically NServ is integrated into NZBGet as a sub-module. NServ is compiled during building process of NZBGet and can therefore be used on any platform supported by NZBGet. It's a rather small module without extra dependencies and you shouldn't be worried about increased nzbget binary size.
+Technically NServ is integrated into NZBGet as a sub-module. NServ is compiled during building process of NZBGet and can therefore be used on any platform supported by NZBGet. It's rather a small module without extra dependencies and you shouldn't worry about increased nzbget binary size.
 
-Although NServ is primary used for functional testing it can also be used standalone for other purposes such as debugging NZBGet or for speed tests of NZBGet or even other download clients. NServ is relatively fast although not optimized to the last bit in order to keep the code simple.
+Although NServ is primary used for functional testing it can also be used standalone for other purposes such as debugging NZBGet or for speed tests of NZBGet or even other download clients. NServ is fast although not very much optimized.
 
 **Note:** NServ is available in NZBGet starting from v18.
 
@@ -19,7 +19,7 @@ The command `--nserv` without other parameters only prints usage instructions fo
 ```
 /path/to/nzbget --nserv -d /path/to/datadir
 ```
-Datadir is any directory whose content becomes available for NNTP clients.
+**Datadir** is any directory whose content becomes available for NNTP clients.
 
 There are also few other optional parameters to control logging level etc. A help screen printed by `nzbget --nserv` briefly explains them.
 
@@ -38,7 +38,7 @@ By default NServ works in plain mode but can also be started in TLS/SSL mode usi
 Authorization isn't required. Attempts to authorize are accepted and always succeed regardless of username and password.
 
 ## Uploading files to NServ
-No uploading is needed. All files stored in data directory (set by parameter `-d`) are accessible for news clients via NNTP using special syntax of message-id. That's the idea behind NServ - to be a very lightweight NNTP server which can be used without any installation or preparation work.
+No uploading is needed. All files stored in data directory (set by parameter `-d`) are accessible for news clients via NNTP using special syntax of message-id. That makes NServ very lightweight and easy to install NNTP server suitable for testing purposes.
 
 ## Message-ID
 In NNTP message-id identifies an article and is an arbitrary opaque string. Command `ARTICLE <message-id>` sent by NNTP-client to NNTP-server asks the server to return the message, for example:

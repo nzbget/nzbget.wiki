@@ -9,6 +9,8 @@ The test involves two programs:
 
 We use NZBGet as download client but you can test other clients too. As server we use NZBGet running in special mode.
 
+**NOTE:** NServ NNTP server was developed in NZBGet v18; you need at least version 18.0-testing.
+
 The client and server may run on the same computer or on two different machines. Since the server consumes computer resources (CPU and disk) that affects benchmark results. For best results use two computers with fast network connection like 10 Gigabit.
 
 ### Installing Client

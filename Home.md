@@ -9,13 +9,6 @@
  - [[Installation on POSIX (from sources)|Installation on POSIX]]
  - [[Installation on Android]]
 
-## Compiling and distributing (advanced)
- - [[Build the latest development version]]
- - [[Cross compiling]] - tips about cross-compiling (usually for embedded platforms)
- - [[Packaging]] - please read if you create a distributable NZBGet package for other users
- - [[Functional testing]]
- - [[NServ NNTP Server]]
-
 ## Configuration
  - [[Backup and restore settings]]
  - [[Performance tips]] - get the most from your device
@@ -29,6 +22,14 @@
  - [[VideoSort|https://github.com/nzbget/VideoSort]] - sorting for downloaded video files
  - [[Console mode]] - about using in terminal
  - [[Command line reference]] - detailed documentation for terminal or shell scripts
+ - [[Performing speed tests]] - find out what your hardware is capable of
+
+## Development
+ - [[Build the latest development version]]
+ - [[Cross compiling]] - tips about cross-compiling (usually for embedded platforms)
+ - [[Packaging]] - please read if you create a distributable NZBGet package for other users
+ - [[Functional testing]]
+ - [[NServ NNTP Server]]
 
 ## Extensions
  - [[Extension scripts]] - basic information about writing your own scripts.

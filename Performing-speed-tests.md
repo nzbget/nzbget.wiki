@@ -42,9 +42,9 @@ C:\serverdata\mytestnzb\mytestnzb.part0123.rar
 ### Starting Server
 Open command prompt and start server with the following command:
 ```
-"C:\Program Files\NZBGet\nzbget.exe" --nserv -d C:\serverdata -z 500000
+"C:\Program Files\NZBGet\nzbget.exe" --nserv -d C:\serverdata -v 1 -z 500000
 ```
-Here parameter `--nserv` tells NZBGet to start in NNTP server mode. Parameter `-z 500000` tells to generate nzb-files for data-files in the data-directory. The generated nzb-files are saved into data-directory.
+Here parameter `--nserv` tells NZBGet to start in NNTP server mode. Parameter `-z 500000` tells to generate nzb-files for data-files in the data-directory. The generated nzb-files are saved into data-directory. Option `-v 1` sets medium logging level.
 
 Now you should have NNTP server running (in command prompt window) and the nzb-file in `C:\serverdata\mytestnzb.nzb`.
 
@@ -88,7 +88,7 @@ In the previous test the server and client were communicating without encryption
 
 To start NNTP server in TLS/SSL mode add parameter `-s` like:
 ```
-"C:\Program Files\NZBGet\nzbget.exe" --nserv -d C:\serverdata -s C:\path\nserv.cert C:\path\nserv.key
+"C:\Program Files\NZBGet\nzbget.exe" --nserv -d C:\serverdata -v 1 -s C:\path\nserv.cert C:\path\nserv.key
 ```
 
 Then create another news server in NZBGet (or other download client) with activated encryption or activate encryption of the previously created news server. When running tests make sure to activate the correct server and disable the others.

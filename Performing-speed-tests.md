@@ -73,7 +73,7 @@ The download should begin and you can now observe the download speed.
 ### Interpreting results
 1. When you run the client and server on the same computer the server takes a considerable amount of CPU resources. Use task manager to monitor CPU usage of the server.
 
-    For example when testing NZBGet as client the server and the client take about the same amount of CPU (40-45%). We can extrapolate that the maximum download speed of NZBGet could be doubled if the server would be running on another computer. For other numbers (especially when testing other download clients) you can similarly recalculate what the max speed could be.
+    For example when testing NZBGet as client the server and the client take about the same amount of CPU (40-45%). We can assume that the maximum download speed of NZBGet could be doubled if the server would be running on another computer. For other download clients such assumptions may not always be correct; that depends on multi-core support in the client.
 
 2. The web-interface of NZBGet may take CPU resources as well, especially if the update speed is high (0.1-0.5 sec interval).
 

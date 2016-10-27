@@ -7,12 +7,6 @@
  - [[Installation on FreeBSD]]
  - [[Installation on POSIX]]
  - [[Installation on Android]]
-- Compiling and distributing
- - [[Building latest version|Build the latest development version]]
- - [[Cross compiling]]
- - [[Packaging]]
- - [[Functional testing]]
- - [[NServ NNTP Server]]
 - Configuration
  - [[Backup/restore settings|Backup and restore settings]]
  - [[Performance tips]]
@@ -24,6 +18,13 @@
  - [[RSS and duplicate check|RSS]]
  - [[Console mode]]
  - [[Command line reference]]
+- Development
+ - [[Building latest version|Build the latest development version]]
+ - [[Cross compiling]]
+ - [[Packaging]]
+ - [[Functional testing]]
+ - [[NServ NNTP Server]]
+ - [[Performing speed tests]]
 - [[Extension scripts]]
     - [[Post-processing scripts]]
     - [[Scan scripts]]

@@ -3,6 +3,7 @@
 * [Fast deobfuscation](#fast-deobfuscation)
 * [Quick par-verification](#quick-par-verification)
 * [Multicore par-repair](#multicore-par-repair)
+* [Retry failed articles](#retry-failed-articles)
 * [Full-featured API](#full-featured-api)
 * [RSS with duplicate check](#rss-with-duplicate-check)
 
@@ -58,6 +59,9 @@ INFO	Thu Jul 16 2015 01:38:44	Successfully renamed 75 file(s) for Debian.7.i686
 ```
 That's a 4GB download renamed in two seconds on a slow Linux machine.
 
+### Rar-rename
+Version 18.0 takes deobfuscation in NZBGet to even higher level by introducing new **rar-rename feature**, which can restore correct files names for multivolume rar-archives even if the download doesn't have any par2-files at all, or if the files were obfuscated before creating par2-files.
+
 ## Quick par-verification
 If one or more Usenet messages were missing during download the resulting files are damaged and cannot be unpacked (or used in other way). Luckily, following Usenet standards most downloads include recovery data in form of extra files with par2-extensions. These files can be used to repair the damaged files using par2 recovery algorithm.
 
@@ -89,7 +93,15 @@ Many Linux devices are equipped with ARM CPUs with multiple cores: 4 cores are u
 
 **NZBGet has its own implementation of multithreading (multicore) support in the par2-module which works on all platforms and all CPUs.**
 
-For example, on a 4-core ARM CPU NZBGet repairs 2-3 times faster than par2cmdline. Not just ARM, all other achitectures profit two: MIPS, PowerPC and, of course, x86.
+For example, on a 4-core ARM CPU NZBGet repairs 2-3 times faster than par2cmdline. Not just ARM, all other architectures profit two: MIPS, PowerPC and, of course, x86.
+
+## Retry failed articles
+If download fails for whatever reason the failed item is put to history from where it can be retried in several flavors. In addition to classic "Download again from scratch" NZBGet can also retry only failed pieces. This can be useful in several cases:
+ - if the failure is caused by temporary propagation issues;
+ - one or more of your optional news servers were not used during download due to connection issues;
+ - you have activated another news server.
+
+In all these cases it's preferably to not discard already downloaded pieces but instead retry only the failed ones. The "Retry failed articles" function works granularly and redownloads only missing file pieces (articles).
 
 ## Full-featured API
 **The whole NZBGet functionality is accessible via [[API]].** It's not just for third-party developers. NZBGet itself uses that API very extensively. The built-in web-interface relies fully on the API. That means that **every feature or function you see in web-interface is also available for third-party developers**.

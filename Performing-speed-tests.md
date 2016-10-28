@@ -81,7 +81,7 @@ The download should begin and you can now observe the download speed.
 
 3. Take a look at [Performance tips](https://github.com/nzbget/nzbget/wiki/Performance-tips) for NZBGet.
 
-4. Share your results with hardware details on [NZBGet forum](http://nzbget.net/forum).
+4. Share your results with hardware details on [NZBGet forum](http://forum.nzbget.net/viewtopic.php?f=10&t=2707).
 
 ### TLS/SSL
 In the previous test the server and client were communicating without encryption. To activate TLS/SSL in the server you need a TLS/SSL certificate consisting of two files (cert and key). You can use OpenSSL to generate them or generate them online on http://www.selfsignedcertificate.com. Put these two files somewhere on NNTP server computer.

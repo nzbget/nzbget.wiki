@@ -60,7 +60,7 @@ Add this line to the init scripts of your system. Also add a shutdown line to th
 
     <nzbget-directory>/nzbget -Q
 
-See forum topic [Init script For Linux](http://forum.nzbget.net/viewtopic.php?f=8&t=1647) for boot script examples.
+See forum topic [Start NZBGet on system boot](http://forum.nzbget.net/viewtopic.php?f=8&t=2709) for boot script examples.
 
 ## Updates ##
 When installed via universal installer NZBGet supports automatic updates via web-interface: *Settings -> SYSTEM -> Check for updates*.

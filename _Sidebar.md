@@ -14,6 +14,7 @@
  - [[Behind other web-server|NZBGet behind other web-server]]
 - Usage
  - [[Quick Filter]]
+ - [[Keyboard shortcuts]]
  - [[Catalog of scripts|Catalog of post-processing scripts]]
  - [[RSS and duplicate check|RSS]]
  - [[Console mode]]

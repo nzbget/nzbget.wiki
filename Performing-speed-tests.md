@@ -44,7 +44,7 @@ Open command prompt and start server with the following command:
 ```
 "C:\Program Files\NZBGet\nzbget.exe" --nserv -d C:\serverdata -v 1 -z 500000
 ```
-Here parameter `--nserv` tells NZBGet to start in NNTP server mode. Parameter `-z 500000` tells to generate nzb-files for data-files in the data-directory. The generated nzb-files are saved into data-directory. Option `-v 1` sets medium logging level. Parameter `-c C:\servercache` activates cache for encoded articles; cache reduces CPU usage by NNTP server on second and further downloads of the same files.
+Here parameter `--nserv` tells NZBGet to start in NNTP server mode. Parameter `-z 500000` tells to generate nzb-files for data-files in the data-directory. The generated nzb-files are saved into data-directory. Option `-v 1` sets medium logging level.
 
 Now you should have NNTP server running (in command prompt window) and the nzb-file in `C:\serverdata\mytestnzb.nzb`.
 

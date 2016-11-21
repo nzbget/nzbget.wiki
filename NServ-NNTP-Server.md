@@ -79,3 +79,14 @@ Nzb-files can be constructed manually using format described above. To make life
 Here `500000` is article size to use and additional parameter `-q` tells NServ to terminate after the files are generated. If executed without that parameter NServ will start normally.
 
 NServ scans all files and directories in **Datadir** (only on top level) and creates nzb-files for each item (file or directory on the top level of Datadir). Created files are written into Datadir. Existed nzb-files are not overwritten; if you need to rebuild nzb-files delete old files first.
+
+## Using cache
+NServ serves articles in yEnc format. Encoding takes CPU resources. By default encoding is preformed each time a file is served. In order to save CPU resources NServ supports caching of encoded articles. When the cache is active the encoded articles are saved into cache directory and then reused on sub-sequential requests of the same articles.
+
+To activate caching add parameter `-c <cache-dir>` when starting NNTP server:
+```
+/path/to/nzbget --nserv -d /path/to/datadir -c /path/to/cachedir
+```
+The first download of nzb will take more time due to disk activity needed to save encoded articles into disk. Sub-sequential downloads of the same nzb should be much faster compared to using NServ without cache. Make sure to use SSD or RAM-drive as cache directory. Putting cache on a convenient HDD may decrease performance compared to not using cache at all.
+
+The cache data is stored permanently and is reused on next starts of the server; there is no need to perform cache filling after each server start.

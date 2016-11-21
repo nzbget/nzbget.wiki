@@ -22,7 +22,7 @@ Technically NServ is integrated into NZBGet as a sub-module. NServ is automatica
 Functional tests for NZBGet are written in python language. We are using testing framework [py.test](http://pytest.org) to organize test execution and collect test results. Therefore in order to run functional tests py.test [must be installed](http://docs.pytest.org/en/latest/getting-started.html) on your system.
 
 # Running tests
-Functional tests and supporting modules are stored in directory `tests/functional`. To run tests open command prompt in this directory and execute `py.test` with (don't do that right now yet).
+Functional tests and supporting modules are stored in directory `tests/functional`. To run tests open command prompt in this directory and execute `py.test` as explained below.
 
 ## Configuring tests
 Tests can be run without extra configuration in which case the test files are stored in `tests/testdata/nserv.temp` and temporary files created by NZBGet during testing are stored in `tests/testdata/nzbget.temp`. Both of these directories take several gigabytes of disk space and can be reconfigured to use other locations.

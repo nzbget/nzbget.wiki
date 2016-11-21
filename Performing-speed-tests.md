@@ -81,14 +81,14 @@ The download should begin and you can now observe the download speed.
 
 4. Share your results with hardware details on [NZBGet forum](http://forum.nzbget.net/viewtopic.php?f=10&t=2707).
 
-### Using cache 
+### Using cache
 When you run the client and server on the same computer you should activate cache in NNTP server to reduce CPU usage of the server. Add parameter `-c <cache-dir>` when starting NNTP server:
 ```
 "C:\Program Files\NZBGet\nzbget.exe" --nserv -d C:\serverdata -c C:\servercache -v 1 -z 500000
 ```
 During first download of nzb-file the server saves encoded articles into cache directory. On sub-sequential downloads of the same nzb-file the server reads encoded articles from cache directory. That improves performance of NNTP server but also means that you should perform download twice: once to fill the cache, and the second time to actually measure speed results.
 
-The cache data is stored permanently and are also reused on next starts of the server (no need to perform cache filling after each server start).
+The cache data is stored permanently and is reused on next starts of the server (no need to perform cache filling after each server start).
 
 ### TLS/SSL
 In the previous test the server and client were communicating without encryption. To activate TLS/SSL in the server you need a TLS/SSL certificate consisting of two files (cert and key). You can use OpenSSL to generate them or generate them online on http://www.selfsignedcertificate.com. Put these two files somewhere on NNTP server computer.

@@ -61,6 +61,7 @@ This method returns array of structures with following fields:
 - **DownloadedSizeLo** (int) - **`v14.0`** Amount of downloaded data for group in bytes, Low 32-bits of 64-bit value.
 - **DownloadedSizeHi** (int) - **`v14.0`** Amount of downloaded data for group in bytes, High 32-bits of 64-bit value.
 - **DownloadedSizeMB** (int) - **`v14.0`** Amount of downloaded data for group in megabytes.
+- **DownloadTimeSec** (int) - **`v14.0`** Download time in seconds.
 - **MessageCount** (int) - **`v15.0`** Number of messages stored in the item log. Messages can be retrieved with method [[loadlog|API-Method "loadlog"]].
 - **DupeKey** (string) - Duplicate key. See [[RSS]].
 - **DupeScore** (int) - Duplicate score. See [[RSS]].

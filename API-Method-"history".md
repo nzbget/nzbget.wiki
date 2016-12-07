@@ -38,6 +38,7 @@ This method returns an array of structures with following fields:
 - **DownloadedSizeLo** (int) - **`v14.0`** Amount of downloaded data for group in bytes, Low 32-bits of 64-bit value.
 - **DownloadedSizeHi** (int) - **`v14.0`** Amount of downloaded data for group in bytes, High 32-bits of 64-bit value.
 - **DownloadedSizeMB** (int) - **`v14.0`** Amount of downloaded data for group in megabytes.
+- **DownloadTimeSec** (int) - **`v14.0`** Download time in seconds.
 - **PostTotalTimeSec** (int) - **`v14.0`** Total post-processing time in seconds.
 - **ParTimeSec** (int) - **`v14.0`** Par-check time in seconds (incl. verification and repair).
 - **RepairTimeSec** (int) - **`v14.0`** Par-repair time in seconds.
@@ -96,9 +97,19 @@ This method returns an array of structures with following fields:
 #### Field Status
 Field **Status** can be set to one of the following values:
 ##### For history items with *Kind=NZB*
-  - **FAILURE/BAD** - The download was marked as bad by user using command *Mark as bad* in history dialog.
+  - **SUCCESS/ALL** - Downloaded and par-checked or unpacked successfully. All post-processing scripts were successful. The download is completely OK.
+  - **SUCCESS/UNPACK** - Similar to *SUCCESS/ALL* but no post-processing scripts were executed. Downloaded and unpacked successfully. Par-check was successful or was not necessary.
+  - **SUCCESS/PAR** - Similar to *SUCCESS/ALL* but no post-processing scripts were executed. Downloaded and par-checked successfully. No unpack was made (there are no archive files or unpack was disabled for that download or globally).
+At least one of the post-processing scripts has failed.
+  - **SUCCESS/HEALTH** - Download was successful, download health is 100.0%. No par-check was made (there are no par-files). No unpack was made (there are no archive files or unpack was disabled for that download or globally).
   - **SUCCESS/GOOD** - The download was marked as good by user using command *Mark as good* in history dialog.
   - **SUCCESS/MARK** - **`v15.0`** The download was marked as success by user using command *Mark as success* in history dialog.
+  - **WARNING/SCRIPT** - Downloaded successfully. Par-check and unpack were either successful or were not performed.
+  - **WARNING/SPACE** - Unpack has failed due to not enough space on the drive.
+  - **WARNING/PASSWORD** - Unpack has failed because the password was not provided or was wrong.
+  - **WARNING/DAMAGED** - Par-check is required but is disabled in settings (option **ParCheck**=*Manual*).
+  - **WARNING/REPAIRABLE** - Par-check has detected a damage and has downloaded additional par-files but the repair is disabled in settings (option **ParRepair**=*no*).
+  - **WARNING/HEALTH** - Download health is below 100.0%. No par-check was made (there are no par-files). No unpack was made (there are no archive files or unpack was disabled for that download or globally).
   - **DELETED/MANUAL** - The download was manually deleted by user.
   - **DELETED/DUPE** - The download was deleted by duplicate check.
   - **DELETED/COPY** - **`v16.0`** The download was deleted by duplicate check because this nzb-file already exists in download queue or in history.
@@ -107,29 +118,20 @@ Field **Status** can be set to one of the following values:
   - **FAILURE/UNPACK** - The unpack has failed and there are no par-files.
   - **FAILURE/MOVE** - An error has occurred when moving files from intermediate directory into the final destination directory.
   - **FAILURE/SCAN** - **`v16.0`** nzb-file could not be parsed (malformed nzb-file).
-  - **WARNING/DAMAGED** - Par-check is required but is disabled in settings (option **ParCheck**=*Manual*).
-  - **WARNING/REPAIRABLE** - Par-check has detected a damage and has downloaded additional par-files but the repair is disabled in settings (option **ParRepair**=*no*).
+  - **FAILURE/BAD** - The download was marked as bad by user using command *Mark as bad* in history dialog.
   - **FAILURE/HEALTH** - Download health is below critical health. No par-check was made (there are no par-files or the download was aborted by health check). No unpack was made (there are no archive files or unpack was disabled for that download or globally or the download was aborted by health check).
-  - **WARNING/HEALTH** - Download health is below 100.0%. No par-check was made (there are no par-files). No unpack was made (there are no archive files or unpack was disabled for that download or globally).
-  - **SUCCESS/HEALTH** - Download was successful, download health is 100.0%. No par-check was made (there are no par-files). No unpack was made (there are no archive files or unpack was disabled for that download or globally).
-  - **WARNING/SPACE** - Unpack has failed due to not enough space on the drive.
-  - **WARNING/PASSWORD** - Unpack has failed because the password was not provided or was wrong.
-  - **SUCCESS/ALL** - Downloaded and par-checked or unpacked successfully. All post-processing scripts were successful. The download is completely OK.
-  - **SUCCESS/UNPACK** - Similar to *SUCCESS/ALL* but no post-processing scripts were executed. Downloaded and unpacked successfully. Par-check was successful or was not necessary.
-  - **SUCCESS/PAR** - Similar to *SUCCESS/ALL* but no post-processing scripts were executed. Downloaded and par-checked successfully. No unpack was made (there are no archive files or unpack was disabled for that download or globally).
-  - **WARNING/SCRIPT** - Downloaded successfully. Par-check and unpack were either successful or were not performed. At least one of the post-processing scripts has failed.
 
 ##### For history items with *Kind=URL*
   - **DELETED/MANUAL** - The download was manually deleted by user.
   - **DELETED/DUPE** - The download was deleted by duplicate check.
-  - **FAILURE/FETCH** - Fetching of the URL has failed.
   - **WARNING/SKIPPED** - The URL was fetched successfully but downloaded file was not nzb-file and was skipped by the scanner.
+  - **FAILURE/FETCH** - Fetching of the URL has failed.
   - **FAILURE/SCAN** - The URL was fetched successfully but an error occurred during scanning of the downloaded file. The downloaded file isn't a proper nzb-file. This status usually means the web-server has returned an error page (HTML page) instead of the nzb-file.
 
 ##### For history items with *Kind=DUP*
   - **SUCCESS/HIDDEN** - The hidden history item has status *SUCCESS*.
+  - **SUCCESS/GOOD** - The download was marked as good by user using command *Mark as good* in history dialog.
   - **FAILURE/HIDDEN** - The hidden history item has status *FAILURE*.
   - **DELETED/MANUAL** - The download was manually deleted by user.
   - **DELETED/DUPE** - The download was deleted by duplicate check.
   - **FAILURE/BAD** - The download was marked as bad by user using command *Mark as bad* in history dialog.
-  - **SUCCESS/GOOD** - The download was marked as good by user using command *Mark as good* in history dialog.

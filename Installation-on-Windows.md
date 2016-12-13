@@ -53,6 +53,9 @@ NZBGet can be compiled using MS Visual C++ 2015 (free Community edition is OK) o
 To compile the program with TLS/SSL support you need one of the libraries:
 - [[OpenSSL|https://wiki.openssl.org/index.php/Binaries]]
 
+   NOTE: depending on your OpenSSL version you may need to replace ssleay32MT.lib and
+libeay32MT.lib with libssl32MT.lib and libcrypto32MT.lib in project settings under Linker -> Input.
+
 or
 - [[GnuTLS|http://www.gnu.org/software/gnutls]].
 

@@ -1,4 +1,4 @@
-This documents lists few interesting post-processing scripts written for NZBGet.
+This documents lists few interesting post-processing and other extension scripts written for NZBGet.
 Even more scripts are available on sub-forum [[Extension scripts|http://nzbget.sourceforge.net/forum/viewforum.php?f=8]].
 
 Most scripts are written in python and work on many platforms including Linux, Mac, Windows.
@@ -33,6 +33,8 @@ For information on writing post-processing scripts see [[Extension scripts]].
 	* [FailureEmail](#failureemail)
 	* [Logger - save post-processing log](#logger---save-post-processing-log)
 	* [SendFiles - send downloaded files via email](#sendfiles---send-downloaded-files-via-email)
+* [System](#system)
+	* [Completion - propagation/DMCA/retention check](#completion---propagationdmcaretention-check)
 * [Integration with other tools](#integration-with-other-tools)
 	* [nzbToMedia - automation tools integration](#nzbtomedia---automation-tools-integration)
 	* [NotifyXBMC - quick-update for XBMC](#notifyxbmc---quick-update-for-xbmc)
@@ -167,6 +169,11 @@ The script checks if download has files with certain extensions and sends them v
 This can be used for example to add downloaded books to Kindle Cloud as explained [[here|http://nzbget.sourceforge.net/forum/viewtopic.php?f=8&t=804]].
 
 * Download and info: [[Discussion thread|http://nzbget.sourceforge.net/forum/viewtopic.php?f=8&t=806]].
+
+# System #
+## Completion - propagation/DMCA/retention check ##
+A script that checks if the files are actually available BEFORE downloading, typically useful for when huge propagation issues arise, or you try to get older posts that might be incomplete.
+- [[Discussion thread on NZBGet forum|http://forum.nzbget.net/viewtopic.php?f=8&t=1736]].
 
 # Integration with other tools #
 ## nzbToMedia - automation tools integration ##

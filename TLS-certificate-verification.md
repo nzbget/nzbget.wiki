@@ -3,8 +3,6 @@ When connecting to news servers (for downloading) or web servers (for fetching o
 
 Before v19 NZBGet did not check server certificates and security was reduced. Starting from v19 NZBGet checks server certificates when option **CertCheck** is activated. Official NZBGet installation packages offered on NZBGet download page (for Windows, Mac OS X, Linux and FreeBSD) all have certificate verification enabled by default. If you update from older NZBGet version the verification will be automatically activated after you go to settings page and save settings (the new option **CertCheck** will be written into your config file).
 
-Sometimes servers are improperly configured and the certificate verification fails even if there is no hacker attack in place. In that case you should inform the server owner about the issue. If you still need to connect to  servers with invalid certificates you can disable the certificate verification via option **CertCheck** but you should know that your connection is insecure and you might be connecting to attacker's server without your awareness.
-
 # CA root certificate store
 Each certificate is digitally signed by a certificate authority. There is a global list of trusted authorities. In order to perform certificate verification the program needs access to the certificates of trusted authorities -  **CA root certificate store**. In NZBGet it's location is set via option **CertStore**.
 
@@ -30,9 +28,9 @@ or
 The connection to server will be closed and download will not work. This is to protect you from hacker attacks.
 
 ## Quick "fix" (merely a workaround)
-Unfortunately many Usenet providers have improper configuration on their servers and the errors like shown above are not that uncommon. 
+Unfortunately many Usenet providers have improper configuration on their servers and the errors like shown above are not that uncommon, even if there is no hacker attack in place. You should inform the server owner about the issue.
 
-A quick "fix" is to disable certificate verification ("CertCheck=no"). This restores the old NZBGet behaviour (v18 and older).
+A quick "fix" on your side is to disable certificate verification ("CertCheck=no"). This restores the old NZBGet behaviour (v18 and older) but you should know that your connection is insecure and you might be connecting to attacker's server without your awareness. Certain failures can be fixed in a better way, read on.
 
 ## Hostname mismatch
 Many Highwinds resellers don't have their own certificates and the verification often fails with message like:
@@ -44,9 +42,9 @@ The message reveals that you are actually connecting to sslusenet.com server. Le
     $ ping secure.eu.thundernews.com
     PING de.sslusenet.com (81.171.118.147) 56(84) bytes of data.
 
-You see, the ping knows that "secure.eu.thundernews.com" (hostname obtained from the reseller's documentation) is just an alias to "de.sslusenet.com".
+You see, ping knows that "secure.eu.thundernews.com" (hostname obtained from the reseller's documentation) is just an alias to "de.sslusenet.com".
 
-Instead of disabling certificate check completely we can configure NZBGet to connect to "de.sslusenet.com" directly instead of using hostname provided in reseller's documentation. The certificate histname check will succeed and we can keep high level of security.
+Instead of disabling certificate check completely we can configure NZBGet to connect to "de.sslusenet.com" directly instead of using hostname provided in reseller's documentation. The certificate hostname check will succeed and we can keep high level of security.
 
 You can try the following hosts: news.sslusenet.com, us.sslusenet.com, de.sslusenet.com, nl.sslusenet.com, iad.sslusenet.com, usenetnow-eu.sslusenet.com, usenetnow-fr.sslusenet.com, wwwspace-eu.sslusenet.com, wwwspace-us.sslusenet.com, fastusenet-us.sslusenet.com, frugalusenet-eu.sslusenet.com, frugalusenet-us.sslusenet.com, blocknews-eu.sslusenet.com, blocknews-fr.sslusenet.com, blocknews-us.sslusenet.com. Not all of them may work with your login though.
 

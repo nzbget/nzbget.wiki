@@ -35,11 +35,20 @@ Unfortunately many Usenet providers have improper configuration on their servers
 A quick "fix" is to disable certificate verification ("CertCheck=no"). This restores the old NZBGet behaviour (v18 and older).
 
 ## Hostname mismatch
-Many Highwinds resellers don't have their own certificates and the verification often fails with message "certificate hostname mismatch (*.sslusenet.com)".
+Many Highwinds resellers don't have their own certificates and the verification often fails with message like:
 
-Instead of disabling certificate check completely it can be possible to mitigate the issue by connecting to "sslusenet.com" directly instead of using hostnames provided in your reseller's documentation.
+> TLS certificate verification failed for secure.eu.thundernews.com: certificate hostname mismatch (*.sslusenet.com)
 
-You can try the following hosts: news.sslusenet.com, us.sslusenet.com, de.sslusenet.com, nl.sslusenet.com, iad.sslusenet.com,  usenetnow-eu.sslusenet.com, usenetnow-fr.sslusenet.com, wwwspace-eu.sslusenet.com, wwwspace-us.sslusenet.com,  fastusenet-us.sslusenet.com, frugalusenet-eu.sslusenet.com, frugalusenet-us.sslusenet.com, blocknews-eu.sslusenet.com, blocknews-fr.sslusenet.com, blocknews-us.sslusenet.com. Not all of them may work with your login though.
+The message reveals that you are actually connecting to sslusenet.com server. Let's discover how it pings:
+
+    $ ping secure.eu.thundernews.com
+    PING de.sslusenet.com (81.171.118.147) 56(84) bytes of data.
+
+You see, the ping knows that "secure.eu.thundernews.com" (hostname obtained from the reseller's documentation) is just an alias to "de.sslusenet.com".
+
+Instead of disabling certificate check completely we can configure NZBGet to connect to "de.sslusenet.com" directly instead of using hostname provided in reseller's documentation. The certificate histname check will succeed and we can keep high level of security.
+
+You can try the following hosts: news.sslusenet.com, us.sslusenet.com, de.sslusenet.com, nl.sslusenet.com, iad.sslusenet.com, usenetnow-eu.sslusenet.com, usenetnow-fr.sslusenet.com, wwwspace-eu.sslusenet.com, wwwspace-us.sslusenet.com, fastusenet-us.sslusenet.com, frugalusenet-eu.sslusenet.com, frugalusenet-us.sslusenet.com, blocknews-eu.sslusenet.com, blocknews-fr.sslusenet.com, blocknews-us.sslusenet.com. Not all of them may work with your login though.
 
 ## Self signed certificate
 *TODO*

@@ -12,6 +12,7 @@
  - [[Performance tips]]
  - [[Choosing cipher]]
  - [[Behind other web-server|NZBGet behind other web-server]]
+ - [[TLS certificate verification]]
 - Usage
  - [[Quick Filter]]
  - [[Keyboard shortcuts]]

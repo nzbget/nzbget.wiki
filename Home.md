@@ -14,6 +14,7 @@
  - [[Performance tips]] - get the most from your device
  - [[Choosing cipher]] - how to improve TLS/SSL speed
  - [[NZBGet behind other web-server]] - if you already have a web-server
+ - [[TLS certificate verification]]
 
 ## Usage
  - [[Quick Filter]]

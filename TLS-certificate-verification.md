@@ -1,7 +1,7 @@
 # What is certificate verification
 When connecting to news servers (for downloading) or web servers (for fetching of rss feeds and nzb-files) the authenticity of servers must be validated using server security certificates. If the check fails that means the connection cannot be trusted and must be closed with an error message explaining the security issue.
 
-Before v19 NZBGet did not check server certificates and security was reduced. Starting from v19 NZBGet checks server certificates when option **CertCheck** is activated. Official NZBGet installation packages offered on NZBGet download page (for Windows, Mac OS X, Linux and FreeBSD) all have certificate verification enabled by default. If you update from older NZBGet version the verification will be automatically activated after you go to settings page and save settings (the new option **CertCheck** will be written into your config file).
+Older versions of NZBGet did not check server certificates and security was reduced. Starting from v19 NZBGet checks server certificates when option **CertCheck** is activated. Official NZBGet installation packages offered on NZBGet download page (for Windows, Mac OS X, Linux and FreeBSD) all have certificate verification enabled by default. If you update from older NZBGet version the verification will be automatically activated after you go to settings page and save settings (the new option **CertCheck** will be written into your config file).
 
 # CA root certificate store
 Each certificate is digitally signed by a certificate authority. There is a global list of trusted authorities. In order to perform certificate verification the program needs access to the certificates of trusted authorities -  **CA root certificate store**. In NZBGet it's location is set via option **CertStore**.
@@ -33,6 +33,8 @@ Unfortunately many Usenet providers have improper configuration on their servers
 A quick "fix" on your side is to disable certificate verification ("CertCheck=no"). This restores the old NZBGet behaviour (v18 and older) but you should know that your connection is insecure and you might be connecting to attacker's server without your awareness. Certain failures can be fixed in a better way, read on.
 
 ## Hostname mismatch
+Each certificate is issued for a certain host and the hostname is embedded into the certificate. It's easy for an attacker to obtain a valid certificate for a host he has admin access to (for example some web server) and then send it to the client. To detect this the client (NZBGet) must check if the hostname of the certificate matches the hostname the client wants to connect to.
+
 Many Highwinds resellers don't have their own certificates and the verification often fails with message like:
 
 > TLS certificate verification failed for secure.eu.thundernews.com: certificate hostname mismatch (*.sslusenet.com)
@@ -49,7 +51,31 @@ Instead of disabling certificate check completely we can configure NZBGet to con
 You can try the following hosts: news.sslusenet.com, us.sslusenet.com, de.sslusenet.com, nl.sslusenet.com, iad.sslusenet.com, usenetnow-eu.sslusenet.com, usenetnow-fr.sslusenet.com, wwwspace-eu.sslusenet.com, wwwspace-us.sslusenet.com, fastusenet-us.sslusenet.com, frugalusenet-eu.sslusenet.com, frugalusenet-us.sslusenet.com, blocknews-eu.sslusenet.com, blocknews-fr.sslusenet.com, blocknews-us.sslusenet.com. Not all of them may work with your login though.
 
 ## Self signed certificate
-*TODO*
+As was explained above each certificate is digitally signed by a certificate authority. There is a global list of trusted authorities. Obtaining a certificate signed by a trusted authority costs money and some (small) Usenet providers sign their certificates themselves. When NZBGet detects such a certificate the connection fails with a message similar to:
+
+> TLS certificate verification failed for usenet.argeweb.nl: self signed certificate
+
+To force NZBGet to trust this certificate you can add the server certificate into **CA certificate store**. That's how you can do this:
+- make a copy of the file set in option **CertStore** and save it under a new name, for example *mycacert.pem*;
+- open terminal (command prompt on Windows) and use **OpenSSL** (you may need to install it first) to get the server certificate in a text format:
+
+    ```shell
+    $ openssl s_client -connect usenet.argeweb.nl:563
+    <STRIPPED>
+    Server certificate
+    -----BEGIN CERTIFICATE-----
+    MIID3TCCA0agAwIBAgIJAJQXLqS1YcDqMA0GCSqGSIb3DQEBBQUAMIGmMQswCQYD
+    <STRIPPED>
+    Xypv2+chvcuTTnUa/dyTOzlHOoHn6wMHQTkLo7ENiv4t
+    -----END CERTIFICATE-----
+    ```
+
+- That command prints a lot of the info. The part starting with `-----BEGIN CERTIFICATE-----` and ending with `-----END CERTIFICATE-----` is the server certificate. Copy the text content of the certificate (including the BEGIN and END signature lines) and add it to file *mycacert.pem* (at the end). You can edit *mycacert.pem* in a text editor.
+- save *mycacert.pem* and change option **CertStore** in NZBGet to point to that new file.
+
+Now NZBGet should be able to connect to the server without error complaining about self signed certificate.
+
+**NOTE:** You should make a copy of **cacert.pem** because NZBGet updates will override the file. When you make a copy and modify it and use it in the future you will not get updates to the file. That's not good as the list of trusted certificate may change. Therefore you should contact the server owners and ask them to fix the issue with the certificate. When this happens you can restore option **CertStore** to use the default certificate store.
 
 ## Self signed certificate in certificate chain
 *TODO*

@@ -51,31 +51,40 @@ Instead of disabling certificate check completely we can configure NZBGet to con
 You can try the following hosts: news.sslusenet.com, us.sslusenet.com, de.sslusenet.com, nl.sslusenet.com, iad.sslusenet.com, usenetnow-eu.sslusenet.com, usenetnow-fr.sslusenet.com, wwwspace-eu.sslusenet.com, wwwspace-us.sslusenet.com, fastusenet-us.sslusenet.com, frugalusenet-eu.sslusenet.com, frugalusenet-us.sslusenet.com, blocknews-eu.sslusenet.com, blocknews-fr.sslusenet.com, blocknews-us.sslusenet.com. Not all of them may work with your login though.
 
 ## Self signed certificate
-As was explained above each certificate is digitally signed by a certificate authority. There is a global list of trusted authorities. Obtaining a certificate signed by a trusted authority costs money and some (small) Usenet providers sign their certificates themselves. When NZBGet detects such a certificate the connection fails with a message similar to:
+As was explained above each certificate is digitally signed by a certificate authority. There is a global list of trusted authorities. Obtaining a certificate signed by a trusted authority costs money and some (small) Usenet providers or web sites may sign their certificates themselves. When NZBGet detects such a certificate the connection fails with a message similar to:
 
 > TLS certificate verification failed for usenet.argeweb.nl: self signed certificate
 
-To force NZBGet to trust this certificate you can add the server certificate into **CA certificate store**. That's how you can do this:
+or 
+
+> TLS certificate verification failed for news.eternal-september.org: self signed certificate in certificate chain
+
+In first case the server certificate was signed by itself and in the second case the certificate was signed by another certificate which is not in your root certificate store.
+
+To force NZBGet to trust the server certificate you can add the certificate into **CA certificate store**. That's how you can do this:
 - make a copy of the file set in option **CertStore** and save it under a new name, for example *mycacert.pem*;
 - open terminal (command prompt on Windows) and use **OpenSSL** (you may need to install it first) to get the server certificate in a text format:
 
     ```shell
-    $ openssl s_client -connect usenet.argeweb.nl:563
-    <STRIPPED>
-    Server certificate
+    $ openssl s_client -showcerts -connect usenet.argeweb.nl:563
+    ...
     -----BEGIN CERTIFICATE-----
     MIID3TCCA0agAwIBAgIJAJQXLqS1YcDqMA0GCSqGSIb3DQEBBQUAMIGmMQswCQYD
-    <STRIPPED>
+    ...
     Xypv2+chvcuTTnUa/dyTOzlHOoHn6wMHQTkLo7ENiv4t
     -----END CERTIFICATE-----
+    ...
+    -----BEGIN CERTIFICATE-----
+    MIIHPTCCBSWgAwIBAgIBADANBgkqhkiG9w0BAQQFADB5MRAwDgYDVQQKEwdSb290
+    ...
+    omTxJBzcoTWcFbLUvFUufQb1nA5V9FrWk9p2rSVzTMVD
+    -----END CERTIFICATE-----
+    ...
     ```
 
-- That command prints a lot of the info. The part starting with `-----BEGIN CERTIFICATE-----` and ending with `-----END CERTIFICATE-----` is the server certificate. Copy the text content of the certificate (including the BEGIN and END signature lines) and add it to file *mycacert.pem* (at the end). You can edit *mycacert.pem* in a text editor.
+- That command prints a lot of the info. The parts starting with `-----BEGIN CERTIFICATE-----` and ending with `-----END CERTIFICATE-----` are certificates. If more then one certificates were printed we need only the last one. Copy the text content of the certificate (including the BEGIN and END signature lines) and add it to file *mycacert.pem* at the end of the file. Use a text editor to edit the file.
 - save *mycacert.pem* and change option **CertStore** in NZBGet to point to that new file.
 
 Now NZBGet should be able to connect to the server without error complaining about self signed certificate.
 
 **NOTE:** You should make a copy of **cacert.pem** because NZBGet updates will override the file. When you make a copy and modify it and use it in the future you will not get updates to the file. That's not good as the list of trusted certificate may change. Therefore you should contact the server owners and ask them to fix the issue with the certificate. When this happens you can restore option **CertStore** to use the default certificate store.
-
-## Self signed certificate in certificate chain
-*TODO*

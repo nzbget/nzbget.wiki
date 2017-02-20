@@ -87,4 +87,6 @@ To force NZBGet to trust the server certificate you can add the certificate into
 
 Now NZBGet should be able to connect to the server without error complaining about self signed certificate.
 
-**NOTE:** You should make a copy of **cacert.pem** because NZBGet updates will override the file. When you make a copy and modify it and use it in the future you will not get updates to the file. That's not good as the list of trusted certificate may change. Therefore you should contact the server owners and ask them to fix the issue with the certificate. When this happens you can restore option **CertStore** to use the default certificate store.
+**NOTE:** It's OK to fix self signed certificate issue when you setup a news server in NZBGet or when you just have updated NZBGet from a version which did not have certificate verification (v18 or older). If however you were using the news server in the past and then all of a sudden NZBGet reports an error regarding self signed certificate you should be very careful as you might be under attack. If in doubt - contact the server owner about the certificate issue.
+
+**NOTE:** You should make a copy of **cacert.pem** because NZBGet updates will override the file. When you make a copy and modify it and use it in the future you will not get updates to the file. That's not good as the list of trusted certificate may change. Therefore you should contact the server owner and ask to fix the issue with the certificate. When this happens you can restore option **CertStore** to use the default certificate store.

@@ -1,7 +1,7 @@
 ## About scan scripts ##
 Scan scripts are called when a new file is found in the incoming nzb directory (option **NzbDir**). If a file is being added via web-interface or via RPC-API from a third-party app the file is saved into nzb directory and then processed. NZBGet loads only files with nzb-extension but it calls the scan scripts for every file found in the nzb directory. This allows for example for scan scripts which unpack zip-files containing nzb-files.
 
-To activate a scan script or multiple scripts put them into **ScriptDir**, then choose them in the option **ScanScript**.
+To activate a scan script or multiple scripts put them into **ScriptDir**, then choose them in option **Extensions** (**ScanScript** in older NZBGet versions).
 
 ## Writing scan scripts ##
 Scan scripts are a kind of *Extension scripts*.

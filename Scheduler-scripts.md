@@ -11,7 +11,7 @@ Scheduler scripts are a kind of *Extension scripts*.
 This document describes the unique features of scheduler scripts.
 
 ## Configuration options ##
-Like other extension scripts the scheduler scripts become [NZBGet configuration options](https://github.com/nzbget/nzbget/wiki/Extension-scripts#nzbget-configuration-options) (env. vars with prefix **NZBOP_**) and [Script configuration options](https://github.com/nzbget/nzbget/wiki/Extension-scripts#script-configuration-options) (env. vars with prefix **NZBPO_**) passed. In addition the information about currently processed task is passed as well:
+Like other extension scripts the scheduler scripts get [NZBGet configuration options](https://github.com/nzbget/nzbget/wiki/Extension-scripts#nzbget-configuration-options) (env. vars with prefix **NZBOP_**) and [Script configuration options](https://github.com/nzbget/nzbget/wiki/Extension-scripts#script-configuration-options) (env. vars with prefix **NZBPO_**) passed. In addition the information about currently processed task is passed as well:
 
 ## Task information ##
 *TODO*

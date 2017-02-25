@@ -1,9 +1,9 @@
 ## About post-processing scripts ##
 After the download of nzb-file is completed NZBGet can call post-processing scripts (pp-scripts). The scripts can perform further processing of downloaded files such es delete unwanted files (*.url, etc.), send an e-mail notification, transfer the files to other application and do any other things. Please note that the par-check/repair and unpack are performed by NZBGet internally and are not part of post-processing scripts. You can activate par-check/repair and unpack without using of any post-processing scripts.
 
-When a new nzb-file is added to queue it doesn't have any pp-scripts assigned to it by default. You can define what scripts should be called for the nzb-file using option **PostScript** in section **EXTENSION SCRIPTS**. You can also define a different set of pp-scripts for each category.
+When a new nzb-file is added to queue it doesn't have any pp-scripts assigned to it by default. You can define what scripts should be called for the nzb-file using option **Extensions** (**PostScript** in older NZBGet versions) in section **EXTENSION SCRIPTS**. You can also define a different set of pp-scripts for each category.
 
-Please note that these settings define "defaults" for nzb-file. When you change option **PostScript** this has no effect on already enqueued downloads. However it's possible to alter the assigned pp-scripts for each nzb-file individually. To do so click on the nzb-file in the list of downloads, then click on **Postprocess**.
+Please note that these settings define "defaults" for nzb-file. When you change option **Extensions** (**PostScript**) this has no effect on already enqueued downloads. However it's possible to alter the assigned pp-scripts for each nzb-file individually. To do so click on the nzb-file in the list of downloads, then click on **Postprocess**.
 
 If you use more than one script for one nzb-file it can be important to set the correct order of execution. The order is controlled by the option **ScriptOrder**. That is a global setting affecting all categories and also defining the order scripts are listed in the *download details dialog*.
 
@@ -15,7 +15,7 @@ Post-processing scripts are a kind of *Extension scripts*.
 This document describes the unique features of post-processing scripts.
 
 ## Configuration options ##
-Like other extension scripts the scan scripts become [NZBGet configuration options](https://github.com/nzbget/nzbget/wiki/Extension-scripts#nzbget-configuration-options) (env. vars with prefix **NZBOP_**) and [Script configuration options](https://github.com/nzbget/nzbget/wiki/Extension-scripts#script-configuration-options) (env. vars with prefix **NZBPO_**) passed. In addition the information about the file currently processed is passed as well:
+Like other extension scripts the scan scripts get [NZBGet configuration options](https://github.com/nzbget/nzbget/wiki/Extension-scripts#nzbget-configuration-options) (env. vars with prefix **NZBOP_**) and [Script configuration options](https://github.com/nzbget/nzbget/wiki/Extension-scripts#script-configuration-options) (env. vars with prefix **NZBPO_**) passed. In addition the information about the file currently processed is passed as well:
 
 ## Nzb-file information ##
 The information about nzb-file which is currently processed:

@@ -1,7 +1,7 @@
 ## About queue scripts ##
 Queue scripts are called after the download queue was changed. In the current version the queue scripts are called on defined events, described later. In the future they can be called on other events too.
 
-To activate a queue script or multiple scripts put them into **ScriptDir**, then choose them in the option **QueueScript**.
+To activate a queue script or multiple scripts put them into **ScriptDir**, then choose them in option **Extensions** (**QueueScript** in older NZBGet versions).
 
 ## Writing queue scripts ##
 Queue scripts are a kind of *Extension scripts*.
@@ -11,7 +11,7 @@ Queue scripts are a kind of *Extension scripts*.
 This document describes the unique features of queue scripts.
 
 ## Configuration options ##
-Like other extension scripts the scan scripts become [NZBGet configuration options](https://github.com/nzbget/nzbget/wiki/Extension-scripts#nzbget-configuration-options) (env. vars with prefix **NZBOP_**) and [Script configuration options](https://github.com/nzbget/nzbget/wiki/Extension-scripts#script-configuration-options) (env. vars with prefix **NZBPO_**) passed. In addition the information about the file currently processed is passed as well:
+Like other extension scripts the scan scripts get [NZBGet configuration options](https://github.com/nzbget/nzbget/wiki/Extension-scripts#nzbget-configuration-options) (env. vars with prefix **NZBOP_**) and [Script configuration options](https://github.com/nzbget/nzbget/wiki/Extension-scripts#script-configuration-options) (env. vars with prefix **NZBPO_**) passed. In addition the information about the file currently processed is passed as well:
 
 ## Queue event information ##
 - **NZBNA_DIRECTORY** - Destination directory for downloaded files.
@@ -74,6 +74,6 @@ Only one queue script is executed at a given time. If other events have occurred
 
 There are two kinds of events: synchronous and asynchronous. When a **synchronous** event must be processed NZBGet executes queue script and waits for its termination before processing the nzb-file further. Only one event is of this kind - it's **NZB_DOWNLOADED**.
 
-All other events are **asynchronous**. When a script is executed for an asynchronous event it's possible that at the time a certain part of script is being processed the state of nzb-file was changed of the file was even deleted. Scripts must take this possibility into account.
+All other events are **asynchronous**. When a script is executed for an asynchronous event it's possible that at the time a certain part of script is being processed the state of nzb-file was changed or the file was even deleted. Scripts must take this possibility into account.
 
 Although events **FILE_DOWNLOADED** are supposed to be executed after each downloaded file (part of nzb), no more than one event of this kind for a given nzb is preserved in the processing queue. This means that if during execution of queue scripts multiple files were completed only one event "FILE_DOWNLOADED" will be processed. Therefore scripts should not assume to be called for every downloaded file. Furthermore there is a program option **EventInterval** to reduce the number of script executions (and system load) for event "FILE_DOWNLOADED".

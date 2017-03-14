@@ -1,14 +1,14 @@
-### Syntax
+## Syntax
 ```C#
 struct[] history(bool Hidden) 
 ```
 
 Request for list of items in history-list.
 
-### Parameters
+## Parameters
 - **Hidden** (bool) - Also return hidden history records. Use this only if you need to see the old (hidden) history records (Kind=DUP). Normal (unhidden) records are always returned.
 
-### Return value
+## Return value
 This method returns an array of structures with following fields:
 - **NZBID** (int) - ID of NZB-file.
 - **ID** (int) - **~~`v13.0`~~** Deprecated, use *NZBID* instead.
@@ -94,7 +94,7 @@ This method returns an array of structures with following fields:
 - **ServerStats** (struct[]) - Per-server article completion statistics.
 - **Log** (struct[]) - **~~`v13.0`~~** Deprecated, was never really used.
 
-#### Field Status
+### Field Status
 Field **Status** can be set to one of the following values:
 ##### For history items with *Kind=NZB*
   - **SUCCESS/ALL** - Downloaded and par-checked or unpacked successfully. All post-processing scripts were successful. The download is completely OK.
@@ -135,3 +135,14 @@ At least one of the post-processing scripts has failed.
   - **DELETED/MANUAL** - The download was manually deleted by user.
   - **DELETED/DUPE** - The download was deleted by duplicate check.
   - **FAILURE/BAD** - The download was marked as bad by user using command *Mark as bad* in history dialog.
+
+### Field ScriptStatuses
+Contains an array of structs with following fields:
+  - **Name** (string) - Script name.
+  - **Status** (string) - Result of post-processing script exection. One of the predefined text constants: **NONE**, **FAILURE**, **SUCCESS**.
+
+### Field ServerStats
+Contains an array of structs with following fields:
+  - **ServerID** (int) - Server number as defined in section "news servers" of the configuration file.
+  - **SuccessArticles** (int) - Number of successfully downloaded articles.
+  - **FailedArticles** (int) - Number of failed articles.

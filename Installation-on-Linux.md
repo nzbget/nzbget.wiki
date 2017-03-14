@@ -1,11 +1,11 @@
-## Universal installer for Linux ##
+## Universal installer for Linux
 NZBGet's [[Download Page|http://nzbget.net/download]] provides installer for Linux which includes precompiled binaries for many CPU types. These binaries require only Linux kernel 2.6 or later and do not have any other library dependencies. In practice that means the installer works on most Linux devices including desktop PCs, NAS, media players, WLAN routers, etc.
 
 Please report on forum if the installer doesn't work for you.
 
 **NOTE**: If you prefer to compile yourself see [[Installation on POSIX]].
 
-## Automatic installation ##
+## Automatic installation
 - Download the installer package from [[Download Page|http://nzbget.net/download]].
 If your device has a decent version of **wget** you can also download the installer directly on your device with the following command (that's one long command):
  ```
@@ -20,7 +20,7 @@ wget -O - http://nzbget.net/info/nzbget-version-linux.json | \
 
  <pre>sh nzbget-latest-bin-linux.run</pre>
 
-## Customized installation ##
+## Customized installation
 - By default NZBGet is installed into directory **nzbget** in the current directory. You can specify another directory using parameter **--destdir**:
 
  <pre>sh nzbget-latest-bin-linux.run --destdir /path/to/install/nzbget</pre>
@@ -32,7 +32,7 @@ wget -O - http://nzbget.net/info/nzbget-version-linux.json | \
  Use parameter **-h** to get the list of supported CPU architectures.
 - If you want to extract all files included within installer use parameter **--unpack**. All files including binaries for all CPU architectures will be unpacked and no post-install configuration will be performed.
 
-## Test ##
+## Test
 Test the installation by starting NZBGet in console server mode. In this mode it prints status to current terminal window and you can see any errors if they happen on start:
 
     <nzbget-directory>/nzbget -s
@@ -47,10 +47,10 @@ or set the TERM variable:
 
 Now start a web-browser and open URL **<nowiki>http://ip-address-of-linux-machine:6789</nowiki>**. You should see NZBGet web-interface. Default login credentials are username: **nzbget**, password: **tegbzn6789**. Go to settings and check options in the *PATHS*-section.
 
-## Restoring configuration ##
+## Restoring configuration
 If you want to reuse a configuration file from another NZBGet installation see [[Backup and restore settings]].
 
-## Starting on boot##
+## Starting on boot
 NZBGet can run in background as daemon (service). When starting NZBGet use command **-D** instead of **-s**:
 
     <nzbget-directory>/nzbget -D
@@ -61,6 +61,8 @@ Add this line to the init scripts of your system. Also add a shutdown line to th
     <nzbget-directory>/nzbget -Q
 
 See forum topic [Start NZBGet on system boot](http://forum.nzbget.net/viewtopic.php?f=8&t=2709) for boot script examples.
+
+Some systems (for example Synology NAS) provide an easy way to configure scheduler tasks executed on system boot (on Synology: Control Panel ->Task Scheduler). In that case you can add command `<nzbget-directory>/nzbget -D` there and do not need to work with boot scripts.
 
 ## Updates ##
 When installed via universal installer NZBGet supports automatic updates via web-interface: *Settings -> SYSTEM -> Check for updates*.

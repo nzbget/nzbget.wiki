@@ -87,7 +87,7 @@ This method returns an array of structures with following fields:
   - **NONE** - not marked;
   - **GOOD** - the download was marked as good by user using command *Mark as good* in history dialog;
   - **BAD** - the download was marked as bad by user using command *Mark as bad* in history dialog;
-- **ExtraParBlocks** - **`v16.0`** amount of extra par-blocks received from other duplicates or donated to other duplicates, when duplicate par-scan mode was used (option **ParScan**=*dupe*):
+- **ExtraParBlocks** (int) - **`v16.0`** amount of extra par-blocks received from other duplicates or donated to other duplicates, when duplicate par-scan mode was used (option **ParScan**=*dupe*):
    - **> 0** - has received extra blocks;
    - **< 0** - has donated extra blocks;
 - **Parameters** (struct[]) - Post-processing parameters for group. For description of struct see method [[listgroups|API-Method "listgroups"]].

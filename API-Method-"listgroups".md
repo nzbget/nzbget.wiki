@@ -5,10 +5,10 @@ struct[] listgroups(int NumberOfLogEntries)
 Request for list of downloads (nzb-files).
 This method returns summary information for each group (nzb-file).
 
-###Parameters
+### Parameters
 * **NumberOfLogEntries** (int) - **~~`v15.0`~~** Number of post-processing log-entries (field **Log**), which should be returned for the top (currently processing) item in post-processing state. Deprecated, must be 0.
 
-###Return value
+### Return value
 This method returns array of structures with following fields:
 - **NZBID** (int) - ID of NZB-file.
 - **FirstID** (int) - **~~`v13.0`~~** Deprecated, use *NZBID* instead.

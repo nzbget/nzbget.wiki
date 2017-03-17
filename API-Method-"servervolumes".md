@@ -6,4 +6,26 @@ struct[] servervolumes()
 Returns download volume statistics per news-server.
 
 ### Return value
-*TODO*
+This method returns an array of structures with following fields:
+- **ServerID** (int) - ID of news server
+- **DataTime** (int) - 
+- **FirstDay** (int) - 
+- **TotalSizeLo** (int) - 
+- **TotalSizeHi** (int) - 
+- **TotalSizeMB** (int) - 
+- **CustomSizeLo** (int) - 
+- **CustomSizeHi** (int) - 
+- **CustomSizeMB** (int) - 
+- **CustomTime** (int) - 
+- **SecSlot** (int) - 
+- **MinSlot** (int) - 
+- **HourSlot** (int) - 
+- **DaySlot** (int) - 
+- **BytesPerSeconds** (struct[]) - 
+
+### Field BytesPerSeconds
+Contains an array of structs with following fields:
+- **SizeLo** (int) - 
+- **SizeHi** (int) - 
+- **SizeMB** (int) - 
+

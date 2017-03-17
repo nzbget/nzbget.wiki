@@ -9,7 +9,7 @@ Returns NZBGet configuration file template and also extracts configuration secti
 
 ### Return value
 This method returns array of structures with following fields:
-- **Name** (string) . Post-processing script name. For example "videosort/VideoSort.py". This field is empty in the first record, which holds the config template of the program itself.
+- **Name** (string) - Post-processing script name. For example "videosort/VideoSort.py". This field is empty in the first record, which holds the config template of the program itself.
 - **DisplayName** (string) - Nice script name ready for displaying. For example "VideoSort".
 - **PostScript** (bool) - "True" for post-processing scripts.
 - **ScanScript** (bool) - "True" for scan scripts.

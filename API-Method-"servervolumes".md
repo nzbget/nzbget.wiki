@@ -21,7 +21,10 @@ This method returns an array of structures with following fields:
 - **MinSlot** (int) - 
 - **HourSlot** (int) - 
 - **DaySlot** (int) - 
-- **BytesPerSeconds** (struct[]) - 
+- **BytesPerSeconds** (struct[]) - See below
+- **BytesPerMinutes** (struct[]) - See field "BytesPerSeconds" below
+- **BytesPerHours** (struct[]) - See field "BytesPerSeconds" below
+- **BytesPerDays** (struct[]) - See field "BytesPerSeconds" below
 
 ### Field BytesPerSeconds
 Contains an array of structs with following fields:

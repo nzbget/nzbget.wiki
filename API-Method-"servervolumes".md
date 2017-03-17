@@ -26,6 +26,8 @@ This method returns an array of structures with following fields:
 - **DaySlot** (int) - The current *day slot* of field **BytesPerDays** the program writes into.
 - **FirstDay** (int) - Indicates which calendar day the very first slot of **BytesPerDays** corresponds to. Details see below.
 
+**NOTE:** The first record (serverid=0) are totals for all servers.
+
 ## Field BytesPerSeconds, BytesPerMinutes, BytesPerHours, BytesPerDays
 Contains an array of structs with following fields:
 - **SizeLo** (int) - Amount of downloaded data, low 32-bits of 64-bit value.

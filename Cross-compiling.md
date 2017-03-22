@@ -2,7 +2,9 @@
 Before you try to cross-compile consider using the universal Linux installer which works on many platforms. See [[Installation on Linux]].
 
 ## Prerequisites ##
-You must have a working cross compiling environment. Before your start cross compiling NZBGet compile libxml2 first. NZBGet requires this library and the compiling of libxml2 is a good test to make sure your cross compiling environment is setup properly. If you can't build libxml2 please refer to HOW-TOs and other infos for the toolchain you use.
+You must have a working cross compiling environment. NZBGet also requires a C++ compiler supporting C++14 ISO standard, see [[Prerequisites for C++ compiler]] for details.
+
+Before your start cross compiling NZBGet compile libxml2 first. NZBGet requires this library and the compiling of libxml2 is a good test to make sure your cross compiling environment is setup properly. If you can't build libxml2 please refer to HOW-TOs and other infos for the toolchain you use.
 
 Now, when the toolchain is working and you can compile other libraries or programs, let's start with NZBGet.
 
@@ -16,12 +18,7 @@ export C200_TOOLCHAIN_ROOT=/home/slug/c200
 export PATH=$C200_TOOLCHAIN_ROOT/toolchain/bin:$PATH
 ```
 
-There is an important environment variable used by NZBGet configure script - **LIBPREF**. On a natively compiled machine it is set by the configure script to "/usr" automatically. When cross compiling you should set it to a proper path manually. The configure script looks in this path for dependent libraries. The path must have subdirectories "lib" and "include":
-```shell
-export LIBPREF=$C200_TOOLCHAIN_ROOT/builds/staging_dir
-```
-
-The configure script also relies on program **pkgconfig** to find dependent libraries. It uses several environment variables. The most important is **PKG_CONFIG_LIBDIR**. This variable might be already set by your cross compiling environment. If not - set it manually:
+The configure script relies on program **pkgconfig** to find dependent libraries. It uses several environment variables. The most important is **PKG_CONFIG_LIBDIR**. This variable might be already set by your cross compiling environment. If not - set it manually:
 ```shell
 export PKG_CONFIG_LIBDIR=$C200_TOOLCHAIN_ROOT/builds/staging_dir/lib/pkgconfig
 ```

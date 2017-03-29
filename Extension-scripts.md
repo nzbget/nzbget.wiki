@@ -1,15 +1,15 @@
-## About extension scripts ##
+# About extension scripts
 The core functionality of NZBGet can be extended using extension scripts. NZBGet provides documented entry points for scripts. On certain events the scripts are executed, they receive information about event, do certain work and can communicate with NZBGet to give it instructions for further processing.
 
-## Using extension scripts ##
+# Using extension scripts
 Option **ScriptDir** defines the location of extension scripts. To make a script available in NZBGet put the script into this directory. Then go to settings tab in web-interface (if you were already on settings tab switch to downloads tab and then back to settings tab to reread the list of available scripts from the disk).
 
 Menu at the left of page should list all extension scripts found in **ScriptDir**. Select a script to review or change its options (if it has any).
 
-## Writing extension scripts ##
+# Writing extension scripts
 This article describes how to write extension scripts in general. For specific information about certain kinds of scripts please also read the dedicated articles.
 
-## Configuration definition ##
+# Configuration definition
 Each script must have a configuration definition. The definition starts with one of the possible signatures depending on the purpose of the script:
 ```shell
 ### NZBGET POST-PROCESSING SCRIPT
@@ -52,12 +52,12 @@ The first part of configuration is a short description:
 This line is a short description of what our pp-script does. The *short description* stays near the script name in the **edit download dialog**. This should be a short one sentence description.
 The long description is separated with an empty line.
 
-### What is considered a script ###
+## What is considered a script
 NZBGet scans all files in script-directory (option **ScriptDir**) and all files in first-level sub-directories looking for script definition signature `### NZBGET <PURPOSES> SCRIPT`. If a signature is found, the file is considered to be a script.
 
 **NOTE:** for performance reasons NZBGet scans only first 10KB of the script. Put the script definition at the beginning of the script. The script definition can be longer than 10KB but it must start within first 10KB of the script.
 
-### Configuration options ###
+## Configuration options
 Let's say we are writing a script to send E-Mail notification. The user needs to configure the script with options such as SMTP-Server host, port, login and password. To avoid hard-coding of these data in the script NZBGet allows the script to define the required options in the configuration section. The options are then made available on the settings page for user to configure.
 
 Every option belongs to a configuration section. In the next example we define a new section with two options:
@@ -105,20 +105,20 @@ Since NZBGet automatically adds script name when saving the options, the options
 
 Notice the options *EMailServer* and *EMailPort* renamed to *Server* and *Port*.
 
-## Script context ##
+# Script context
 NZBGet passes different information to the script. All data is passed as environment variables (env-vars).
 
-### NZBGet configuration options ###
+## NZBGet configuration options
 All NZBGet configuration options are passed using env-vars with prefix **NZBOP_**. The variable names are written in UPPER CASE. For Example option **ParRepair** is passed as environment variable **NZBOP_PARREPAIR**. The dots in option names are replaced with underscores, for example **NZBOP_SERVER1_HOST**. For options with predefined possible values (yes/no, etc.) the values are passed always in lower case.
 
-#### Example: test if option "Unpack" is active ####
+#### Example: test if option "Unpack" is active
 ```shell
 if [ "$NZBOP_UNPACK" != "yes" ]; then
 	echo "[ERROR] Please enable option \"Unpack\" in nzbget configuration file"
 fi
 ```
 
-### Script configuration options ###
+## Script configuration options
 Script configuration options (script-options) are passed using env-vars with prefix **NZBPO_**. There are two env-vars for each option:
 - one env-var with the name exactly as defined by pp-option;
 - another env-var with the name written in UPPER CASE and with special characters replaced with underscores.
@@ -135,7 +135,7 @@ for optname in required_options:
 		sys.exit(POSTPROCESS_ERROR)
 ```
 
-## Extension script kinds ##
+# Extension script kinds
 Further reading:
 - [[Post-processing scripts]]
 - [[Scan scripts]]
@@ -143,8 +143,8 @@ Further reading:
 - [[Scheduler scripts]]
 - [[Feed scripts]]
 
-## Tips ##
-### Testing NZBGet version ###
+# Tips
+## Testing NZBGet version
 NZBGet version is passed in env-var **NZBOP_VERSION**. Example values:
 - for stable version: nzbget-11.0;
 - for testing version: nzbget-11.0-testing-r620
@@ -157,7 +157,7 @@ if NZBGetVersion[0:5] < '11.1':
 	sys.exit(POSTPROCESS_ERROR)
 ```
 
-### Communication with NZBGet via command line ###
+## Communication with NZBGet via command line
 NZBGet can be controlled via command line using remote commands. For documentation on available commands see [[Command line reference]].
 
 When calling NZBGet you need to know two things:
@@ -171,7 +171,7 @@ Example: soft-pause download queue:
  "$NZBOP_APPBIN" -c "$NZBOP_CONFIGFILE" -P
 ```
 
-### Communication with NZBGet via RPC-API ###
+## Communication with NZBGet via RPC-API
 With RPC-API more things can be done than using command line. For documentation on available RPC-methods see [[API]].
 
 Example: obtaining post-processing log of current nzb-file (this is a short version of script *Logger.py* supplied with NZBGet):
@@ -223,7 +223,7 @@ if len(log) > 0:
 sys.exit(POSTPROCESS_SUCCESS)
 ```
 
-### Script consisting of multiple files ###
+## Script consisting of multiple files
 If your script consists or multiple files, put the script and all related files into a subdirectory within ppscripts-directory. NZBGet scans the first-level subdirectory of ppscripts-directory and will find your main script file (the file containing script definition signature). All other files will be ignored.
 You can also created subdirectories in your script-directory. These subdirectories will not be scanned.
 
@@ -247,10 +247,10 @@ ppscripts\MyCoolScript\lib\Util.py       <module required for your script>
 ppscripts\MyCoolScript\lib\DB.py         <module required for your script>
 ```
 
-### Binary script ###
+## Binary script
 If your script is a compiled binary executable it obviously can't have a proper script definition and will not be detected by NZBGet as a script. To solve the problem put the executable into a subdirectory and create a starter script (bash, python, etc.) with a proper script definition. The starter script should then call the binary executable.
 
-### Windows batch file ###
+## Windows batch file
 Batch files do not treat #-character as comment. But NZBGet requires post-processing script signature. We overcome this using command **goto** at the start of script to skip the script definition lines:
 ```bat
 @echo off

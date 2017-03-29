@@ -1,4 +1,4 @@
-# About post-processing scripts
+## About post-processing scripts
 After the download of nzb-file is completed NZBGet can call post-processing scripts (pp-scripts). The scripts can perform further processing of downloaded files such es delete unwanted files (*.url, etc.), send an e-mail notification, transfer the files to other application and do any other things. Please note that the par-check/repair and unpack are performed by NZBGet internally and are not part of post-processing scripts. You can activate par-check/repair and unpack without using of any post-processing scripts.
 
 When a new nzb-file is added to queue it doesn't have any pp-scripts assigned to it by default. You can define what scripts should be called for the nzb-file using option **Extensions** (**PostScript** in older NZBGet versions) in section **EXTENSION SCRIPTS**. You can also define a different set of pp-scripts for each category.
@@ -7,17 +7,17 @@ Please note that these settings define "defaults" for nzb-file. When you change 
 
 If you use more than one script for one nzb-file it can be important to set the correct order of execution. The order is controlled by the option **ScriptOrder**. That is a global setting affecting all categories and also defining the order scripts are listed in the *download details dialog*.
 
-# Writing post-processing scripts
+## Writing post-processing scripts
 Post-processing scripts are a kind of *Extension scripts*.
 
 **Please read [[Extension scripts]] for general information about extension scripts first!**
 
 This document describes the unique features of post-processing scripts.
 
-# Configuration options
+## Configuration options
 Like other extension scripts the scan scripts get [NZBGet configuration options](https://github.com/nzbget/nzbget/wiki/Extension-scripts#nzbget-configuration-options) (env. vars with prefix **NZBOP_**) and [Script configuration options](https://github.com/nzbget/nzbget/wiki/Extension-scripts#script-configuration-options) (env. vars with prefix **NZBPO_**) passed. In addition the information about the file currently processed is passed as well:
 
-# Nzb-file information
+## Nzb-file information
 The information about nzb-file which is currently processed:
 - **NZBPP_DIRECTORY** - Path to destination dir for downloaded files.
 - **NZBPP_FINALDIR** - Final directory, if set by one of previous scripts (see below).
@@ -59,7 +59,7 @@ The information about nzb-file which is currently processed:
    - **4** = wrong password (only for rar5 archives).
    - Deprecated, use *NZBPP_STATUS* and *NZBPP_TOTALSTATUS* instead.
 
-### Example: test if download failed
+#### Example: test if download failed
 ```shell
 if [ "$NZBPP_TOTALSTATUS" != "SUCCESS" ]; then
 	echo "[ERROR] This nzb-file was not processed correctly, terminating the script"
@@ -67,7 +67,7 @@ if [ "$NZBPP_TOTALSTATUS" != "SUCCESS" ]; then
 fi
 ```
 
-# Post-processing parameters
+## Post-processing parameters
 Sometimes a script might need an option specific to nzb-file. Best example - unpack password. NZBGet allows pp-script to define nzb-file specific options, so called post-processing parameters (pp-parameters). PP-Parameters must be declared in the configuration definition of the script. NZBGet reads the definition and adds necessary ui-elements to **download details dialog** on page **Postprocess**.
 
 Post-processing parameters are declared using configuration section "POST-PROCESSING PARAMETERS". For example a video recode script could have a parameter "Resolution":
@@ -106,7 +106,7 @@ if 'NZBPR_RESOLUTION' in os.environ:
 	Resolution=os.environ['NZBPR_RESOLUTION']
 ```
 
-# Exit codes
+## Exit codes
 For post-processing scripts NZBGet checks the exit code of the script and sets the status in history item accordingly. Scripts can use following exit codes:
 - **93** - Post-process successful (status = SUCCESS).
 - **94** - Post-process failed (status = FAILURE).
@@ -115,7 +115,7 @@ For post-processing scripts NZBGet checks the exit code of the script and sets t
 
 Scripts **MUST** return one of the listed status codes. If any other code (including 0) is returned the history item is marked with status **FAILURE**.
 
-### Example: exit code ###
+#### Example: exit code ###
 ```shell
 POSTPROCESS_SUCCESS=93
 POSTPROCESS_ERROR=94
@@ -123,7 +123,7 @@ echo "Hello from test script";
 exit $POSTPROCESS_SUCCESS
 ```
 
-# Control commands
+## Control commands
 Post-processing scripts which move downloaded files can inform NZBGet about that by printing special messages into standard output (which is processed by NZBGet). This allows the scripts called thereafter to process the files in the new location. Use command *DIRECTORY*:
 ```shell
 echo "[NZB] DIRECTORY=/path/to/new/location";
@@ -136,7 +136,7 @@ echo "[NZB] FINALDIR=/path/to/new/location";
 
 Command *FINALDIR* sets a separate property *FinalDir* of the download. If it is set, that path is shown in the history dialog in web-interface. That path is also passed to post-processing scripts in a separate parameter (env. var. *NZBPP_FINALDIR*), which most scripts ignore. Command *DIRECTORY* changes the destination path of the download and affects the code accessing that info, for example the command *Post-process again* will work on new path.
 
-# Testing
+## Testing
 To test a pp-script save it to a text file, make it executable and put into **ScriptDir**. Then refresh the page in web-browser (a reload of NZBGet is not needed), click on any download in the download list, then click on button **Postprocess**. Here select your script. When the download is finished the script is executed.
 
 **TIP**: to test a script after you made changes to it, use command **Post-process again** from the history page in web-interface.

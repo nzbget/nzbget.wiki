@@ -16,7 +16,7 @@
 # Filter
 RSS feeds in NZBGet have option *Filter* describing filter rules. If the filter is empty every rss item is downloaded. Otherwise the filter is applied.
 
-## Simple filters ##
+## Simple filters
 In its simplest version filter is a list of words which must be present in the feed item title, for example:
 ``` 
 game
@@ -80,7 +80,7 @@ Filter|Description
 `game of thrones category:*hd* age:>2h`|As above and age at least 2 hours.
 `game of thrones category:*hd* age:>2h size:>1GB size:<5GB`|As above and post size between 1GB and 5GB.
 
-## Terms ##
+## Terms
 Formal definition of search terms:
 ```
 [+|-][field:][command]param
@@ -94,7 +94,7 @@ field|Field to which apply the rule. If not specified the default field "title" 
 command|A special character (or two) defining how to interpret the parameter (followed after the command). The commands are described in details later.
 param|Parameter for command.
 
-### Commands ###
+### Commands
 Command|Description
 ----|-----------
 `@`|Search for word "param" This is default command, the "@" can be omitted.
@@ -108,14 +108,14 @@ Command|Description
 - Commands `@` and `$` are for use with text fields (title, filename, category, link, genre, dupekey).
 - Commands `=`, `<`, `<=`, `>` and `>=` are for use with numeric fields (size, age, rating, imdbid, rageid, tvdbid, tvmazeid, season, episode, priority, dupescore).
 
-#### More about text search (command @) ####
+#### More about text search (command @)
 - Text search supports wildcard characters `*` (matches any number of any characters), `?` (matches any one character) and `#` (matches one digit);
 - Text search is by default performed against words (word-search mode): the field content is separated into words and then each word is checked against pattern.
 - If the search pattern starts and ends with `*` (star) the search is performed against the whole field content (substring-search mode).
 - If the search pattern contains word separator characters (except `*` and `?`) the search is performed on the whole field (the word-search would be obviously never successful in this case). 
 - Following characters assumed to be word separators: !\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~.
 
-### Param ###
+### Param
 - For field **size** the parameter can have suffixes "K", "KB" (kilobytes), "M", "MB" (megabytes), "G", "GB" (gigabytes). If not specified the bytes are assumed.
 - For field **age** the parameter can have suffixes "m" (minutes), "h" (hours), "d" (days). If not specified the days are assumed.
 - Field "rating" can be used with integer or floating point parameter. Integer parameter is interpreted as value of rating between 0 and 100. A floating point value is used as rating between 0.0 and 10.0.
@@ -148,7 +148,7 @@ In this example titles having word "dexter" and either 720p or 1080p (or both) a
 (dexter | ( breaking bad )) (720p | 1080p)
 ```
 
-## Example search strings ##
+## Example search strings
 - **Title:** Game.of.Thrones.S02E06.REAL.1080p.HDTV.X264-QCF.WEB-DL
 - **Size:** 1.6GB
 - **Age:** 15h
@@ -187,7 +187,7 @@ Filter|Result|Remark
 `age:<10`|MATCH|less than 10 days
 `$game.*\.s02e[0-9]*\..*`|MATCH|regular expression
 
-## Multiline filters ##
+## Multiline filters
 If you have an RSS feed delivering much more items than you need you may require complex filters. RSS filter in NZBGet can have multiple lines. Each line is a rule and is processed separately. There are five kinds of rules:
 - Accept;
 - Reject;
@@ -209,18 +209,17 @@ Accept: dexter S08E##
 Each feed item (nzb-file) is checked against these rules starting from the first rule in the list.
 - The first rule `Reject: age:>10` says that items older than 10 days must be rejected. Reject rules are final: if the item matches search string (`age:>10`) the item is rejected (not added to queue) and no other rules are checked for that item. If the rule doesn't match the item is considered good and other rules are checked then.
 - The second rule `Require: 720p` checks if item title has word "720p". If the rule matches the item is considered good and other rules are checked then. If the rule doesn't match the item is rejected (this is final) and no other rules checked for the item. Require-rules can be usually rewritten as Reject-rules by negating the search term:
-  ```
-Reject: -720p
-  ```
-If the search string consist of more than one term the negating can be difficult. Besides the require-rules often look more natural and are easier to read.
+`Reject: -720p`. If the search string consist of more than one term the negating can be difficult. Besides the require-rules often look more natural and are easier to read.
 - The third rule `*# this is comment*` is just skipped. You can use comments to describe complex parts of filters or to temporary comment out a rule for debugging.
 - The fourth rule `Accept: game of thrones S03E##` causes items having words "game of thrones" and a word matching to pattern "S03E##" to be accepted. Accepted items are added to queue. No other rules are checked for such items. If search string doesn't match the rule is skipped and further rules are checked for the item.
 - The fifth rule `Accept: dexter S08E##` is similar to fourth but checks for other title.
 
 If an item has passed to the end of the RSS filter and it was not accepted nor rejected by any rule the item is ignored - it's not added to queue. It has almost the same effect as if the last rule of the filter would a reject-rule:
-  ```
+
+```
 Reject: *
-  ```
+```
+
 The only difference between ignored and rejected items is the status of the item shown in the build-filter-dialog in web-interface: it's either REJECTED or IGNORED. Distinguishing them helps to understand how rules were applied to feed items.
 
 There are many ways to achieve the same effect. The four rules from our example (not counting comment-rule) can be rewritten using two rules:
@@ -245,7 +244,7 @@ Accept-rules can also set options for accepted items:
 Accept(category:HD): game of thrones S03E## age:<10 720p
 ```
 
-## Rules ##
+## Rules
 Formal definition of rules:
 ```
 [A:|A(options):|R:|Q:|O(options):|#] <search string>
@@ -259,7 +258,7 @@ Require (Q)|declares Require-rule. If the feed item DOES NOT match to the rule t
 Options (O)|declares Options-rule. If the feed item matches to the rule the options declared in the rule are set for the item. The item is neither accepted nor rejected via this rule but can be accepted later by one of Accept-rules. In this case the item will have its options already set (unless the Accept-rule overrides them).
 #|lines starting with # are considered comments and are ignored. You can use comments to explain complex rules or to temporary disable rules for debugging.
 
-### Options ###
+### Options
 *Options* allow to set properties on nzb-file. It's a comma-separated list of property names with their values.
 
 Definition of an option:
@@ -344,7 +343,7 @@ Well, RSS feeds are always watched for new versions of the title and these versi
 
 **NOTE:** for automatic duplicate handling option **HealthCheck** must be set to **Delete** or **None**. If it is set to **Pause** you will need to manually unpause another duplicate (if any exist in queue).
 
-### Newznab feeds ###
+### Newznab feeds
 The easiest way to enjoy smart duplicates is to use newznab based RSS feeds. Newznab is a software used by many nzb sites as backend. RSS feeds provided by newznab have special fields uniquely identifying movies and tv series. By default these fields usually are not present in RSS feed; to activate them add parameter **extended=1** to feed URL, for example:
 ```
 https://mynzbsite.com/api?apikey=123&t=search&q=dexter&extended=1
@@ -356,7 +355,7 @@ Extended attributes provided by newznab are:
 
 NZBGet uses these information to find duplicates.
 
-## Duplicate keys ##
+## Duplicate keys
 To identify duplicates NZBGet needs a unique key (a string) for each title. In a case of newznab feeds the duplicate key (short: dupekey) is built by NZBGet automatically:
 - for movies: *imdb=123456*, where *123456* is imdb-id of the title;
 - for series: *rageid=12345-Sxx-Eyy*, where *12345* is rageid of the series, *xx* is season number and *yy* is episode number. If **rageid** isn't available fields **tvdbid** and **tvmazeid** can be used instead (requires NZBGet v17).
@@ -376,7 +375,7 @@ Accept: breaking bad
 ```
 In this simple example the nzb-files added to queue will not have any duplicate keys. NZBGet will compare the whole nzb-name to detect duplicates and this will not give good results since titles are usually not exactly same.
 
-### Variables for match-groups ###
+### Variables for match-groups
 Now we extend RSS filter and build duplicate keys as: series name + season number + episode number:
 ```
 Accept(dupekey:dexter-${1}-${2}): dexter S##E##
@@ -410,7 +409,7 @@ Accept(dupekey:dexter-${3}-${4}): *dexter*S##E##*
 
 **TIP:** when writing RSS filters in NZBGet web-interface move the mouse over status "ACCEPTED" to see the tooltip with assigned duplicate key (and other assigned options like category, priority, etc.).
 
-### Variables "season" and "episode" ###
+### Variables "season" and "episode"
 There is another (better) way to add season and episode numbers into duplicate key:
 ```
 Accept(dupekey:dexter-${season}-${episode}): dexter
@@ -422,7 +421,7 @@ Variables `${season}` and `${episode}` can be used in other options too, not onl
 Accept(category:dexter-${season}): dexter
 ```
 
-### Option "series" ###
+### Option "series"
 Specially for seasoned TV shows there is a shorter syntax for `${season}-${episode}` in the dupekey:
 ```
 Accept(series:dexter): dexter
@@ -444,7 +443,7 @@ Why two other syntaxes then? The syntax with match-groups has wider usage than j
 
 **TIP:** in a case you forgot - you need to manually assign duplicate keys only for non-newznab feeds. Newznab feeds (with option extended=1) become duplicate keys automatically (for movies and seasoned TV shows). You still can manually assign dupekeys for newznab feeds too, if you want.
 
-### Options "rageid", "tvdbid", "tvmazeid" ###
+### Options "rageid", "tvdbid", "tvmazeid"
 As was previously shown for newznab feeds (with extended attributes) the duplicate keys are generated automatically for TV shows. Such dupekeys look like:
 ```
 rageid=13434-S02-E10
@@ -465,7 +464,7 @@ A(tvdbid: 79349): dexter
 
 **TIP:** [How to find the T.V. show ID at TVRage.com](http://www.youtube.com/watch?v=CTsTJI8kTVM).
 
-## Duplicate scores ##
+## Duplicate scores
 With properly assigned duplicate keys each nzb-file has a duplicate key and nzb-files for the same titles have the same duplicate key. If our feed has multiple files for the same title:
 ```
 Dexter.S08E10.1080p.WEB-DL.DD5.1.H.264-BS.NLsub		TV > Foreign	9 d	2.19 GB
@@ -502,7 +501,7 @@ Accept: breaking bad
 Accept: homeland
 ```
 
-### How duplicate scores work ###
+### How duplicate scores work
 - In addition to duplicate key each nzb-file in download queue has field "duplicate score";
 - If RSS feed has multiple items with the same duplicate key they all are added to queue;
 - The program chooses the item with the highest score and downloads it;
@@ -510,10 +509,10 @@ Accept: homeland
 - If download has failed and NZBGet needs to download a backup, it will look for a duplicate having highest score from the remaining nzb-files;
 - When RSS feed is checked for the next time, duplicates with lower scores (when already successfully downloaded) are not downloaded; If a duplicate with higher score is found, it is downloaded.
 
-### Stop watching ###
+### Stop watching
 If you have watched (in the sense "watching TV") the 720p-version before 1080p-version was downloaded and you don't care about 1080p-version anymore you can tell NZBGet to stop watching (in the sense "looking for") the title. Open the history item in web-interface and from actions menu choose "Mark as good". For more about this see [[#History and duplicate check]].
 
-### Duplicate status ###
+### Duplicate status
 Although duplicates scores cover most use cases there is also another possibility to check for existence of the title in the history or queue, using field **dupestatus**. That is a computable field, when used in the filter rule the program searches in the history and download queue for the item with the same duplicate key or title. The field contains comma-separated list of following possible statuses (if duplicates were found): **QUEUED**, **DOWNLOADING**, **SUCCESS**, **WARNING**, **FAILURE** or an empty string if there were no matching items found:
 - **DOWNLOADING** is similar to **QUEUED** but means that the download is partially downloaded (not necessary actively downloading at the moment);
 - **SUCCESS**, **WARNING**, **FAILURE** as explained in RPC Method "history" but the status of pp-scripts is ignored. If any of pp-scripts has failed but the download was successfully completed the status is "SUCCESS", not "WARNING" as in the method "history".
@@ -524,7 +523,7 @@ O(dupescore+:-10000): dupestatus:success | dupestatus:downloading
 ```
 Search the forum for "dupestatus" for more examples and discussion.
 
-## Duplicate modes ##
+## Duplicate modes
 Sometimes you may want to download all available releases for a certain title to later manually choose the best one. Nzb-files in queue have a special property to achieve this - duplicate mode, which can have one of three possible values:
 - **Score** - this is default duplicate mode. Only nzb-files with higher scores (when already downloaded) are downloaded;
 - **All** - all nzb-files regardless of their scores are downloaded;
@@ -548,8 +547,8 @@ Accept: dexter
 Accept: breaking bad
 ```
 
-## Example duplicate filters ##
-### Seasoned TV shows ###
+## Example duplicate filters
+### Seasoned TV shows
 ```
 Require: ( 720p | 1080p )
 Options(dupescore:1000): 720p
@@ -575,7 +574,7 @@ A(series:dexter): dexter season:=8 episode:>0
 A(series:breaking-bad, pr:100): *breaking?bad* season:=5 episode:>0
 ```
 
-### Daily TV shows ###
+### Daily TV shows
 ```
 Q: ( 720p | 1080p )
 A(dupekey:tv=Jay.Leno-${1}): Jay Leno $([0-9]+\.[0-9]+\.[0-9]+)
@@ -586,7 +585,7 @@ Explanation:
 - Generate duplicate key consisting of TV show name and air date. It produces keys like "tv=Jay.Leno-2013.09.20".
 The dupekey generation part will produce different keys for different date formats even if they represent the same date ("2013.09.20" vs "2013-09-20"). The regular expression could be improved to handle this but this is usually not necessary because most posters use common format "yyyy.mm.dd".
 
-## History and duplicate check ##
+## History and duplicate check
 When a new nzb-file is added the program need to check if this same nzb-file or the same title is already queued or if it was downloaded before. Since the same titles may appear in RSS feeds any time later, the information about downloaded files must be stored for a long time.
 
 In order to reduce memory usage and data transfer to web-interface there is a program option **KeepHistory** saying how long items must be kept in history (30 days by default). This short period of time is however not sufficient for a proper duplicate check. Because of this after expiration of KeepHistory-interval the items are not removed from history completely. Instead almost all information associated with history items is discarded and only few fields required for duplicate check are kept (title, duplicate key/score, status and few others).
@@ -602,7 +601,7 @@ zip -r queue-$(date +%Y%m%d_%H%M%S).zip /path/to/queuedir
 nzbget -D
 ```
 
-### Mark as good/bad ###
+### Mark as good/bad
 In history dialog in actions menu there are two commands **Mark as good** and **Mark as bad** directly linked to duplicate handling.
 - **Mark as good**: when this command is executed on a history item, the item become marked as "good". If any duplicates will be added (from RSS or other sources) they will be ignored. Normally, when there is no good-item for duplicate but if a success-item exist, all added duplicates are put to history with dupe-status as backups. This is not happening when a good-item exist. Another effect of marking an item as good: all existing dupe-items are removed from recent history. They are put into dup-history (old-history) and can be viewed in web-interface by clicking on button **Old** in the history list.
 - **Mark as bad**: this command is available only for history items with success download status. You can use it if you find out the the downloaded file is not good (wrong language, bad quality, etc.) and you want download another version of the title. After marking an item as bad, if there are records with dupe-status for the same title, they are moved back from history to download queue and one of them become unpaused whereas other remain paused (backups). If there are no backup duplicates in history the title will be watched in RSS feeds and will be downloaded when it becomes available.

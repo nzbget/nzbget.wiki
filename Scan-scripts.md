@@ -17,10 +17,14 @@ Like other extension scripts the scan scripts get [NZBGet configuration options]
 - **NZBNP_DIRECTORY** - Path to directory, where file is located. It is a directory specified by the option **NzbDir** or a subdirectory.
 - **NZBNP_FILENAME** - Name of file to be processed.
 - **NZBNP_NZBNAME** - Nzb-name (without path but with extension). The script can rename the file if needed.
+- **NZBNP_URL** - URL this nzb-file was downloaded from.
 - **NZBNP_CATEGORY** - Category of nzb-file. The script can change this setting (see later).
 - **NZBNP_PRIORITY** - Priority of nzb-file. The script can change this setting (see later).
 - **NZBNP_TOP** - Flag indicating that the file will be added to the top of queue: 0 or 1. The script can change this setting (see later).
 - **NZBNP_PAUSED** - Flag indicating that the file will be added as paused: 0 or 1. The script can change this setting (see later).
+- **NZBNP_DUPEKEY** - Duplicate key (see [RSS](https://github.com/nzbget/nzbget/wiki/RSS#duplicates)). The script can change this setting (see later).
+- **NZBNP_DUPESCORE** - Duplicate score (see [RSS](https://github.com/nzbget/nzbget/wiki/RSS#duplicates)). The script can change this setting (see later).
+- **NZBNP_DUPEMODE** - Duplicate mode, one of *SCORE, ALL, FORCE* (see [RSS](https://github.com/nzbget/nzbget/wiki/RSS#duplicates)). The script can change this setting (see later).
 
 ## Control commands
 Scan scripts can change nzb-name, category, priority, post-processing parameters and top-/paused-flags of the nzb-file by printing special messages into standard output (which is processed by NZBGet).

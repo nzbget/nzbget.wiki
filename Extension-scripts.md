@@ -108,7 +108,7 @@ Notice the options *EMailServer* and *EMailPort* renamed to *Server* and *Port*.
 ## Script context
 NZBGet passes different information to the script. All data is passed as environment variables (env-vars).
 
-## NZBGet configuration options
+### NZBGet configuration options
 All NZBGet configuration options are passed using env-vars with prefix **NZBOP_**. The variable names are written in UPPER CASE. For Example option **ParRepair** is passed as environment variable **NZBOP_PARREPAIR**. The dots in option names are replaced with underscores, for example **NZBOP_SERVER1_HOST**. For options with predefined possible values (yes/no, etc.) the values are passed always in lower case.
 
 #### Example: test if option "Unpack" is active
@@ -118,7 +118,7 @@ if [ "$NZBOP_UNPACK" != "yes" ]; then
 fi
 ```
 
-## Script configuration options
+### Script configuration options
 Script configuration options (script-options) are passed using env-vars with prefix **NZBPO_**. There are two env-vars for each option:
 - one env-var with the name exactly as defined by pp-option;
 - another env-var with the name written in UPPER CASE and with special characters replaced with underscores.
@@ -134,6 +134,46 @@ for optname in required_options:
 		print('[ERROR] Option %s is missing in configuration file. Please check script settings' % optname[6:])
 		sys.exit(POSTPROCESS_ERROR)
 ```
+
+## Custom commands
+Sometimes it may be helpful to be able to execute extension scripts from settings page. For example pp-script EMail.py could use a button "Send test email". For other scripts something like "Validate settings" or "Cleanup database" may be useful too.
+
+Starting from v19 it is possible to put buttons on the script settings page. The buttons are defined as part of script configuration, similar to script configuration options but with a slightly different syntax:
+```
+# To check connection parameters click the button.
+#ConnectionTest@Send Test E-Mail
+```
+This example creates a button with text "Send Test E-Mail" and description "To check connection parameters click the button.".
+
+The line defining button name and caption should not contain equal character (`=`). Otherwise it would appear as an usual option with edit field.
+
+Older NZBGet versions (prior v19) ignore command definitions. Therefore scripts utilizing the new feature can be also used in older NZBGet version without breaking it.
+
+When user presses the button NZBGet executes the script in a special context passing button name via env. var `NZBCP_COMMAND`. The script can check if it runs in command mode by examining this variable (python example):
+```python
+# Exit codes used by NZBGet
+COMMAND_SUCCESS=93
+COMMAND_ERROR=94
+
+# Check if the script is executed from settings page with a custom command
+command = os.environ.get('NZBCP_COMMAND')
+test_mode = command == 'ConnectionTest'
+if command != None and not test_mode:
+	print('[ERROR] Invalid command ' + command)
+	sys.exit(COMMAND_ERROR)
+
+if test_mode:
+	print('[INFO] Test connection...')
+	sys.exit(COMMAND_SUCCESS)
+
+<script continues in normal mode>
+```
+
+During execution of the script NZBGet presents a special dialog showing script output. The script must exit with one of predefined exit codes indicating success (exit code `93`) or failure (exit code `94`).
+
+User may close the progress dialog but the script continues running in the background. All messages printed by the script are saved to NZBGet log and are seen in web-interface on Messages tab.
+
+See post-processing script [EMail.py](https://github.com/nzbget/nzbget/blob/develop/scripts/EMail.py) for the reference implementation.
 
 ## Extension script kinds
 Further reading:

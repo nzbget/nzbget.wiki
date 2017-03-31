@@ -11,16 +11,21 @@ Scheduler scripts are a kind of *Extension scripts*.
 This document describes the unique features of scheduler scripts.
 
 ## Configuration options
-Like other extension scripts the scheduler scripts get [NZBGet configuration options](https://github.com/nzbget/nzbget/wiki/Extension-scripts#nzbget-configuration-options) (env. vars with prefix **NZBOP_**) and [Script configuration options](https://github.com/nzbget/nzbget/wiki/Extension-scripts#script-configuration-options) (env. vars with prefix **NZBPO_**) passed. In addition the information about currently processed task is passed as well:
+Like other extension scripts the scheduler scripts get [NZBGet configuration options](https://github.com/nzbget/nzbget/wiki/Extension-scripts#nzbget-configuration-options) (env. vars with prefix **NZBOP_**) and [Script configuration options](https://github.com/nzbget/nzbget/wiki/Extension-scripts#script-configuration-options) (env. vars with prefix **NZBPO_**) passed. In addition the information about currently processed task is passed as well.
 
-## Default schedule
-For many scheduler scripts a reasonable default schedule can be provided by script author, via script definition. Scheduler scripts with default schedule can be activated by user via simple selection of the script in option **Extensions**; no creation of a scheduler task is required. If user doesn't like the default scheduling he can create a scheduler task (instead of or in addition to activating the script via option "Extensions").
+## Schedule
+Users can activate scheduler scripts in two ways:
 
+1. By creating a scheduler task with **TaskX.Command=Script** and choosing the script. The schedule time is configured via scheduler task in option **TaskX.Time**.
+
+2. For many scheduler scripts a reasonable default schedule can be provided by script author, via script definition. Scheduler scripts with default schedule can be activated by user via simple selection of the script in option **Extensions**; no creation of a scheduler task is required. If user doesn't like the default scheduling he can create a scheduler task (instead of or in addition to activating the script via option "Extensions").
+
+### Default schedule definition
 Example (explained below):
 
 ```python
 #########################################################
-### TASK TIME: *;0:00;0:30                            ###
+### TASK TIME: *;*:00;*:30                            ###
 #########################################################
 ### NZBGET QUEUE/SCHEDULER/POST-PROCESSING SCRIPT     ###
 #########################################################
@@ -44,7 +49,7 @@ Here we have a multi-purpose extension script (queue, scheduler and post-process
 
 Like other queue scripts this script has event definition `### QUEUE EVENTS: NZB_ADDED`.
 
-The script provides default scheduler task using signature `### TASK TIME: *;0:00;0:30`. In that example the script will be started at program boot (`*`) and then every 30 minutes.
+The script provides default scheduler task using signature `### TASK TIME: *;*:00;*:30`. In that example the script will be started at program boot (`*`) and then every 30 minutes. See description of option **TaskX.Time** for details.
 
 You may wonder why the task definition were put before opening script definition signature (`NZBGET QUEUE/SCHEDULER/POST-PROCESSING SCRIPT`). Indeed the task definition looks nicer when put near queue event definition:
 ```python

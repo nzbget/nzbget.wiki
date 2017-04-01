@@ -139,7 +139,7 @@ for optname in required_options:
 Sometimes it may be helpful to be able to execute extension scripts from settings page. For example pp-script EMail.py could use a button "Send test email". For other scripts something like "Validate settings" or "Cleanup database" may be useful too.
 
 Starting from v19 it is possible to put buttons on the script settings page. The buttons are defined as part of script configuration, similar to script configuration options but with a slightly different syntax:
-```
+```shell
 # To check connection parameters click the button.
 #ConnectionTest@Send Test E-Mail
 ```

@@ -18,8 +18,8 @@ Like other extension scripts the scan scripts get [NZBGet configuration options]
 - **NZBNA_FILENAME** - Filename of the nzb-file. If the file was added from nzb-directory this is the fullname with path. If the file was added via web-interface it contains only filename without path.
 - **NZBNA_NZBNAME** - Nzb-name as displayed in web-interface.
 - **NZBNA_URL** - URL if the nzb-file was fetched from an URL.
-- **NZBNP_CATEGORY** - Category of nzb-file.
-- **NZBNP_PRIORITY** - Priority of nzb-file.
+- **NZBNA_CATEGORY** - Category of nzb-file.
+- **NZBNA_PRIORITY** - Priority of nzb-file.
 - **NZBNA_NZBID** - ID of queue entry, can be used in RPC-calls.
 - **NZBNA_EVENT** - Describes why the script was called. See below.
 - **NZBNA_URLSTATUS** - Details for event type **URL_COMPLETED**. One of "FAILURE", "SCAN_SKIPPED", "SCAN_FAILURE".

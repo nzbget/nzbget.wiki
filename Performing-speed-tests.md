@@ -31,13 +31,13 @@ So, download some nzb from Usenet and make sure to not unpack it but keep the fi
 2. Put the test files prepared on the previous step into a subdirectory of the server data-directory. Your directory structure should look like this:
 
     ```
-C:\serverdata              [dir]
-C:\serverdata\mytestnzb    [dir]
-C:\serverdata\mytestnzb\mytestnzb.part0001.rar
-C:\serverdata\mytestnzb\mytestnzb.part0002.rar
-...
-C:\serverdata\mytestnzb\mytestnzb.part0123.rar
-```
+    C:\serverdata              [dir]
+    C:\serverdata\mytestnzb    [dir]
+    C:\serverdata\mytestnzb\mytestnzb.part0001.rar
+    C:\serverdata\mytestnzb\mytestnzb.part0002.rar
+    ...
+    C:\serverdata\mytestnzb\mytestnzb.part0123.rar
+    ```
 
 ### Starting Server
 Open command prompt and start server with the following command:

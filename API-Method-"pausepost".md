@@ -1,9 +1,1 @@
-### Syntax
-```C#
-bool pausepost() 
-```
-
-Pause post-processing.
-
-### Return value:
-Always "True".
+Moved to http://nzbget.net/api/pausepost.

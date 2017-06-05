@@ -1,9 +1,1 @@
-### Syntax
-```C#
-bool pausedownload() 
-```
-
-Pause download queue.
-
-### Return value
-Always "True".
+Moved to http://nzbget.net/api/pausedownload.

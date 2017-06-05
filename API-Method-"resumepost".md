@@ -1,9 +1,1 @@
-### Syntax
-```C#
-bool resumepost() 
-```
-
-Resume (previously paused) post-processing.
-
-### Return value
-Always "True".
+Moved to http://nzbget.net/api/resumepost.

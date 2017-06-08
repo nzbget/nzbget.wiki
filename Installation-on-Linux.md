@@ -1,1 +1,1 @@
-Moved to http://nzbget.net/Installation_on_Linux.
+Moved to http://nzbget.net/installation-on-linux.

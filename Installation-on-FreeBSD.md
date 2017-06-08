@@ -1,1 +1,1 @@
-Moved to http://nzbget.net/Installation_on_FreeBSD.
+Moved to http://nzbget.net/installation-on-freebsd.

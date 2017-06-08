@@ -1,1 +1,1 @@
-Moved to http://nzbget.net/Scheduler_scripts.
+Moved to http://nzbget.net/scheduler-scripts.

@@ -1,1 +1,1 @@
-Moved to http://nzbget.net/Building_development_version.
+Moved to http://nzbget.net/building-development-version.

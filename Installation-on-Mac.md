@@ -1,1 +1,1 @@
-Moved to http://nzbget.net/Installation_on_Mac.
+Moved to http://nzbget.net/installation-on-mac.

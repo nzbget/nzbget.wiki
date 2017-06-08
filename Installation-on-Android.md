@@ -1,1 +1,1 @@
-Moved to http://nzbget.net/Installation_on_Android.
+Moved to http://nzbget.net/installation-on-android.

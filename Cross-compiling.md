@@ -1,1 +1,1 @@
-Moved to http://nzbget.net/Cross_compiling.
+Moved to http://nzbget.net/cross-compiling.

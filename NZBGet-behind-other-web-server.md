@@ -1,1 +1,1 @@
-Moved to http://nzbget.net/Behind_other_web-server.
+Moved to http://nzbget.net/behind-other-web-server.

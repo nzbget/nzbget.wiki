@@ -1,1 +1,1 @@
-Moved to http://nzbget.net/Installation_on_Android_emulator.
+Moved to http://nzbget.net/installation-on-android-emulator.

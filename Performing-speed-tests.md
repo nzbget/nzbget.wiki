@@ -1,1 +1,1 @@
-Moved to http://nzbget.net/Performing_speed_tests.
+Moved to http://nzbget.net/performing-speed-tests.

@@ -1,1 +1,1 @@
-Moved to http://nzbget.net/Certificate_verification.
+Moved to http://nzbget.net/certificate-verification.

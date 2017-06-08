@@ -1,1 +1,1 @@
-Moved to http://nzbget.net/Functional_testing.
+Moved to http://nzbget.net/functional-testing.

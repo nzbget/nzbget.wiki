@@ -1,1 +1,1 @@
-Moved to http://nzbget.net/Feature_highlights.
+Moved to http://nzbget.net/feature-highlights.

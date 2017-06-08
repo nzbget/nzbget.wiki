@@ -1,1 +1,1 @@
-Moved to http://nzbget.net/Performance_tips.
+Moved to http://nzbget.net/performance-tips.

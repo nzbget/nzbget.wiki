@@ -1,1 +1,1 @@
-Moved to http://nzbget.net/Queue_scripts.
+Moved to http://nzbget.net/queue-scripts.

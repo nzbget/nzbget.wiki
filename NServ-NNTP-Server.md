@@ -1,1 +1,1 @@
-Moved to http://nzbget.net/NServ_NNTP_server.
+Moved to http://nzbget.net/nserv-nntp-server.

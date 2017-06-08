@@ -1,1 +1,1 @@
-Moved to http://nzbget.net/RSS.
+Moved to http://nzbget.net/rss.

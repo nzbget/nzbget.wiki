@@ -1,1 +1,1 @@
-Moved to http://nzbget.net/Installation_on_POSIX.
+Moved to http://nzbget.net/installation-on-posix.

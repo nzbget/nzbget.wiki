@@ -1,1 +1,1 @@
-Moved to http://nzbget.net/Backup_and_restore_settings.
+Moved to http://nzbget.net/backup-and-restore-settings.

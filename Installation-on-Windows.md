@@ -1,1 +1,1 @@
-Moved to http://nzbget.net/Installation_on_Windows.
+Moved to http://nzbget.net/installation-on-windows.

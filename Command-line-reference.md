@@ -1,1 +1,1 @@
-Moved to http://nzbget.net/Command_line_reference.
+Moved to http://nzbget.net/command-line-reference.

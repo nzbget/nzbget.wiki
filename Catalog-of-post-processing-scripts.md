@@ -1,1 +1,1 @@
-Moved to http://nzbget.net/Catalog_of_post-processing_scripts.
+Moved to http://nzbget.net/catalog-of-post-processing-scripts.

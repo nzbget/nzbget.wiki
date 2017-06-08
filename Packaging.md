@@ -1,1 +1,1 @@
-Moved to http://nzbget.net/Packaging.
+Moved to http://nzbget.net/packaging.

@@ -1,1 +1,1 @@
-Moved to http://nzbget.net/Console_mode.
+Moved to http://nzbget.net/console-mode.

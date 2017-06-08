@@ -1,1 +1,1 @@
-Moved to http://nzbget.net/Choosing_cipher.
+Moved to http://nzbget.net/choosing-cipher.

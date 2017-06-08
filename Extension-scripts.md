@@ -1,1 +1,1 @@
-Moved to http://nzbget.net/Extension_scripts.
+Moved to http://nzbget.net/extension-scripts.

@@ -1,1 +1,1 @@
-Moved to http://nzbget.net/Feed_scripts.
+Moved to http://nzbget.net/feed-scripts.

@@ -1,1 +1,1 @@
-Moved to http://nzbget.net/Keyboard_shortcuts.
+Moved to http://nzbget.net/keyboard-shortcuts.

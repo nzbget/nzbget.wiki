@@ -1,1 +1,1 @@
-Moved to http://nzbget.net/Quick_filter.
+Moved to http://nzbget.net/quick-filter.

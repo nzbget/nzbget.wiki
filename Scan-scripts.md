@@ -1,1 +1,1 @@
-Moved to http://nzbget.net/Scan_scripts.
+Moved to http://nzbget.net/scan-scripts.

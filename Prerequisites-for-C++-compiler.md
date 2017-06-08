@@ -1,1 +1,1 @@
-Moved to http://nzbget.net/Prerequisites_for_C++_compiler.
+Moved to http://nzbget.net/prerequisites-for-c++-compiler.
